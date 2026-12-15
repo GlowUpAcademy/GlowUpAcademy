@@ -1,356 +1,227 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <title>Title of the document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLOW UP | National Business Academy</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-  <link rel="stylesheet" href="css/app.css">
-<body class="container is-max-desktop>
-/* وارد کردن فونت وزیرمتن برای خوانایی بالا و تیترهای قدرتمند */
-@import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
+<body>
 
-:root {
-  --bg-light: #fcfbf7;
-  --bg-pure: #ffffff;
-  --navy-dark: #071936;
-  --navy-royal: #0d2b5c;
-  --gold-light: #fcf1b6;
-  --gold-main: #d4af37;
-  --gold-dark: #997315;
-  --text-dark: #1a1a1a;
-  --text-muted: #4a5568;
-  
-  /* گرادیان‌های طلایی و سرمه‌ای برگرفته از بروشور */
-  --gold-gradient: linear-gradient(135deg, #997315 0%, #f3d06b 25%, #fff5cc 50%, #d4af37 75%, #8a640e 100%);
-  --gold-card-bg: linear-gradient(180deg, #fffdf5 0%, #f7e6ad 100%);
-  --navy-gradient: linear-gradient(135deg, #051124 0%, #0e326d 50%, #051124 100%);
-  --gold-shadow: 0 10px 25px rgba(212, 175, 55, 0.25);
-}
+  <!-- منوی بالا -->
+  <nav class="navbar">
+    <a href="#" class="brand-logo">
+      <!-- تصویر لوگوی طلایی گلو آپ را در پوشه images قرار دهید -->
+      <img src="images/logo.png" alt="Glow Up Academy Logo" onerror="this.style.display='none'">
+      <div class="brand-title">
+        <span class="main-name">GLOW UP</span>
+        <span class="sub-name">NATIONAL BUSINESS ACADEMY</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">درباره ما</a></li>
+      <li><a href="#meaning">مفهوم GLOW UP</a></li>
+      <li><a href="#groups">گروه‌های سنی</a></li>
+      <li><a href="#services">فرآیند خدمات</a></li>
+      <li><a href="#gallery">گالری فعالیت‌ها</a></li>
+      <li><a href="#contact">ارتباط با ما</a></li>
+    </ul>
+  </nav>
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+  <!-- بخش آغازین -->
+  <header class="hero" id="about">
+    <div class="hero-badge">
+      <h1>آغاز یک ماجراجویی...</h1>
+      <span>The Beginning of an adventure</span>
+    </div>
+    <h2 class="hero-subtitle">آموزش برای زندگی؛ فراتر از کلاس و کتاب</h2>
+    <div class="hero-desc">
+      <p>
+        <strong>یادگیری مشارکتی و تعامل‌محور:</strong> در کشورهایی مانند آمریکا، کانادا، انگلستان و آلمان پرورش مهارت‌هایی چون مدیریت فردی، ارتباط مؤثر، خلاقیت، حل مسئله و کار تیمی بخشی از رویکردهای آموزشی و آمادگی شغلی نسل جوان است.
+      </p>
+      <br>
+      <p>
+        کسب دانش تخصصی لزوماً عامل اصلی موفقیت انسان‌ها نیست؛ بلکه کشف استعدادها و تقویت مهارت‌های فردی و اجتماعی نقش اساسی در تجربه زندگی سالم و موفق ایفا می‌کند. در کشورمان ایران نیز توجه بیشتر به این مهارت‌ها می‌تواند مسیر رشد فردی و حرفه‌ای جوانان را هموارتر سازد. حال <strong>GLOW UP ACADEMY</strong> با رویکردی نوین و کاربردی همراه شماست.
+      </p>
+    </div>
+  </header>
 
-body {
-  font-family: 'Vazirmatn', sans-serif;
-  background-color: var(--bg-light);
-  color: var(--text-dark);
-  direction: rtl;
-  line-height: 1.8;
-  overflow-x: hidden;
-  background-image: radial-gradient(#d4af37 0.75px, transparent 0.75px);
-  background-size: 28px 28px;
-}
+  <div class="wave-divider"></div>
 
-/* نوار ناوبری بالا */
-.navbar {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
-  border-bottom: 3px solid var(--gold-main);
-  padding: 15px 5%;
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-}
+  <!-- بخش حروف اختصاری -->
+  <section class="container" id="meaning">
+    <div class="section-header">
+      <h2 class="pill-title">فلسفه GLOW UP ACADEMY</h2>
+    </div>
+    <div class="acronym-grid">
+      <div class="acronym-card">
+        <div class="en-word">G – Growth</div>
+        <div class="fa-word">شکوفایی</div>
+      </div>
+      <div class="acronym-card">
+        <div class="en-word">L – Learning</div>
+        <div class="fa-word">یادگیری و کسب مهارت</div>
+      </div>
+      <div class="acronym-card">
+        <div class="en-word">O – Opportunity</div>
+        <div class="fa-word">کشف فرصت‌ها</div>
+      </div>
+      <div class="acronym-card">
+        <div class="en-word">W – Wealth</div>
+        <div class="fa-word">ارزش‌آفرینی</div>
+      </div>
+      <div class="acronym-card">
+        <div class="en-word">UP</div>
+        <div class="fa-word">اوج‌گیری</div>
+      </div>
+    </div>
+  </section>
 
-.brand-logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-}
+  <!-- بخش گروه‌های سنی -->
+  <section class="container" id="groups">
+    <div class="section-header">
+      <h2 class="pill-title">دوره‌ها بر اساس رده سنی</h2>
+    </div>
+    <div class="age-grid">
+      
+      <!-- کودکان -->
+      <div class="age-card">
+        <img src="images/kids.jpg" alt="کودکان ۵ تا ۱۲ سال" class="age-card-img">
+        <div class="age-card-header">
+          <h3>کودکان</h3>
+          <span>از ۵ تا ۱۲ سال</span>
+        </div>
+        <div class="age-card-body">
+          به گفته «ژان پیاژه» روان‌شناس قرن ۱۹: یادگیری باید به کودک فرصت دهد خودش به کشف و شناخت جهان برسد.
+        </div>
+      </div>
 
-.brand-logo img {
-  height: 50px;
-  width: auto;
-}
+      <!-- نوجوانان -->
+      <div class="age-card">
+        <img src="images/teens.jpg" alt="نوجوانان ۱۲ تا ۱۸ سال" class="age-card-img">
+        <div class="age-card-header">
+          <h3>نوجوانان</h3>
+          <span>از ۱۲ تا ۱۸ سال</span>
+        </div>
+        <div class="age-card-body">
+          پزشک و معلم ایتالیایی «ماریا مونته‌سوری»: آموزش باید به نوجوان کمک کند تا دانش را از طریق تجربه و فعالیت شخصی به دست آورد.
+        </div>
+      </div>
 
-.brand-title {
-  display: flex;
-  flex-direction: column;
-}
+      <!-- جوانان -->
+      <div class="age-card">
+        <img src="images/youth.jpg" alt="جوانان ۱۸ تا ۲۴ سال" class="age-card-img">
+        <div class="age-card-header">
+          <h3>جوانان</h3>
+          <span>از ۱۸ تا ۲۴ سال</span>
+        </div>
+        <div class="age-card-body">
+          مرکز جهانی توسعه آموزش‌های اتحادیه اروپا: توسعه مهارت‌های نرم مسیر تبدیل شدن از یک دانش‌آموخته به یک نیروی کار توانمند را هموار می‌کند.
+        </div>
+      </div>
 
-.brand-title .main-name {
-  font-weight: 900;
-  font-size: 1.3rem;
-  background: linear-gradient(to right, #8a640e, #d4af37, #8a640e);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  letter-spacing: 1px;
-}
+      <!-- بزرگسالان -->
+      <div class="age-card">
+        <img src="images/adults.jpg" alt="بزرگسالان ۲۴ سال به بالا" class="age-card-img">
+        <div class="age-card-header">
+          <h3>بزرگسالان</h3>
+          <span>از ۲۴ سال به بالا</span>
+        </div>
+        <div class="age-card-body">
+          سازمان بین‌المللی کار: خودمدیریتی می‌تواند به بزرگسالان کمک کند تا بتوانند فشارهای زندگی و مسئولیت‌های روزمره را مطلوب‌تر مدیریت کنند.
+        </div>
+      </div>
 
-.brand-title .sub-name {
-  font-size: 0.75rem;
-  color: var(--navy-dark);
-  font-weight: 700;
-  letter-spacing: 1.5px;
-}
+    </div>
+  </section>
 
-.nav-links {
-  display: flex;
-  gap: 25px;
-  list-style: none;
-}
+  <!-- بخش فرآیند ارائه خدمات -->
+  <section class="container" id="services">
+    <div class="section-header">
+      <h2 class="pill-title">فرآیند ارائه خدمات</h2>
+    </div>
+    <div class="process-grid">
+      <div class="process-step">
+        <div class="step-icon">۱</div>
+        <div class="step-text">نیازسنجی از کارفرما و ذینفعان پروژه</div>
+      </div>
+      <div class="process-step">
+        <div class="step-icon">۲</div>
+        <div class="step-text">مصاحبه فردی و تست‌های شخصیت‌شناسی</div>
+      </div>
+      <div class="process-step">
+        <div class="step-icon">۳</div>
+        <div class="step-text">طراحی و تولید محتوای دانشی کارگاه و چالش‌ها</div>
+      </div>
+      <div class="process-step">
+        <div class="step-icon">۴</div>
+        <div class="step-text">برنامه‌ریزی و اجرای کارگاه و برنامه‌ها</div>
+      </div>
+      <div class="process-step">
+        <div class="step-icon">۵</div>
+        <div class="step-text">ارزیابی فردی و ارائه کارنامه شخصی به شرکت‌کنندگان</div>
+      </div>
+      <div class="process-step">
+        <div class="step-icon">۶</div>
+        <div class="step-text">تصویربرداری و تولید محتوای گزارشی</div>
+      </div>
+    </div>
+  </section>
 
-.nav-links a {
-  text-decoration: none;
-  color: var(--navy-dark);
-  font-weight: 700;
-  font-size: 0.95rem;
-  transition: color 0.3s;
-}
+  <!-- گالری تصاویر کارگاه‌ها -->
+  <section class="container" id="gallery">
+    <div class="section-header">
+      <h2 class="pill-title">نمونه‌ای از فعالیت‌ها و کارگاه‌ها</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="images/workshop1.jpg" alt="کارگاه تیمی دانش‌آموزان"></div>
+      <div class="gallery-item"><img src="images/workshop2.jpg" alt="چالش ساخت سازه ماکارونی"></div>
+      <div class="gallery-item"><img src="images/workshop3.jpg" alt="کار تیمی و خلاقیت"></div>
+      <div class="gallery-item"><img src="images/workshop4.jpg" alt="پروژه‌های عملی نوجوانان"></div>
+    </div>
+  </section>
 
-.nav-links a:hover {
-  color: var(--gold-dark);
-}
+  <!-- بخش راه‌های ارتباطی -->
+  <section class="contact-section" id="contact">
+    <div class="section-header">
+      <h2 class="pill-title">از مسیرهای زیر می‌تونی ما رو پیدا کنی و در ارتباط باشیم</h2>
+    </div>
 
-/* هدر اصلی (Hero Section) */
-.hero {
-  position: relative;
-  padding: 80px 5% 60px;
-  text-align: center;
-  background: linear-gradient(180deg, #ffffff 0%, rgba(252, 251, 247, 0.85) 100%);
-  border-bottom: 4px solid var(--gold-main);
-  overflow: hidden;
-}
+    <div class="contact-list">
+      <a href="https://instagram.com/glowup.n.b.academy" target="_blank" class="contact-pill">
+        <span class="platform">Instagram</span>
+        <span class="handle">glowup.n.b.academy</span>
+      </a>
+      <a href="https://t.me/GLOWUPACADEMYADMIN" target="_blank" class="contact-pill">
+        <span class="platform">Telegram</span>
+        <span class="handle">@GLOWUPACADEMYADMIN</span>
+      </a>
+      <a href="https://youtube.com/@glowupacademy" target="_blank" class="contact-pill">
+        <span class="platform">YouTube</span>
+        <span class="handle">glowupacademy</span>
+      </a>
+      <a href="https://ble.ir/glowupAcademyyy" target="_blank" class="contact-pill">
+        <span class="platform">Bale (بله)</span>
+        <span class="handle">@glowupAcademyyy</span>
+      </a>
+      <a href="tel:09982133128" class="contact-pill">
+        <span class="platform">تماس تلفنی (Call)</span>
+        <span class="handle">09982133128</span>
+      </a>
+      <a href="https://B2n.ir/APARATHELI" target="_blank" class="contact-pill">
+        <span class="platform">ویدیوهای نمونه فعالیت در آپارات</span>
+        <span class="handle">B2n.ir/APARATHELI</span>
+      </a>
+    </div>
 
-/* نوار موج‌دار تزئینی بالای صفحات بروشور */
-.wave-divider {
-  height: 18px;
-  background: var(--navy-gradient);
-  border-top: 3px solid var(--gold-main);
-  border-bottom: 3px solid var(--gold-main);
-  box-shadow: var(--gold-shadow);
-}
+    <div class="slogan-banner">
+      <p>در مسیر درخشیدن همراه شما هستیم ✨</p>
+    </div>
+  </section>
 
-.hero-badge {
-  display: inline-block;
-  background: var(--navy-gradient);
-  color: #fff;
-  padding: 12px 35px;
-  border-radius: 50px;
-  border: 3px solid var(--gold-main);
-  box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
-  margin-bottom: 25px;
-}
-
-.hero-badge h1 {
-  font-size: 2rem;
-  font-weight: 900;
-  color: var(--gold-light);
-}
-
-.hero-badge span {
-  display: block;
-  font-size: 0.9rem;
-  font-family: sans-serif;
-  letter-spacing: 1px;
-  color: #ffffff;
-}
-
-.hero-subtitle {
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: var(--navy-dark);
-  margin-bottom: 15px;
-}
-
-.hero-desc {
-  max-width: 800px;
-  margin: 0 auto 40px;
-  font-size: 1.05rem;
-  color: var(--text-dark);
-  background: rgba(255, 255, 255, 0.9);
-  padding: 25px;
-  border-radius: 20px;
-  border: 2px solid var(--gold-main);
-  box-shadow: var(--gold-shadow);
-}
-
-/* کانتینر عمومی بخش‌ها */
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 60px 20px;
-}
-
-.section-header {
-  text-align: center;
-  margin-bottom: 50px;
-}
-
-.pill-title {
-  display: inline-block;
-  background: var(--gold-gradient);
-  color: var(--navy-dark);
-  padding: 10px 40px;
-  border-radius: 50px;
-  font-size: 1.5rem;
-  font-weight: 900;
-  border: 2px solid #fff;
-  box-shadow: 0 5px 15px rgba(153, 115, 21, 0.35);
-}
-
-/* بخش حروف اختصاری GLOW UP */
-.acronym-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  max-width: 700px;
-  margin: 0 auto;
-}
-
-.acronym-card {
-  background: var(--gold-card-bg);
-  border: 3px solid var(--gold-main);
-  border-radius: 50px;
-  padding: 15px 30px;
-  text-align: center;
-  box-shadow: var(--gold-shadow);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  position: relative;
-}
-
-.acronym-card:hover {
-  transform: translateY(-4px) scale(1.02);
-  box-shadow: 0 12px 30px rgba(212, 175, 55, 0.45);
-}
-
-.acronym-card .en-word {
-  font-family: sans-serif;
-  font-size: 1.4rem;
-  font-weight: 900;
-  color: #000;
-  direction: ltr;
-}
-
-.acronym-card .fa-word {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--navy-royal);
-}
-
-/* بخش گروه‌های سنی (کودکان، نوجوانان، جوانان، بزرگسالان) */
-.age-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-  gap: 30px;
-}
-
-.age-card {
-  background: var(--bg-pure);
-  border-radius: 25px;
-  border: 3px solid var(--gold-main);
-  overflow: hidden;
-  box-shadow: var(--gold-shadow);
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.3s ease;
-}
-
-.age-card:hover {
-  transform: translateY(-8px);
-}
-
-.age-card-img {
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-  border-bottom: 3px solid var(--gold-main);
-  background: #f4f1ea;
-}
-
-.age-card-header {
-  background: var(--gold-card-bg);
-  text-align: center;
-  padding: 12px;
-  border-bottom: 2px solid var(--gold-main);
-}
-
-.age-card-header h3 {
-  font-size: 1.4rem;
-  font-weight: 900;
-  color: #000;
-}
-
-.age-card-header span {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--navy-royal);
-}
-
-.age-card-body {
-  padding: 20px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--text-dark);
-  text-align: justify;
-  flex-grow: 1;
-}
-
-/* بخش فرآیند ارائه خدمات */
-.process-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 25px;
-}
-
-.process-step {
-  background: var(--gold-card-bg);
-  border: 3px solid var(--gold-main);
-  border-radius: 60px;
-  padding: 15px 25px;
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  box-shadow: var(--gold-shadow);
-  transition: transform 0.3s;
-}
-
-.process-step:hover {
-  transform: scale(1.03);
-}
-
-.step-icon {
-  width: 65px;
-  height: 65px;
-  min-width: 65px;
-  border-radius: 50%;
-  background: var(--navy-gradient);
-  border: 3px solid var(--gold-main);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--gold-light);
-  font-size: 1.4rem;
-  font-weight: 900;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-}
-
-.step-text {
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: #000;
-}
-
-/* گالری تصاویر کارگاه‌ها و فعالیت‌ها */
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
-}
-
-.gallery-item {
-  border-radius: 20px;
-  border: 4px solid var(--gold-main);
-  overflow: hidden;
-  box-shadow: var(--gold
-
+  <footer>
+    <p>© 2026 GLOW UP NATIONAL BUSINESS ACADEMY - با ما چالش‌ها و سفرهای جدیدی را تجربه کنید</p>
+  </footer>
 
 </body>
 </html>
