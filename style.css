@@ -985,3 +985,35 @@ footer .copyright {
     grid-column: 1 / -1;
   }
 }
+
+/* FINAL FIX - GLOWUP PILLARS RTL */
+.pillars-grid {
+  direction: rtl !important;
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+  justify-items: stretch !important;
+  align-items: stretch !important;
+}
+
+.pillars-grid > .pillar-card:nth-child(5) {
+  grid-column: 2 / span 2 !important;
+  justify-self: center !important;
+  width: 220px !important;
+  max-width: 100% !important;
+}
+
+.pillars-grid > .pillar-card {
+  text-align: center !important;
+  direction: rtl !important;
+}
+
+@media (max-width: 700px) {
+  .pillars-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .pillars-grid > .pillar-card:nth-child(5) {
+    grid-column: 1 / -1 !important;
+  }
+}
