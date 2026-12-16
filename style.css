@@ -1016,4 +1016,18 @@ footer .copyright {
   .pillars-grid > .pillar-card:nth-child(5) {
     grid-column: 1 / -1 !important;
   }
+}/* Final order: W O L G */
+.pillars-grid {
+  direction: ltr !important;
+}
+
+.pillars-grid > .pillar-card:nth-child(1) { order: 1; }
+.pillars-grid > .pillar-card:nth-child(2) { order: 2; }
+.pillars-grid > .pillar-card:nth-child(3) { order: 3; }
+.pillars-grid > .pillar-card:nth-child(4) { order: 4; }
+
+.pillars-grid > .pillar-card:nth-child(5) {
+  order: 5;
+  grid-column: 1 / -1 !important;
+  justify-self: center !important;
 }
