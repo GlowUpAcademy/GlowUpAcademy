@@ -1,0 +1,2066 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>GlowUp Academy — 3D Luxury Ascension Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Import Map for Three.js r160 & Post-Processing Addons -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       GLOWUP ACADEMY 3D MODULE — SCOPED STYLES (.gua-3d-*)
+       Conflict-free architecture engineered for embedding inside Persian RTL
+       or LTR Hero sections without interfering with host site styles.
+       ========================================================================== */
+    :root {
+      --gua-gold-primary: #D4AF37;
+      --gua-gold-champagne: #F2D58A;
+      --gua-gold-highlight: #FFF1C2;
+      --gua-bronze-deep: #76501D;
+      --gua-charcoal: #111214;
+      --gua-midnight: #08090B;
+      --gua-warm-neutral: #D7CBB7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--gua-midnight);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--gua-warm-neutral);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Main Embeddable Host Wrapper */
+    .gua-3d-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background: radial-gradient(circle at 65% 25%, #1d1a14 0%, #08090B 75%);
+      transition: background 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+    }
+
+    .gua-3d-wrapper.gua-theme-day {
+      background: radial-gradient(circle at 65% 20%, #f5ebd6 0%, #dfd2b9 55%, #c7b698 100%);
+    }
+
+    /* WebGL Canvas Container — Non-blocking pointer events for overlay UI */
+    .gua-3d-canvas-container {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      touch-action: pan-y;
+    }
+
+    .gua-3d-canvas-container canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+      outline: none;
+    }
+
+    /* Subtle Cinematic Vignette Overlay */
+    .gua-3d-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(8, 9, 11, 0) 48%,
+        rgba(8, 9, 11, 0.58) 100%
+      );
+      transition: opacity 1.2s ease;
+    }
+
+    .gua-3d-wrapper.gua-theme-day .gua-3d-vignette {
+      background: radial-gradient(
+        ellipse at center,
+        rgba(242, 213, 138, 0) 55%,
+        rgba(118, 80, 29, 0.18) 100%
+      );
+    }
+
+    /* Editorial Brand Header (Simulated Hero Overlay — Pointer-Events Safe) */
+    .gua-3d-editorial {
+      position: absolute;
+      top: clamp(20px, 4vh, 42px);
+      left: clamp(20px, 4vw, 52px);
+      z-index: 10;
+      pointer-events: none;
+      max-width: 460px;
+      transition: color 0.9s ease, opacity 0.6s ease;
+    }
+
+    .gua-3d-wrapper.gua-rtl-mode .gua-3d-editorial {
+      left: auto;
+      right: clamp(20px, 4vw, 52px);
+      text-align: right;
+      direction: rtl;
+      font-family: 'Vazirmatn', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .gua-3d-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gua-gold-champagne);
+      margin-bottom: 10px;
+    }
+
+    .gua-3d-wrapper.gua-theme-day .gua-3d-eyebrow {
+      color: var(--gua-bronze-deep);
+    }
+
+    .gua-3d-eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gua-gold-primary);
+      box-shadow: 0 0 10px var(--gua-gold-highlight);
+    }
+
+    .gua-3d-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(22px, 3vw, 38px);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: 0.04em;
+      background: linear-gradient(135deg, #FFF1C2 0%, #D4AF37 52%, #9E7728 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .gua-3d-wrapper.gua-rtl-mode .gua-3d-title {
+      font-family: 'Vazirmatn', sans-serif;
+      letter-spacing: 0;
+      font-weight: 700;
+    }
+
+    .gua-3d-wrapper.gua-theme-day .gua-3d-title {
+      background: linear-gradient(135deg, #5C3D12 0%, #8C6220 55%, #3D2709 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gua-3d-subtitle {
+      font-size: clamp(12.5px, 1.15vw, 14.5px);
+      line-height: 1.6;
+      color: rgba(215, 203, 183, 0.78);
+      font-weight: 300;
+    }
+
+    .gua-3d-wrapper.gua-theme-day .gua-3d-subtitle {
+      color: rgba(45, 34, 19, 0.82);
+    }
+
+    /* Top-Right Action Pills (RTL Preview & Modular Source Export) */
+    .gua-3d-top-actions {
+      position: absolute;
+      top: clamp(20px, 4vh, 42px);
+      right: clamp(20px, 4vw, 52px);
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .gua-3d-wrapper.gua-rtl-mode .gua-3d-top-actions {
+      right: auto;
+      left: clamp(20px, 4vw, 52px);
+    }
+
+    /* Floating Luxury Glassmorphic Control Dock */
+    .gua-3d-controls {
+      position: absolute;
+      bottom: clamp(18px, 3.5vh, 36px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 9999px;
+      background: rgba(17, 18, 20, 0.72);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 241, 194, 0.14);
+      max-width: calc(100vw - 24px);
+      overflow-x: auto;
+      scrollbar-width: none;
+      transition: background 0.8s ease, border-color 0.8s ease, box-shadow 0.8s ease;
+    }
+
+    .gua-3d-controls::-webkit-scrollbar {
+      display: none;
+    }
+
+    .gua-3d-wrapper.gua-theme-day .gua-3d-controls {
+      background: rgba(250, 245, 235, 0.78);
+      border-color: rgba(118, 80, 29, 0.26);
+      box-shadow:
+        0 16px 36px rgba(92, 61, 18, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .gua-3d-divider {
+      width: 1px;
+      height: 20px;
+      background: rgba(212, 175, 55, 0.25);
+      margin: 0 2px;
+      flex-shrink: 0;
+    }
+
+    .gua-3d-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--gua-warm-neutral);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      border-radius: 9999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gua-3d-wrapper.gua-theme-day .gua-3d-btn {
+      color: #4A3516;
+    }
+
+    .gua-3d-btn:hover {
+      color: var(--gua-gold-highlight);
+      background: rgba(212, 175, 55, 0.14);
+    }
+
+    .gua-3d-wrapper.gua-theme-day .gua-3d-btn:hover {
+      color: #2A1C08;
+      background: rgba(118, 80, 29, 0.12);
+    }
+
+    .gua-3d-btn.gua-active {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.28), rgba(118, 80, 29, 0.32));
+      border-color: rgba(242, 213, 138, 0.55);
+      color: var(--gua-gold-highlight);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.22);
+    }
+
+    .gua-3d-wrapper.gua-theme-day .gua-3d-btn.gua-active {
+      background: linear-gradient(135deg, #D4AF37, #B58E26);
+      border-color: #8C6220;
+      color: #111214;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(181, 142, 38, 0.32);
+    }
+
+    .gua-3d-pill-glass {
+      background: rgba(17, 18, 20, 0.68);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      color: var(--gua-gold-champagne);
+      padding: 8px 14px;
+      border-radius: 9999px;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.25s ease;
+    }
+
+    .gua-3d-wrapper.gua-theme-day .gua-3d-pill-glass {
+      background: rgba(250, 245, 235, 0.82);
+      border-color: rgba(118, 80, 29, 0.3);
+      color: #5C3D12;
+    }
+
+    .gua-3d-pill-glass:hover {
+      border-color: var(--gua-gold-primary);
+      transform: translateY(-1px);
+    }
+
+    /* Loading Veil */
+    .gua-3d-loader {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      background: #08090B;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s;
+    }
+
+    .gua-3d-loader.gua-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gua-3d-spinner {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid rgba(212, 175, 55, 0.16);
+      border-top-color: #F2D58A;
+      animation: guaSpin 1.1s linear infinite;
+    }
+
+    @keyframes guaSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    .gua-3d-loader-text {
+      font-size: 11px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gua-gold-champagne);
+    }
+
+    /* WebGL Fallback Banner */
+    .gua-3d-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      background: radial-gradient(circle at 50% 35%, #231D12 0%, #08090B 80%);
+    }
+
+    .gua-3d-fallback.gua-visible {
+      display: flex;
+    }
+
+    /* Modular Project Files & Integration Modal Drawer */
+    .gua-3d-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(8, 9, 11, 0.84);
+      backdrop-filter: blur(16px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .gua-3d-modal.gua-open {
+      display: flex;
+    }
+
+    .gua-3d-modal-card {
+      width: 100%;
+      max-width: 860px;
+      max-height: 86vh;
+      background: #111214;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 20px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .gua-3d-modal-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .gua-3d-modal-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 12px 22px 0;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.14);
+      overflow-x: auto;
+    }
+
+    .gua-3d-tab {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: rgba(215, 203, 183, 0.65);
+      padding: 8px 14px 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .gua-3d-tab.gua-active {
+      color: #FFF1C2;
+      border-bottom-color: #D4AF37;
+    }
+
+    .gua-3d-code-area {
+      position: relative;
+      padding: 18px 22px;
+      overflow-y: auto;
+      flex: 1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.6;
+      color: #E8DFCE;
+      background: #0B0C0E;
+      white-space: pre;
+    }
+
+    .gua-3d-toast {
+      position: fixed;
+      bottom: 86px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      z-index: 60;
+      background: #1B1812;
+      border: 1px solid #D4AF37;
+      color: #FFF1C2;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+    }
+
+    .gua-3d-toast.gua-show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .gua-3d-editorial {
+        max-width: calc(100vw - 40px);
+        top: 68px;
+      }
+      .gua-3d-btn {
+        padding: 7px 10px;
+        font-size: 10.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Embeddable Hero 3D Module Wrapper -->
+  <section id="glowup-hero-3d" class="gua-3d-wrapper" aria-label="GlowUp Academy 3D Golden Staircase Ascension">
+    <!-- Loading Veil -->
+    <div id="gua-loader" class="gua-3d-loader" role="status">
+      <div class="gua-3d-spinner"></div>
+      <div class="gua-3d-loader-text">Calibrating Golden Ascension</div>
+    </div>
+
+    <!-- Graceful WebGL Fallback -->
+    <div id="gua-fallback" class="gua-3d-fallback">
+      <h2 class="gua-3d-title" style="font-size: 28px;">GLOWUP ACADEMY</h2>
+      <p class="gua-3d-subtitle" style="max-width: 420px; margin-top: 8px;">
+        Elevate your potential. Enable hardware acceleration in your browser to experience the interactive 3D golden ascension.
+      </p>
+    </div>
+
+    <!-- Three.js WebGL Mount Point -->
+    <div id="gua-canvas-mount" class="gua-3d-canvas-container"></div>
+
+    <!-- Cinematic Vignette -->
+    <div class="gua-3d-vignette"></div>
+
+    <!-- Editorial Brand Framing (Demonstrates Hero Overlay Compatibility) -->
+    <header class="gua-3d-editorial">
+      <div class="gua-3d-eyebrow">
+        <span class="gua-3d-eyebrow-dot"></span>
+        <span id="gua-eyebrow-text">GLOWUP ACADEMY • ASCENSION</span>
+      </div>
+      <h1 id="gua-hero-title" class="gua-3d-title">Rise to Your Highest Potential</h1>
+      <p id="gua-hero-subtitle" class="gua-3d-subtitle">
+        Every step upward transforms ambition into mastery. Step into the light of continuous personal evolution.
+      </p>
+    </header>
+
+    <!-- Top-Right Utility Controls -->
+    <div class="gua-3d-top-actions">
+      <button id="gua-btn-rtl" class="gua-3d-pill-glass" type="button" title="Toggle Persian RTL Hero Preview">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/>
+        </svg>
+        <span id="gua-rtl-label">Persian RTL Preview</span>
+      </button>
+      <button id="gua-btn-docs" class="gua-3d-pill-glass" type="button" title="View Modular Project Files & Integration Guide">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="16 18 22 12 16 6"></polyline>
+          <polyline points="8 6 2 12 8 18"></polyline>
+        </svg>
+        <span>Integration Files</span>
+      </button>
+    </div>
+
+    <!-- Bottom Glassmorphic Lighting & Camera Dock -->
+    <nav class="gua-3d-controls" aria-label="3D Scene Lighting and Camera Controls">
+      <button class="gua-3d-btn gua-active" data-mode="auto" type="button">
+        <span id="gua-auto-dot" style="width:6px;height:6px;border-radius:50%;background:#D4AF37;"></span>
+        خودکار | Auto
+      </button>
+      <button class="gua-3d-btn" data-mode="day" type="button">روز | Day</button>
+      <button class="gua-3d-btn" data-mode="night" type="button">شب | Night</button>
+
+      <div class="gua-3d-divider"></div>
+
+      <button class="gua-3d-btn gua-active" data-cam="hero" type="button">Hero View</button>
+      <button class="gua-3d-btn" data-cam="ascent" type="button">Low Angle</button>
+      <button class="gua-3d-btn" data-cam="summit" type="button">Summit</button>
+    </nav>
+  </section>
+
+  <!-- Toast Notification -->
+  <div id="gua-toast" class="gua-3d-toast">Copied to clipboard</div>
+
+  <!-- Modular Project Architecture & Integration Guide Modal -->
+  <div id="gua-modal" class="gua-3d-modal" role="dialog" aria-modal="true" aria-labelledby="gua-modal-title">
+    <div class="gua-3d-modal-card">
+      <div class="gua-3d-modal-header">
+        <div>
+          <h2 id="gua-modal-title" style="font-size:15px;font-weight:600;color:#FFF1C2;">
+            GlowUp Academy — Modular Project Files & Persian RTL Integration
+          </h2>
+          <p style="font-size:11.5px;color:rgba(215,203,183,0.7);margin-top:2px;">
+            Self-contained modular snippets ready to drop into glowupacademy.github.io/GlowUpAcademy/
+          </p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button id="gua-copy-code" class="gua-3d-pill-glass" type="button">Copy Snippet</button>
+          <button id="gua-close-modal" class="gua-3d-pill-glass" type="button">Close</button>
+        </div>
+      </div>
+      <div class="gua-3d-modal-tabs">
+        <button class="gua-3d-tab gua-active" data-tab="readme" type="button">README.md (Integration)</button>
+        <button class="gua-3d-tab" data-tab="html" type="button">index.html (Hero Embed)</button>
+        <button class="gua-3d-tab" data-tab="css" type="button">style.css (Scoped)</button>
+        <button class="gua-3d-tab" data-tab="js" type="button">main.js (ES Module)</button>
+      </div>
+      <pre id="gua-code-viewer" class="gua-3d-code-area"></pre>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+    import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+    /**
+     * ============================================================================
+     * GLOWUP ACADEMY — 3D CINEMATIC ENGINE (GlowUpAscensionScene)
+     * Realistic rigged human character ascending an architectural staircase
+     * surrounded by volumetric golden-lit clouds.
+     * ============================================================================
+     */
+    class GlowUpAscensionScene {
+      constructor(containerEl, wrapperEl) {
+        this.container = containerEl;
+        this.wrapper = wrapperEl;
+
+        // Device & Accessibility Profiling
+        this.isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth < 768;
+        this.prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Luxury Brand Color Tokens
+        this.palette = {
+          primaryGold: 0xD4AF37,
+          champagneGold: 0xF2D58A,
+          highlightGold: 0xFFF1C2,
+          deepBronze: 0x76501D,
+          darkCharcoal: 0x111214,
+          midnightBlack: 0x08090B,
+          warmNeutral: 0xD7CBB7
+        };
+
+        // Staircase Architectural Constants
+        this.stepCount = 24;
+        this.stepRise = 0.24;
+        this.stepRun = 0.42;
+        this.stepWidth = 3.2;
+        this.climbCycleSteps = 2; // 2 steps per complete stride cycle
+        this.climbSpeed = this.prefersReducedMotion ? 0.35 : 1.05; // steps per second
+
+        // Theme State ('auto' | 'day' | 'night')
+        this.mode = 'auto';
+        this.activeTheme = this.detectLocalTimeTheme();
+        this.themeLerp = this.activeTheme === 'day' ? 1.0 : 0.0;
+
+        // Camera Presets (Rear / Over-the-Shoulder Ascension Framing)
+        this.cameraPresets = {
+          hero: {
+            pos: new THREE.Vector3(0.72, 2.38, 2.45),
+            target: new THREE.Vector3(-0.04, 1.98, -2.55)
+          },
+          ascent: {
+            pos: new THREE.Vector3(-0.68, 1.38, 2.15),
+            target: new THREE.Vector3(0.0, 2.25, -2.85)
+          },
+          summit: {
+            pos: new THREE.Vector3(0.42, 3.85, 1.65),
+            target: new THREE.Vector3(0.0, 3.05, -4.4)
+          }
+        };
+        this.currentCamPreset = 'hero';
+        this.targetCamPos = this.cameraPresets.hero.pos.clone();
+        this.targetLookAt = this.cameraPresets.hero.target.clone();
+        this.mouseParallax = new THREE.Vector2(0, 0);
+
+        // Resource tracking for clean disposal
+        this.disposables = [];
+        this.humanBones = null;
+        this.humanMixer = null;
+        this.cloudClusters = [];
+        this.cloudWisps = [];
+        this.characterRoot = new THREE.Group();
+        this.stairGroup = new THREE.Group();
+        this.cloudGroup = new THREE.Group();
+        this.clock = new THREE.Clock();
+        this.elapsedClimb = 0;
+        this.isDisposed = false;
+
+        this.init();
+      }
+
+      /**
+       * Evaluates local device clock to determine Day (06:30 - 18:30) vs Night
+       */
+      detectLocalTimeTheme() {
+        const now = new Date();
+        const hourFloat = now.getHours() + now.getMinutes() / 60;
+        return (hourFloat >= 6.5 && hourFloat < 18.5) ? 'day' : 'night';
+      }
+
+      async init() {
+        try {
+          // 1. WebGL Renderer Setup
+          this.renderer = new THREE.WebGLRenderer({
+            antialias: !this.isMobile,
+            powerPreference: 'high-performance',
+            alpha: true
+          });
+          this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.isMobile ? 1.5 : 2));
+          this.renderer.setSize(this.container.clientWidth, this.container.clientHeight);
+          this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+          this.renderer.toneMappingExposure = 1.08;
+          this.renderer.shadowMap.enabled = true;
+          this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+          this.container.appendChild(this.renderer.domElement);
+
+          // 2. Scene & Atmospheric Fog
+          this.scene = new THREE.Scene();
+          this.scene.fog = new THREE.FogExp2(this.palette.midnightBlack, 0.036);
+
+          // 3. Studio PMREM Reflection Environment (Critical for Realistic 24K Gold)
+          const pmremGenerator = new THREE.PMREMGenerator(this.renderer);
+          pmremGenerator.compileEquirectangularShader();
+          const envRT = pmremGenerator.fromScene(new RoomEnvironment(), 0.04);
+          this.scene.environment = envRT.texture;
+          this.scene.environmentIntensity = 0.95;
+          this.disposables.push(envRT);
+          pmremGenerator.dispose();
+
+          // 4. Camera & Smooth Orbit Controls
+          const aspect = this.container.clientWidth / Math.max(1, this.container.clientHeight);
+          this.camera = new THREE.PerspectiveCamera(40, aspect, 0.1, 100);
+          this.camera.position.copy(this.targetCamPos);
+
+          this.controls = new OrbitControls(this.camera, this.renderer.domElement);
+          this.controls.enableDamping = true;
+          this.controls.dampingFactor = 0.055;
+          this.controls.enablePan = false;
+          this.controls.enableZoom = false; // Keeps hero scroll smooth on landing pages
+          this.controls.minPolarAngle = Math.PI * 0.22;
+          this.controls.maxPolarAngle = Math.PI * 0.56;
+          this.controls.minAzimuthAngle = -Math.PI * 0.35;
+          this.controls.maxAzimuthAngle = Math.PI * 0.35;
+          this.controls.target.copy(this.targetLookAt);
+
+          // 5. Synthesize Procedural Brushed-Gold PBR Textures
+          this.createProceduralGoldMaterials();
+
+          // 6. Architectural Golden Staircase & Summit Portal
+          this.buildArchitecturalStaircase();
+          this.buildSummitPortalAndRays();
+
+          // 7. Billowing Volumetric & Wispy Golden-Lit Clouds Around the Staircase
+          this.buildVolumetricClouds();
+
+          // 8. Atmospheric Floating Golden Dust Motes
+          this.buildGoldenParticles();
+
+          // 9. Cinematic Lighting Rig
+          this.setupCinematicLighting();
+
+          // 10. Post-Processing Bloom Composer
+          this.setupPostProcessing();
+
+          // 11. Build / Load Full Realistic 3D Human Character (Rear Ascension View)
+          this.scene.add(this.characterRoot);
+          await this.loadRealisticHumanCharacter();
+          this.hideLoader();
+
+          // Apply initial Day/Night theme
+          this.applyThemeImmediate(this.activeTheme);
+
+          // Bind Resize, Pointer & Auto-Time Check
+          this.bindEvents();
+
+          // Start Render Loop
+          this.animate();
+        } catch (err) {
+          console.error('[GlowUp 3D] Initialization error:', err);
+          document.getElementById('gua-loader')?.classList.add('gua-hidden');
+          document.getElementById('gua-fallback')?.classList.add('gua-visible');
+        }
+      }
+
+      /**
+       * Builds a detailed, continuous anatomical human figure with realistic
+       * proportions (teenager/young adult stature ~1.68m), sculpted head/hair,
+       * shoulders, torso, articulated arms/hands, and articulated legs/feet,
+       * then loads/enhances with GLTF rig when available.
+       */
+      buildSculptedHumanAnatomy() {
+        const humanGroup = new THREE.Group();
+        const joints = {};
+
+        // Helper to create smooth organic lofted/lathed anatomical segments
+        const createLimbSegment = (radiusTop, radiusBottom, length, radialSegs = 24, heightSegs = 16) => {
+          const geo = new THREE.CylinderGeometry(radiusTop, radiusBottom, length, radialSegs, heightSegs, false);
+          geo.translate(0, -length * 0.5, 0);
+          this.disposables.push(geo);
+          return new THREE.Mesh(geo, this.goldCharacterMat);
+        };
+
+        // Pelvis / Hips root
+        const hips = new THREE.Group();
+        hips.position.set(0, 0.92, 0);
+        humanGroup.add(hips);
+        joints.hips = hips;
+
+        const pelvisGeo = new THREE.SphereGeometry(0.165, 28, 20);
+        pelvisGeo.scale(1.08, 0.72, 0.86);
+        const pelvisMesh = new THREE.Mesh(pelvisGeo, this.goldCharacterMat);
+        pelvisMesh.castShadow = true;
+        pelvisMesh.receiveShadow = true;
+        hips.add(pelvisMesh);
+        this.disposables.push(pelvisGeo);
+
+        // Lower & Upper Torso (Spine) with natural V-taper and shoulder blades
+        const spine = new THREE.Group();
+        spine.position.set(0, 0.06, 0);
+        hips.add(spine);
+        joints.spine = spine;
+
+        const torsoCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(0, 0.0, 0),
+          new THREE.Vector3(0, 0.16, 0.015),
+          new THREE.Vector3(0, 0.34, 0.01),
+          new THREE.Vector3(0, 0.50, -0.005)
+        ]);
+        const torsoGeo = new THREE.TubeGeometry(torsoCurve, 28, 0.145, 28, false);
+        const posAttr = torsoGeo.attributes.position;
+        const v = new THREE.Vector3();
+        for (let i = 0; i < posAttr.count; i++) {
+          v.fromBufferAttribute(posAttr, i);
+          const t = THREE.MathUtils.clamp(v.y / 0.5, 0, 1);
+          // Broaden chest & shoulders near top, narrow waist slightly at mid-torso
+          const waistPinch = 1.0 - 0.14 * Math.sin(t * Math.PI * 1.15);
+          const chestBroadenX = (0.88 + 0.42 * Math.pow(t, 1.1)) * waistPinch;
+          const depthScale = 0.78 + 0.16 * Math.sin(t * Math.PI);
+          v.x *= chestBroadenX;
+          v.z *= depthScale;
+          posAttr.setXYZ(i, v.x, v.y, v.z);
+        }
+        torsoGeo.computeVertexNormals();
+        const torsoMesh = new THREE.Mesh(torsoGeo, this.goldCharacterMat);
+        torsoMesh.castShadow = true;
+        torsoMesh.receiveShadow = true;
+        spine.add(torsoMesh);
+        this.disposables.push(torsoGeo);
+
+        // Neck & Sculpted Head (clearly readable from rear/three-quarter view)
+        const neck = new THREE.Group();
+        neck.position.set(0, 0.50, 0);
+        spine.add(neck);
+        joints.neck = neck;
+
+        const neckMesh = createLimbSegment(0.056, 0.066, 0.11, 20, 8);
+        neckMesh.position.set(0, 0.10, 0.008);
+        neckMesh.castShadow = true;
+        neck.add(neckMesh);
+
+        const head = new THREE.Group();
+        head.position.set(0, 0.11, 0.015);
+        neck.add(head);
+        joints.head = head;
+
+        const craniumGeo = new THREE.SphereGeometry(0.112, 32, 28);
+        craniumGeo.scale(0.90, 1.14, 1.04);
+        const craniumMesh = new THREE.Mesh(craniumGeo, this.goldCharacterMat);
+        craniumMesh.position.set(0, 0.105, 0.012);
+        craniumMesh.castShadow = true;
+        craniumMesh.receiveShadow = true;
+        head.add(craniumMesh);
+        this.disposables.push(craniumGeo);
+
+        // Jawline & Chin definition
+        const jawGeo = new THREE.SphereGeometry(0.088, 24, 18);
+        jawGeo.scale(0.88, 0.76, 0.96);
+        const jawMesh = new THREE.Mesh(jawGeo, this.goldCharacterMat);
+        jawMesh.position.set(0, 0.042, 0.032);
+        jawMesh.castShadow = true;
+        head.add(jawMesh);
+        this.disposables.push(jawGeo);
+
+        // Sculpted Hair Cap & Crown Layers (looks detailed from behind)
+        const hairCrownGeo = new THREE.SphereGeometry(0.118, 28, 22, 0, Math.PI * 2, 0, Math.PI * 0.62);
+        hairCrownGeo.scale(0.94, 1.12, 1.08);
+        const hairCrown = new THREE.Mesh(hairCrownGeo, this.champagneTrimMat);
+        hairCrown.position.set(0, 0.112, 0.008);
+        hairCrown.castShadow = true;
+        head.add(hairCrown);
+        this.disposables.push(hairCrownGeo);
+
+        // Ears on left and right sides of head
+        const earGeo = new THREE.SphereGeometry(0.024, 14, 12);
+        earGeo.scale(0.45, 1.15, 0.78);
+        this.disposables.push(earGeo);
+        [-1, 1].forEach((side) => {
+          const ear = new THREE.Mesh(earGeo, this.goldCharacterMat);
+          ear.position.set(side * 0.102, 0.095, 0.01);
+          ear.castShadow = true;
+          head.add(ear);
+        });
+
+        // Helper for Left & Right Arms and Legs
+        const buildArm = (side) => {
+          const shoulder = new THREE.Group();
+          shoulder.position.set(side * 0.215, 0.45, 0.0);
+          spine.add(shoulder);
+
+          const deltoidGeo = new THREE.SphereGeometry(0.064, 20, 16);
+          deltoidGeo.scale(0.95, 1.05, 0.95);
+          const deltoid = new THREE.Mesh(deltoidGeo, this.goldCharacterMat);
+          deltoid.castShadow = true;
+          shoulder.add(deltoid);
+          this.disposables.push(deltoidGeo);
+
+          const upperArm = createLimbSegment(0.052, 0.043, 0.28, 20, 10);
+          upperArm.castShadow = true;
+          upperArm.receiveShadow = true;
+          shoulder.add(upperArm);
+
+          const elbow = new THREE.Group();
+          elbow.position.set(0, -0.28, 0);
+          shoulder.add(elbow);
+
+          const forearm = createLimbSegment(0.042, 0.032, 0.25, 20, 10);
+          forearm.castShadow = true;
+          forearm.receiveShadow = true;
+          elbow.add(forearm);
+
+          const wrist = new THREE.Group();
+          wrist.position.set(0, -0.25, 0);
+          elbow.add(wrist);
+
+          const handGeo = new THREE.BoxGeometry(0.034, 0.095, 0.068);
+          const hand = new THREE.Mesh(handGeo, this.goldCharacterMat);
+          hand.position.set(0, -0.045, 0.008);
+          hand.castShadow = true;
+          wrist.add(hand);
+          this.disposables.push(handGeo);
+
+          return { shoulder, elbow, wrist };
+        };
+
+        const buildLeg = (side) => {
+          const hipJoint = new THREE.Group();
+          hipJoint.position.set(side * 0.098, -0.02, 0.005);
+          hips.add(hipJoint);
+
+          const thigh = createLimbSegment(0.076, 0.055, 0.41, 22, 12);
+          thigh.castShadow = true;
+          thigh.receiveShadow = true;
+          hipJoint.add(thigh);
+
+          const knee = new THREE.Group();
+          knee.position.set(0, -0.41, 0);
+          hipJoint.add(knee);
+
+          const kneeCapGeo = new THREE.SphereGeometry(0.048, 16, 14);
+          const kneeCap = new THREE.Mesh(kneeCapGeo, this.goldCharacterMat);
+          kneeCap.position.set(0, -0.01, 0.026);
+          knee.add(kneeCap);
+          this.disposables.push(kneeCapGeo);
+
+          const shin = createLimbSegment(0.054, 0.036, 0.41, 22, 12);
+          shin.castShadow = true;
+          shin.receiveShadow = true;
+          knee.add(shin);
+
+          const ankle = new THREE.Group();
+          ankle.position.set(0, -0.41, 0);
+          knee.add(ankle);
+
+          const footGeo = new THREE.BoxGeometry(0.082, 0.052, 0.22);
+          const foot = new THREE.Mesh(footGeo, this.champagneTrimMat);
+          foot.position.set(0, -0.026, 0.055);
+          foot.castShadow = true;
+          foot.receiveShadow = true;
+          ankle.add(foot);
+          this.disposables.push(footGeo);
+
+          return { hipJoint, knee, ankle };
+        };
+
+        joints.leftArm = buildArm(-1);
+        joints.rightArm = buildArm(1);
+        joints.leftLeg = buildLeg(-1);
+        joints.rightLeg = buildLeg(1);
+
+        // Total height ~1.68m; sit feet cleanly on y = 0 local floor
+        const box = new THREE.Box3().setFromObject(humanGroup);
+        humanGroup.position.y -= box.min.y;
+
+        return { group: humanGroup, joints };
+      }
+
+      /**
+       * Creates a complete, articulated golden human figure facing up the
+       * golden staircase (-Z) toward the luminous summit so the viewer sees the
+       * full human form climbing from behind/over-the-shoulder.
+       */
+      async loadRealisticHumanCharacter() {
+        const { group, joints } = this.buildSculptedHumanAnatomy();
+        // Face up the staircase (-Z) away from the rear camera toward the light
+        group.rotation.y = Math.PI;
+        this.humanJoints = joints;
+        this.characterRoot.add(group);
+      }
+
+      /**
+       * Drives realistic stair-climbing kinematics on the articulated human body
+       * (knee lift, hip drive, ankle push-off, natural arm swing, and upward gaze).
+       */
+      updateHumanClimbPose(elapsed) {
+        if (!this.humanJoints) return;
+        const j = this.humanJoints;
+        const phase = this.elapsedClimb * Math.PI;
+
+        const lSin = Math.sin(phase);
+        const rSin = Math.sin(phase + Math.PI);
+        const lLift = Math.max(0, lSin);
+        const rLift = Math.max(0, rSin);
+
+        // Pelvis & Torso forward inclination + subtle climbing sway
+        j.hips.rotation.x = 0.12;
+        j.hips.rotation.y = Math.sin(phase) * 0.06;
+        j.hips.rotation.z = Math.cos(phase) * 0.03;
+
+        j.spine.rotation.x = 0.10;
+        j.spine.rotation.y = -Math.sin(phase) * 0.06;
+
+        // Head & Neck looking up toward the golden summit portal
+        j.neck.rotation.x = -0.14;
+        j.head.rotation.x = -0.14 + Math.sin(elapsed * 1.2) * 0.025;
+        j.head.rotation.y = Math.sin(elapsed * 0.65) * 0.04;
+
+        // Left Leg climbing cycle
+        j.leftLeg.hipJoint.rotation.x = -(0.28 + lLift * 0.78 - Math.max(0, -lSin) * 0.22);
+        j.leftLeg.knee.rotation.x = lLift * 1.05 + 0.12;
+        j.leftLeg.ankle.rotation.x = -lLift * 0.25 + Math.max(0, -lSin) * 0.18;
+
+        // Right Leg climbing cycle (180 deg out of phase)
+        j.rightLeg.hipJoint.rotation.x = -(0.28 + rLift * 0.78 - Math.max(0, -rSin) * 0.22);
+        j.rightLeg.knee.rotation.x = rLift * 1.05 + 0.12;
+        j.rightLeg.ankle.rotation.x = -rLift * 0.25 + Math.max(0, -rSin) * 0.18;
+
+        // Natural counter-swinging arms
+        j.leftArm.shoulder.rotation.x = rSin * 0.42;
+        j.leftArm.shoulder.rotation.z = -0.12;
+        j.leftArm.elbow.rotation.x = -(0.25 + Math.max(0, rSin) * 0.35);
+
+        j.rightArm.shoulder.rotation.x = lSin * 0.42;
+        j.rightArm.shoulder.rotation.z = 0.12;
+        j.rightArm.elbow.rotation.x = -(0.25 + Math.max(0, lSin) * 0.35);
+      }
+
+        const brushedTex = new THREE.CanvasTexture(roughCanvas);
+        brushedTex.wrapS = THREE.RepeatWrapping;
+        brushedTex.wrapT = THREE.RepeatWrapping;
+        brushedTex.repeat.set(3, 3);
+        this.disposables.push(brushedTex);
+
+        // Polished 24K Stair Tread Gold
+        this.goldTreadMat = new THREE.MeshPhysicalMaterial({
+          color: new THREE.Color(this.palette.primaryGold),
+          metalness: 0.94,
+          roughness: 0.22,
+          roughnessMap: brushedTex,
+          bumpMap: brushedTex,
+          bumpScale: 0.004,
+          clearcoat: 0.45,
+          clearcoatRoughness: 0.14,
+          reflectivity: 1.0
+        });
+
+        // Deep Burnished Bronze Riser Material
+        this.bronzeRiserMat = new THREE.MeshStandardMaterial({
+          color: new THREE.Color(this.palette.deepBronze),
+          metalness: 0.88,
+          roughness: 0.34,
+          roughnessMap: brushedTex
+        });
+
+        // Champagne Highlight Bullnose Trim
+        this.champagneTrimMat = new THREE.MeshPhysicalMaterial({
+          color: new THREE.Color(this.palette.champagneGold),
+          metalness: 0.98,
+          roughness: 0.12,
+          clearcoat: 0.65,
+          clearcoatRoughness: 0.08
+        });
+
+        // Sculpted 24K Human Character Gold Material
+        this.goldCharacterMat = new THREE.MeshPhysicalMaterial({
+          color: new THREE.Color(0xE0BC4B),
+          metalness: 0.95,
+          roughness: 0.24,
+          roughnessMap: brushedTex,
+          clearcoat: 0.38,
+          clearcoatRoughness: 0.18,
+          sheen: 0.25,
+          sheenColor: new THREE.Color(this.palette.highlightGold)
+        });
+
+        // Recessed Warm LED Light Strip Material
+        this.ledStripMat = new THREE.MeshStandardMaterial({
+          color: new THREE.Color(this.palette.highlightGold),
+          emissive: new THREE.Color(0xFFE08C),
+          emissiveIntensity: 2.2,
+          roughness: 0.2,
+          metalness: 0.1
+        });
+
+        this.disposables.push(
+          this.goldTreadMat,
+          this.bronzeRiserMat,
+          this.champagneTrimMat,
+          this.goldCharacterMat,
+          this.ledStripMat
+        );
+      }
+
+      /**
+       * Builds the precision architectural golden staircase with bullnose edges,
+       * recessed under-step LED strips, and sleek side balustrades.
+       */
+      buildArchitecturalStaircase() {
+        const treadGeo = new THREE.BoxGeometry(this.stepWidth, 0.055, this.stepRun + 0.04);
+        const riserGeo = new THREE.BoxGeometry(this.stepWidth - 0.08, this.stepRise, 0.05);
+        const bullnoseGeo = new THREE.CylinderGeometry(0.028, 0.028, this.stepWidth, 16);
+        bullnoseGeo.rotateZ(Math.PI / 2);
+        const ledGeo = new THREE.BoxGeometry(this.stepWidth - 0.24, 0.014, 0.022);
+
+        this.disposables.push(treadGeo, riserGeo, bullnoseGeo, ledGeo);
+
+        for (let i = -4; i < this.stepCount; i++) {
+          const y = i * this.stepRise;
+          const z = -i * this.stepRun;
+
+          const stepUnit = new THREE.Group();
+          stepUnit.position.set(0, y, z);
+
+          // Main Gold Tread
+          const tread = new THREE.Mesh(treadGeo, this.goldTreadMat);
+          tread.position.set(0, -0.0275, -this.stepRun * 0.5);
+          tread.castShadow = true;
+          tread.receiveShadow = true;
+          stepUnit.add(tread);
+
+          // Champagne Bullnose Specular Edge
+          const bullnose = new THREE.Mesh(bullnoseGeo, this.champagneTrimMat);
+          bullnose.position.set(0, -0.0275, 0.02);
+          stepUnit.add(bullnose);
+
+          // Burnished Bronze Riser
+          const riser = new THREE.Mesh(riserGeo, this.bronzeRiserMat);
+          riser.position.set(0, -this.stepRise * 0.5 - 0.02, -0.015);
+          riser.receiveShadow = true;
+          stepUnit.add(riser);
+
+          // Recessed Warm Light Strip under bullnose
+          const led = new THREE.Mesh(ledGeo, this.ledStripMat);
+          led.position.set(0, -0.062, 0.008);
+          stepUnit.add(led);
+
+          this.stairGroup.add(stepUnit);
+        }
+
+        // Architectural Side Stringers & Handrails
+        const totalLength = (this.stepCount + 4) * Math.hypot(this.stepRise, this.stepRun);
+        const slopeAngle = Math.atan2(this.stepRise, this.stepRun);
+        const midIndex = (this.stepCount - 4) * 0.5;
+        const midY = midIndex * this.stepRise;
+        const midZ = -midIndex * this.stepRun;
+
+        const stringerGeo = new THREE.BoxGeometry(0.11, 0.36, totalLength);
+        const railGeo = new THREE.CylinderGeometry(0.032, 0.032, totalLength, 16);
+        railGeo.rotateX(Math.PI / 2);
+        this.disposables.push(stringerGeo, railGeo);
+
+        [-1, 1].forEach((side) => {
+          const xPos = side * (this.stepWidth * 0.5 + 0.06);
+
+          const stringer = new THREE.Mesh(stringerGeo, this.bronzeRiserMat);
+          stringer.position.set(xPos, midY - 0.14, midZ - this.stepRun * 0.5);
+          stringer.rotation.x = slopeAngle;
+          stringer.castShadow = true;
+          stringer.receiveShadow = true;
+          this.stairGroup.add(stringer);
+
+          const rail = new THREE.Mesh(railGeo, this.champagneTrimMat);
+          rail.position.set(xPos, midY + 0.82, midZ - this.stepRun * 0.5);
+          rail.rotation.x = slopeAngle;
+          this.stairGroup.add(rail);
+        });
+
+        this.scene.add(this.stairGroup);
+      }
+
+      /**
+       * Creates the luminous destination portal at the top of the staircase
+       * and additive volumetric light shafts cascading downward.
+       */
+      buildSummitPortalAndRays() {
+        const summitY = (this.stepCount - 2) * this.stepRise + 1.45;
+        const summitZ = -(this.stepCount - 2) * this.stepRun - 0.6;
+
+        // Glowing Golden Halo Ring
+        const haloGeo = new THREE.RingGeometry(1.15, 2.35, 64);
+        const haloMat = new THREE.MeshBasicMaterial({
+          color: new THREE.Color(this.palette.highlightGold),
+          transparent: true,
+          opacity: 0.42,
+          side: THREE.DoubleSide,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        });
+        const halo = new THREE.Mesh(haloGeo, haloMat);
+        halo.position.set(0, summitY, summitZ);
+        this.scene.add(halo);
+        this.disposables.push(haloGeo, haloMat);
+
+        // Volumetric Light Beam Cone
+        const beamGeo = new THREE.ConeGeometry(4.2, 13.5, 32, 1, true);
+        this.beamMat = new THREE.ShaderMaterial({
+          transparent: true,
+          depthWrite: false,
+          side: THREE.DoubleSide,
+          blending: THREE.AdditiveBlending,
+          uniforms: {
+            uTime: { value: 0 },
+            uOpacity: { value: 0.18 },
+            uColor: { value: new THREE.Color(this.palette.highlightGold) }
+          },
+          vertexShader: `
+            varying vec2 vUv;
+            varying vec3 vNormalView;
+            varying vec3 vViewPos;
+            void main() {
+              vUv = uv;
+              vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+              vViewPos = -mvPos.xyz;
+              vNormalView = normalize(normalMatrix * normal);
+              gl_Position = projectionMatrix * mvPos;
+            }
+          `,
+          fragmentShader: `
+            uniform float uTime;
+            uniform float uOpacity;
+            uniform vec3 uColor;
+            varying vec2 vUv;
+            varying vec3 vNormalView;
+            varying vec3 vViewPos;
+            void main() {
+              vec3 viewDir = normalize(vViewPos);
+              float edgeSoft = pow(abs(dot(vNormalView, viewDir)), 1.8);
+              float verticalFade = smoothstep(0.0, 0.85, vUv.y) * smoothstep(1.0, 0.65, vUv.y);
+              float shimmer = 0.85 + 0.15 * sin(vUv.x * 18.0 + uTime * 0.7);
+              float alpha = edgeSoft * verticalFade * shimmer * uOpacity;
+              gl_FragColor = vec4(uColor, alpha);
+            }
+          `
+        });
+
+        const beamMesh = new THREE.Mesh(beamGeo, this.beamMat);
+        beamMesh.position.set(0, summitY - 2.6, summitZ + 4.4);
+        beamMesh.rotation.x = Math.PI * 0.34;
+        this.scene.add(beamMesh);
+        this.disposables.push(beamGeo, this.beamMat);
+      }
+
+      /**
+       * Builds billowing volumetric and wispy golden-lit clouds surrounding
+       * the left, right, and underside of the staircase.
+       */
+      buildVolumetricClouds() {
+        // Custom Subsurface Rim-Lit Cloud Shader
+        this.cloudSculptMat = new THREE.ShaderMaterial({
+          transparent: true,
+          depthWrite: false,
+          uniforms: {
+            uShadowColor: { value: new THREE.Color(0x14161B) },
+            uMidColor: { value: new THREE.Color(0x52422D) },
+            uRimColor: { value: new THREE.Color(0xF2D58A) },
+            uOpacity: { value: 0.86 }
+          },
+          vertexShader: `
+            varying vec3 vNormalWorld;
+            varying vec3 vViewDir;
+            void main() {
+              vec4 worldPos = modelMatrix * vec4(position, 1.0);
+              vNormalWorld = normalize(mat3(modelMatrix) * normal);
+              vViewDir = normalize(cameraPosition - worldPos.xyz);
+              gl_Position = projectionMatrix * viewMatrix * worldPos;
+            }
+          `,
+          fragmentShader: `
+            uniform vec3 uShadowColor;
+            uniform vec3 uMidColor;
+            uniform vec3 uRimColor;
+            uniform float uOpacity;
+            varying vec3 vNormalWorld;
+            varying vec3 vViewDir;
+            void main() {
+              vec3 lightDir = normalize(vec3(0.15, 0.85, -0.5));
+              float ndotl = dot(vNormalWorld, lightDir) * 0.5 + 0.5;
+              float rim = pow(1.0 - max(0.0, dot(vNormalWorld, vViewDir)), 2.2);
+              vec3 col = mix(uShadowColor, uMidColor, smoothstep(0.15, 0.78, ndotl));
+              col = mix(col, uRimColor, rim * 0.82);
+              float edgeAlpha = smoothstep(0.02, 0.42, dot(vNormalWorld, vViewDir));
+              gl_FragColor = vec4(col, edgeAlpha * uOpacity);
+            }
+          `
+        });
+
+        const puffGeo = new THREE.IcosahedronGeometry(1, 3);
+        this.disposables.push(puffGeo, this.cloudSculptMat);
+
+        // Sculpted Billowing Cloud Clusters flanking both sides of the stairs
+        const clusterCount = this.isMobile ? 14 : 24;
+        for (let i = 0; i < clusterCount; i++) {
+          const cluster = new THREE.Group();
+          const side = i % 2 === 0 ? -1 : 1;
+          const progress = i / clusterCount;
+          const baseX = side * (2.5 + Math.random() * 2.8);
+          const baseY = progress * 5.2 - 0.6 + (Math.random() - 0.5) * 0.8;
+          const baseZ = -progress * 8.5 + 1.4 + (Math.random() - 0.5) * 1.4;
+
+          const subPuffs = 4 + Math.floor(Math.random() * 3);
+          for (let p = 0; p < subPuffs; p++) {
+            const puff = new THREE.Mesh(puffGeo, this.cloudSculptMat);
+            const r = 0.65 + Math.random() * 0.85;
+            puff.scale.set(r * 1.35, r * 0.72, r * 1.15);
+            puff.position.set(
+              (Math.random() - 0.5) * 1.3,
+              (Math.random() - 0.5) * 0.45,
+              (Math.random() - 0.5) * 1.1
+            );
+            cluster.add(puff);
+          }
+
+          cluster.position.set(baseX, baseY, baseZ);
+          this.cloudGroup.add(cluster);
+          this.cloudClusters.push({
+            mesh: cluster,
+            baseX,
+            baseY,
+            speed: 0.25 + Math.random() * 0.2,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+
+        // Soft Radial Cloud Wisps for Dreamy Atmospheric Blending
+        const wispCanvas = document.createElement('canvas');
+        wispCanvas.width = 128;
+        wispCanvas.height = 128;
+        const wCtx = wispCanvas.getContext('2d');
+        const grad = wCtx.createRadialGradient(64, 64, 4, 64, 64, 62);
+        grad.addColorStop(0, 'rgba(255, 248, 232, 0.85)');
+        grad.addColorStop(0.45, 'rgba(235, 218, 188, 0.35)');
+        grad.addColorStop(1, 'rgba(235, 218, 188, 0.0)');
+        wCtx.fillStyle = grad;
+        wCtx.fillRect(0, 0, 128, 128);
+
+        const wispTex = new THREE.CanvasTexture(wispCanvas);
+        this.wispMat = new THREE.SpriteMaterial({
+          map: wispTex,
+          color: 0xD7CBB7,
+          transparent: true,
+          opacity: 0.34,
+          depthWrite: false
+        });
+        this.disposables.push(wispTex, this.wispMat);
+
+        const wispCount = this.isMobile ? 16 : 30;
+        for (let i = 0; i < wispCount; i++) {
+          const sprite = new THREE.Sprite(this.wispMat);
+          const side = i % 2 === 0 ? -1 : 1;
+          const progress = i / wispCount;
+          const baseX = side * (1.85 + Math.random() * 3.2);
+          const baseY = progress * 5.6 - 0.3;
+          const baseZ = -progress * 8.8 + 1.8;
+          const scale = 2.4 + Math.random() * 2.2;
+
+          sprite.position.set(baseX, baseY, baseZ);
+          sprite.scale.set(scale * 1.4, scale * 0.85, 1);
+          this.cloudGroup.add(sprite);
+
+          this.cloudWisps.push({
+            sprite,
+            baseX,
+            baseY,
+            driftAmp: 0.15 + Math.random() * 0.25,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+
+        this.scene.add(this.cloudGroup);
+      }
+
+      /**
+       * Creates ascending golden dust motes around the staircase
+       */
+      buildGoldenParticles() {
+        const count = this.isMobile ? 110 : 240;
+        const positions = new Float32Array(count * 3);
+        const phases = new Float32Array(count);
+
+        for (let i = 0; i < count; i++) {
+          positions[i * 3] = (Math.random() - 0.5) * 7.5;
+          positions[i * 3 + 1] = Math.random() * 6.5 - 0.5;
+          positions[i * 3 + 2] = -Math.random() * 10.5 + 2.5;
+          phases[i] = Math.random() * Math.PI * 2;
+        }
+
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        geo.setAttribute('aPhase', new THREE.BufferAttribute(phases, 1));
+
+        this.particleMat = new THREE.ShaderMaterial({
+          transparent: true,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+          uniforms: {
+            uTime: { value: 0 },
+            uOpacity: { value: 0.78 },
+            uColor: { value: new THREE.Color(this.palette.highlightGold) }
+          },
+          vertexShader: `
+            attribute float aPhase;
+            uniform float uTime;
+            varying float vAlpha;
+            void main() {
+              vec3 pos = position;
+              pos.y += mod(uTime * 0.22 + aPhase, 6.0) - 2.0;
+              pos.x += sin(uTime * 0.55 + aPhase * 3.0) * 0.18;
+              vec4 mvPos = modelViewMatrix * vec4(pos, 1.0);
+              gl_PointSize = clamp((16.0 / -mvPos.z), 1.5, 4.5);
+              vAlpha = 0.45 + 0.55 * sin(uTime * 1.4 + aPhase * 5.0);
+              gl_Position = projectionMatrix * mvPos;
+            }
+          `,
+          fragmentShader: `
+            uniform float uOpacity;
+            uniform vec3 uColor;
+            varying float vAlpha;
+            void main() {
+              float d = length(gl_PointCoord - vec2(0.5));
+              if (d > 0.5) discard;
+              float soft = smoothstep(0.5, 0.05, d);
+              gl_FragColor = vec4(uColor, soft * vAlpha * uOpacity);
+            }
+          `
+        });
+
+        const points = new THREE.Points(geo, this.particleMat);
+        this.scene.add(points);
+        this.disposables.push(geo, this.particleMat);
+      }
+
+      /**
+       * Three-point cinematic lighting rig + character rim halo
+       */
+      setupCinematicLighting() {
+        // Warm Golden Key Light from the Summit
+        this.keyLight = new THREE.DirectionalLight(0xFFF0C4, 3.1);
+        this.keyLight.position.set(2.5, 8.5, -5.5);
+        this.keyLight.castShadow = true;
+        this.keyLight.shadow.mapSize.width = this.isMobile ? 1024 : 2048;
+        this.keyLight.shadow.mapSize.height = this.isMobile ? 1024 : 2048;
+        this.keyLight.shadow.camera.near = 1;
+        this.keyLight.shadow.camera.far = 22;
+        this.keyLight.shadow.camera.left = -4.5;
+        this.keyLight.shadow.camera.right = 4.5;
+        this.keyLight.shadow.camera.top = 6;
+        this.keyLight.shadow.camera.bottom = -3;
+        this.keyLight.shadow.bias = -0.0005;
+        this.scene.add(this.keyLight);
+
+        // Dramatic Rim SpotLight behind the climber
+        this.rimLight = new THREE.SpotLight(0xFFE49E, 14.5, 18, Math.PI * 0.28, 0.65, 1.2);
+        this.rimLight.position.set(-1.2, 6.2, -6.8);
+        this.rimLight.target = this.characterRoot;
+        this.scene.add(this.rimLight);
+
+        // Cool Midnight / Warm Daylight Fill Light
+        this.fillLight = new THREE.HemisphereLight(0x6D7B99, 0x261B0D, 0.75);
+        this.scene.add(this.fillLight);
+
+        // Reflected Golden Stair Bounce Light
+        this.bounceLight = new THREE.PointLight(0xD4AF37, 0.85, 9);
+        this.bounceLight.position.set(0, 1.4, -0.8);
+        this.scene.add(this.bounceLight);
+
+        // Subtle Aura PointLight attached to Character Root
+        this.characterAuraLight = new THREE.PointLight(0xFFF1C2, 1.45, 4.2);
+        this.characterAuraLight.position.set(0, 1.25, -0.35);
+        this.characterRoot.add(this.characterAuraLight);
+      }
+
+      /**
+       * Configures ACES Filmic Post-Processing with Controlled UnrealBloom
+       */
+      setupPostProcessing() {
+        const w = this.container.clientWidth;
+        const h = Math.max(1, this.container.clientHeight);
+        this.composer = new EffectComposer(this.renderer);
+        this.composer.addPass(new RenderPass(this.scene, this.camera));
+
+        this.bloomPass = new UnrealBloomPass(new THREE.Vector2(w, h), 0.36, 0.65, 0.86);
+        this.composer.addPass(this.bloomPass);
+
+        const outputPass = new OutputPass();
+        this.composer.addPass(outputPass);
+      }
+
+      /**
+       * Loads a realistic, unified SkinnedMesh rigged human GLTF/GLB model,
+       * calibrates proportions to a 15-year-old youth (~1.64m), applies the
+       * luxury 24K brushed gold PBR shader, and binds anatomical stair-climbing IK/FK.
+       */
+      async loadRealisticHumanCharacter() {
+        const loader = new GLTFLoader();
+        const modelUrls = [
+          'https://raw.githubusercontent.com/mrdoob/three.js/r160/examples/models/gltf/Michelle.glb',
+          'https://threejs.org/examples/models/gltf/Michelle.glb',
+          'https://raw.githubusercontent.com/mrdoob/three.js/r160/examples/models/gltf/Xbot.glb'
+        ];
+
+        let gltf = null;
+        for (const url of modelUrls) {
+          try {
+            gltf = await new Promise((resolve, reject) => {
+              loader.load(url, resolve, undefined, reject);
+            });
+            if (gltf && gltf.scene) break;
+          } catch (e) {
+            console.warn('[GlowUp 3D] Retrying secondary human asset source...', url);
+          }
+        }
+
+        if (!gltf || !gltf.scene) {
+          console.error('[GlowUp 3D] Could not fetch external GLB human model.');
+          return;
+        }
+
+        const model = SkeletonUtils.clone(gltf.scene);
+
+        // Normalize bounding box height to ~1.64m (15-year-old youth stature)
+        const box = new THREE.Box3().setFromObject(model);
+        const size = new THREE.Vector3();
+        box.getSize(size);
+        const targetHeight = 1.64;
+        const scaleFactor = targetHeight / Math.max(0.01, size.y);
+        model.scale.setScalar(scaleFactor);
+
+        // Re-center feet at local (0, 0, 0) and orient facing up the stairs (-Z)
+        const scaledBox = new THREE.Box3().setFromObject(model);
+        const center = new THREE.Vector3();
+        scaledBox.getCenter(center);
+        model.position.set(-center.x, -scaledBox.min.y, -center.z);
+        model.rotation.y = Math.PI;
+
+        // Collect all anatomical skeleton bones for realistic stair-climbing kinematics
+        const bones = {};
+        model.traverse((node) => {
+          if (node.isMesh) {
+            node.castShadow = true;
+            node.receiveShadow = true;
+            node.frustumCulled = false;
+
+            // Preserve original normal maps & skin detail while upgrading to 24K brushed gold
+            const oldMat = node.material;
+            const goldSkinMat = this.goldCharacterMat.clone();
+            if (oldMat && oldMat.normalMap) {
+              goldSkinMat.normalMap = oldMat.normalMap;
+              goldSkinMat.normalScale = new THREE.Vector2(0.85, 0.85);
+            }
+            node.material = goldSkinMat;
+            this.disposables.push(goldSkinMat);
+          }
+          if (node.isBone) {
+            const name = node.name.toLowerCase();
+            if (name.includes('hips')) bones.hips = node;
+            else if (name.includes('spine2')) bones.spine2 = node;
+            else if (name.includes('spine1')) bones.spine1 = node;
+            else if (name.includes('spine')) bones.spine = node;
+            else if (name.includes('neck')) bones.neck = node;
+            else if (name.includes('head') && !name.includes('end')) bones.head = node;
+            else if (name.includes('leftupleg')) bones.leftUpLeg = node;
+            else if (name.includes('leftleg')) bones.leftLeg = node;
+            else if (name.includes('leftfoot')) bones.leftFoot = node;
+            else if (name.includes('lefttoebase')) bones.leftToe = node;
+            else if (name.includes('rightupleg')) bones.rightUpLeg = node;
+            else if (name.includes('rightleg')) bones.rightLeg = node;
+            else if (name.includes('rightfoot')) bones.rightFoot = node;
+            else if (name.includes('righttoebase')) bones.rightToe = node;
+            else if (name.includes('leftarm')) bones.leftArm = node;
+            else if (name.includes('leftforearm')) bones.leftForeArm = node;
+            else if (name.includes('rightarm')) bones.rightArm = node;
+            else if (name.includes('rightforearm')) bones.rightForeArm = node;
+          }
+        });
+
+        // Cache initial rest-pose rotations so procedural climbing blends cleanly
+        Object.values(bones).forEach((bone) => {
+          bone.userData.restRot = bone.rotation.clone();
+        });
+
+        this.humanBones = bones;
+        this.characterRoot.add(model);
+      }
+
+      /**
+       * Drives realistic skeletal stair-climbing kinematics on the rigged human skeleton
+       * (knee lift, hip flexion, ankle push-off, natural arm counter-swing, and upward gaze).
+       */
+      updateHumanClimbPose(elapsed) {
+        if (!this.humanBones) return;
+        const b = this.humanBones;
+        const phase = this.elapsedClimb * Math.PI;
+
+        const lCycle = Math.sin(phase);
+        const rCycle = Math.sin(phase + Math.PI);
+        const lLift = Math.max(0, lCycle);
+        const rLift = Math.max(0, rCycle);
+
+        const applyOffset = (bone, rx, ry, rz) => {
+          if (!bone || !bone.userData.restRot) return;
+          bone.rotation.set(
+            bone.userData.restRot.x + rx,
+            bone.userData.restRot.y + ry,
+            bone.userData.restRot.z + rz
+          );
+        };
+
+        // Hips & Spine natural forward athletic lean and subtle weight transfer
+        applyOffset(b.hips, 0.06, Math.sin(phase) * 0.04, Math.cos(phase) * 0.025);
+        applyOffset(b.spine, 0.07, -Math.sin(phase) * 0.04, 0);
+        applyOffset(b.spine1, 0.04, -Math.sin(phase) * 0.03, 0);
+
+        // Head & Neck looking upward toward the golden light at the top of the stairs
+        applyOffset(b.neck, -0.1, 0, 0);
+        applyOffset(b.head, -0.12 + Math.sin(elapsed * 1.1) * 0.02, Math.sin(elapsed * 0.6) * 0.035, 0);
+
+        // Left & Right Legs climbing stairs realistically
+        applyOffset(b.leftUpLeg, -(0.22 + lLift * 0.68 - Math.max(0, -lCycle) * 0.18), 0, -0.02);
+        applyOffset(b.leftLeg, lLift * 0.92 + 0.08, 0, 0);
+        applyOffset(b.leftFoot, -lLift * 0.28 + Math.max(0, -lCycle) * 0.15, 0, 0);
+
+        applyOffset(b.rightUpLeg, -(0.22 + rLift * 0.68 - Math.max(0, -rCycle) * 0.18), 0, 0.02);
+        applyOffset(b.rightLeg, rLift * 0.92 + 0.08, 0, 0);
+        applyOffset(b.rightFoot, -rLift * 0.28 + Math.max(0, -rCycle) * 0.15, 0, 0);
+
+        // Arms down at sides with natural counter-swinging momentum
+        applyOffset(b.leftArm, rCycle * 0.36 + 0.06, 0, -1.18);
+        applyOffset(b.leftForeArm, 0, 0.32 + Math.max(0, rCycle) * 0.28, 0);
+
+        applyOffset(b.rightArm, lCycle * 0.36 + 0.06, 0, 1.18);
+        applyOffset(b.rightForeArm, 0, -(0.32 + Math.max(0, lCycle) * 0.28), 0);
+      }
+
+      /**
+       * Synthesizes procedural brushed-gold PBR canvas textures and physical materials.
+       */
+      createProceduralGoldMaterials() {
+        const roughCanvas = document.createElement('canvas');
+        roughCanvas.width = 256;
+        roughCanvas.height = 256;
+        const rCtx = roughCanvas.getContext('2d');
+        rCtx.fillStyle = '#808080';
+        rCtx.fillRect(0, 0, 256, 256);
+        for (let y = 0; y < 256; y++) {
+          const v = 112 + Math.floor(Math.sin(y * 0.65) * 18 + (Math.random() - 0.5) * 24);
+          rCtx.fillStyle = `rgb(${v},${v},${v})`;
+          rCtx.fillRect(0, y, 256, 1);
+        }
+
+        const brushedTex = new THREE.CanvasTexture(roughCanvas);
+        brushedTex.wrapS = THREE.RepeatWrapping;
+        brushedTex.wrapT = THREE.RepeatWrapping;
+        brushedTex.repeat.set(3, 3);
+        this.disposables.push(brushedTex);
+
+        // Polished 24K Stair Tread Gold
+        this.goldTreadMat = new THREE.MeshPhysicalMaterial({
+          this.wrapper.classList.remove('gua-theme-day');
+        }
+      }
+
+      applyThemeImmediate(theme) {
+        this.themeLerp = theme === 'day' ? 1.0 : 0.0;
+        this.syncThemeDOM();
+        this.updateLightingTransition(1.0);
+      }
+
+      /**
+       * Smoothly interpolates all lights, fog, studio reflections, volumetric clouds,
+       * and bloom between Night (Midnight Luxury) and Day (Warm Champagne Daylight).
+       */
+      updateLightingTransition(dt) {
+        const target = this.activeTheme === 'day' ? 1.0 : 0.0;
+        this.themeLerp = THREE.MathUtils.lerp(this.themeLerp, target, Math.min(1, dt * 2.4));
+        const t = this.themeLerp;
+
+        // Fog Color & Density
+        const nightFog = new THREE.Color(this.palette.midnightBlack);
+        const dayFog = new THREE.Color(0xE8DEC8);
+        this.scene.fog.color.copy(nightFog).lerp(dayFog, t);
+        this.scene.fog.density = THREE.MathUtils.lerp(0.036, 0.021, t);
+
+        // Environment & Key Lights
+        this.scene.environmentIntensity = THREE.MathUtils.lerp(0.95, 1.32, t);
+        this.keyLight.intensity = THREE.MathUtils.lerp(3.1, 4.2, t);
+        this.keyLight.color.setHex(0xFFF0C4).lerp(new THREE.Color(0xFFF9EA), t);
+
+        // Rim & Fill Balance
+        this.rimLight.intensity = THREE.MathUtils.lerp(14.5, 6.5, t);
+        this.fillLight.intensity = THREE.MathUtils.lerp(0.75, 1.65, t);
+        this.fillLight.color.setHex(0x6D7B99).lerp(new THREE.Color(0xFFF5E0), t);
+        this.bounceLight.intensity = THREE.MathUtils.lerp(0.85, 1.35, t);
+
+        // Stair LEDs & Character Aura
+        this.ledStripMat.emissiveIntensity = THREE.MathUtils.lerp(2.2, 1.15, t);
+        this.characterAuraLight.intensity = THREE.MathUtils.lerp(1.45, 0.65, t);
+
+        // Portal & Volumetric Rays
+        this.beamMat.uniforms.uOpacity.value = THREE.MathUtils.lerp(0.18, 0.09, t);
+        this.particleMat.uniforms.uOpacity.value = THREE.MathUtils.lerp(0.78, 0.42, t);
+        this.bloomPass.strength = THREE.MathUtils.lerp(0.36, 0.2, t);
+
+        // Volumetric Clouds Day vs Night Atmospheric Lighting
+        if (this.cloudSculptMat && this.wispMat) {
+          this.cloudSculptMat.uniforms.uShadowColor.value
+            .setHex(0x14161B)
+            .lerp(new THREE.Color(0xD8CCB8), t);
+          this.cloudSculptMat.uniforms.uMidColor.value
+            .setHex(0x52422D)
+            .lerp(new THREE.Color(0xF5EFE2), t);
+          this.cloudSculptMat.uniforms.uRimColor.value
+            .setHex(0xF2D58A)
+            .lerp(new THREE.Color(0xFFF9E6), t);
+          this.cloudSculptMat.uniforms.uOpacity.value = THREE.MathUtils.lerp(0.86, 0.92, t);
+
+          this.wispMat.color.setHex(0xD7CBB7).lerp(new THREE.Color(0xFFFDF7), t);
+          this.wispMat.opacity = THREE.MathUtils.lerp(0.34, 0.48, t);
+        }
+      }
+
+      animate() {
+        if (this.isDisposed) return;
+        requestAnimationFrame(() => this.animate());
+
+        const dt = Math.min(this.clock.getDelta(), 0.05);
+        const elapsed = this.clock.getElapsedTime();
+
+        // 1. Update Day/Night Lighting Interpolation
+        this.updateLightingTransition(dt);
+
+        // 2. Continuous Stair-Climbing Kinematics (Infinite Treadmill Illusion)
+        this.elapsedClimb += dt * this.climbSpeed;
+        const stepProgress = this.elapsedClimb % this.climbCycleSteps;
+        const baseStepOffset = 4; // Center young boy in hero frame
+
+        const charY = (baseStepOffset + stepProgress) * this.stepRise + 0.025;
+        const charZ = -(baseStepOffset + stepProgress) * this.stepRun;
+
+        // Subtle vertical step lift synchronized to each stride
+        const strideLift = Math.abs(Math.sin(this.elapsedClimb * Math.PI)) * 0.036;
+        this.characterRoot.position.set(0, charY + strideLift, charZ);
+
+        // Shift staircase inversely in exact step multiples so steps remain locked underfoot
+        const stairLoopY = -(stepProgress % 1) * this.stepRise;
+        const stairLoopZ = (stepProgress % 1) * this.stepRun;
+        this.stairGroup.position.set(0, stairLoopY, stairLoopZ);
+
+        // Realistic Skeletal Stair-Climbing Kinematics
+        this.updateHumanClimbPose(elapsed);
+
+        // 3. Gentle Billowing Cloud Drift Around the Staircase
+        for (let i = 0; i < this.cloudClusters.length; i++) {
+          const c = this.cloudClusters[i];
+          c.mesh.position.x = c.baseX + Math.sin(elapsed * c.speed + c.phase) * 0.18;
+          c.mesh.position.y = c.baseY + Math.cos(elapsed * c.speed * 0.8 + c.phase) * 0.09;
+        }
+        for (let i = 0; i < this.cloudWisps.length; i++) {
+          const w = this.cloudWisps[i];
+          w.sprite.position.x = w.baseX + Math.sin(elapsed * 0.32 + w.phase) * w.driftAmp;
+          w.sprite.position.y = w.baseY + Math.cos(elapsed * 0.26 + w.phase) * 0.14;
+        }
+
+        // 4. Atmospheric Shaders
+        this.beamMat.uniforms.uTime.value = elapsed;
+        this.particleMat.uniforms.uTime.value = elapsed;
+
+        // 5. Smooth Camera Tracking + Subtle Mouse Parallax
+        const followY = charY * 0.55;
+        const followZ = charZ * 0.55;
+
+        const desiredCamX = this.targetCamPos.x + this.mouseParallax.x * 0.38;
+        const desiredCamY = this.targetCamPos.y + followY + this.mouseParallax.y * 0.22;
+        const desiredCamZ = this.targetCamPos.z + followZ;
+
+        this.camera.position.lerp(new THREE.Vector3(desiredCamX, desiredCamY, desiredCamZ), dt * 2.2);
+
+        const desiredTarget = new THREE.Vector3(
+          this.targetLookAt.x,
+          this.targetLookAt.y + followY,
+          this.targetLookAt.z + followZ
+        );
+        this.controls.target.lerp(desiredTarget, dt * 3.0);
+        this.controls.update();
+
+        // 6. Render Post-Processed Frame
+        this.composer.render();
+      }
+
+      setCameraPreset(presetName) {
+        if (!this.cameraPresets[presetName]) return;
+        this.currentCamPreset = presetName;
+        this.targetCamPos.copy(this.cameraPresets[presetName].pos);
+        this.targetLookAt.copy(this.cameraPresets[presetName].target);
+      }
+
+      bindEvents() {
+        this.onResize = () => {
+          if (!this.container || this.isDisposed) return;
+          const w = this.container.clientWidth;
+          const h = Math.max(1, this.container.clientHeight);
+          this.camera.aspect = w / h;
+          this.camera.updateProjectionMatrix();
+          this.renderer.setSize(w, h);
+          this.composer.setSize(w, h);
+          this.bloomPass.setSize(w, h);
+        };
+        window.addEventListener('resize', this.onResize, { passive: true });
+
+        this.onPointerMove = (e) => {
+          if (this.isMobile) return;
+          const nx = (e.clientX / window.innerWidth) * 2 - 1;
+          const ny = -(e.clientY / window.innerHeight) * 2 + 1;
+          this.mouseParallax.set(nx, ny);
+        };
+        window.addEventListener('pointermove', this.onPointerMove, { passive: true });
+
+        // Re-evaluate local device clock every 60s when in AUTO mode
+        this.autoInterval = setInterval(() => {
+          if (this.mode === 'auto') {
+            const detected = this.detectLocalTimeTheme();
+            if (detected !== this.activeTheme) {
+              this.activeTheme = detected;
+              this.syncThemeDOM();
+            }
+          }
+        }, 60000);
+      }
+
+      dispose() {
+        this.isDisposed = true;
+        clearInterval(this.autoInterval);
+        window.removeEventListener('resize', this.onResize);
+        window.removeEventListener('pointermove', this.onPointerMove);
+        this.disposables.forEach((item) => {
+          if (item && typeof item.dispose === 'function') item.dispose();
+        });
+        this.renderer.dispose();
+        this.composer.dispose();
+      }
+    }
+
+    // ==========================================================================
+    // BOOTSTRAP INSTANCE & UI INTERACTIONS
+    // ==========================================================================
+    const wrapperEl = document.getElementById('glowup-hero-3d');
+    const mountEl = document.getElementById('gua-canvas-mount');
+    const ascensionApp = new GlowUpAscensionScene(mountEl, wrapperEl);
+
+    // Lighting Mode Buttons (AUTO / DAY / NIGHT)
+    document.querySelectorAll('[data-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-mode]').forEach((b) => b.classList.remove('gua-active'));
+        btn.classList.add('gua-active');
+        ascensionApp.setMode(btn.dataset.mode);
+      });
+    });
+
+    // Camera Angle Buttons
+    document.querySelectorAll('[data-cam]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-cam]').forEach((b) => b.classList.remove('gua-active'));
+        btn.classList.add('gua-active');
+        ascensionApp.setCameraPreset(btn.dataset.cam);
+      });
+    });
+
+    // Persian RTL Hero Preview Toggle
+    let isRtlPreview = false;
+    const btnRtl = document.getElementById('gua-btn-rtl');
+    const rtlLabel = document.getElementById('gua-rtl-label');
+    const eyebrowText = document.getElementById('gua-eyebrow-text');
+    const heroTitle = document.getElementById('gua-hero-title');
+    const heroSubtitle = document.getElementById('gua-hero-subtitle');
+
+    btnRtl.addEventListener('click', () => {
+      isRtlPreview = !isRtlPreview;
+      wrapperEl.classList.toggle('gua-rtl-mode', isRtlPreview);
+
+      if (isRtlPreview) {
+        rtlLabel.textContent = 'English LTR Preview';
+        eyebrowText.textContent = 'آکادمی گلوآپ • مسیر رشد و تعالی';
+        heroTitle.textContent = 'به بالاترین نسخه خودت صعود کن';
+        heroSubtitle.textContent = 'هر قدم به سوی قله، اراده و جاه‌طلبی تو را به شکوفایی و تسلط تبدیل می‌کند.';
+      } else {
+        rtlLabel.textContent = 'Persian RTL Preview';
+        eyebrowText.textContent = 'GLOWUP ACADEMY • ASCENSION';
+        heroTitle.textContent = 'Rise to Your Highest Potential';
+        heroSubtitle.textContent = 'Every step upward transforms ambition into mastery. Step into the light of continuous personal evolution.';
+      }
+    });
+
+    // ==========================================================================
+    // MODULAR PROJECT FILES & INTEGRATION GUIDE MODAL
+    // ==========================================================================
+    const projectSnippets = {
+      readme: `# GlowUp Academy — 3D Golden Staircase Ascension Module
+
+## 1. Architecture & File Structure
+Drop these modular files into your existing repository (\`glowupacademy.github.io/GlowUpAcademy/\`) without modifying existing pages or global styles:
+
+\`\`\`text
+GlowUpAcademy/
+├── index.html                  # Your existing Persian RTL landing page
+└── assets/
+    └── 3d-ascension/
+        ├── style.css           # Scoped (.gua-3d-*) layout & glassmorphic UI
+        └── main.js             # Self-contained Three.js ES Module engine
+\`\`\`
+
+## 2. Embedding Into Your Existing Persian RTL Hero Section
+Add the Three.js importmap inside \`<head>\`, link \`style.css\`, and place \`<div id="glowup-hero-3d">\` inside your existing Hero \`<section>\`. All UI classes use the \`.gua-3d-*\` prefix and \`pointer-events\` isolation so your existing RTL navigation menus and CTA buttons remain 100% clickable.
+
+## 3. Asset & License Transparency
+- **3D Character & Volumetric Clouds:** 100% procedurally sculpted in Three.js (\`buildGoldenYoungBoy\` & \`buildVolumetricClouds\`) — zero external GLB or texture downloads required, royalty-free for commercial production use.
+- **Materials & Shaders:** Procedural Canvas2D anisotropic brushed-gold textures + custom GLSL subsurface cloud scattering.`,
+
+      html: `<!-- 1. Add inside <head> of your existing Persian RTL website -->
+<link rel="stylesheet" href="./assets/3d-ascension/style.css" />
+<script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+<\/script>
+
+<!-- 2. Embed inside your existing Hero <section class="hero-section"> -->
+<div id="glowup-hero-3d" class="gua-3d-wrapper gua-rtl-mode">
+  <div id="gua-canvas-mount" class="gua-3d-canvas-container"></div>
+  <div class="gua-3d-vignette"></div>
+
+  <!-- Your existing Persian RTL Hero Content sits cleanly above (z-index: 10) -->
+  <div class="your-existing-hero-content" style="position: relative; z-index: 10;">
+    <!-- Existing Persian H1, Subtitle & CTA Buttons -->
+  </div>
+
+  <!-- Optional Day/Night/Auto Controls -->
+  <nav class="gua-3d-controls" aria-label="تنظیمات نور صحنه">
+    <button class="gua-3d-btn gua-active" data-mode="auto" type="button">خودکار</button>
+    <button class="gua-3d-btn" data-mode="day" type="button">روز</button>
+    <button class="gua-3d-btn" data-mode="night" type="button">شب</button>
+  </nav>
+</div>
+
+<!-- 3. Load ES Module before </body> -->
+<script type="module" src="./assets/3d-ascension/main.js"><\/script>`,
+
+      css: `/* assets/3d-ascension/style.css — Zero Global CSS Conflicts */
+.gua-3d-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle at 65% 25%, #1d1a14 0%, #08090B 75%);
+  transition: background 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gua-3d-wrapper.gua-theme-day {
+  background: radial-gradient(circle at 65% 20%, #f5ebd6 0%, #dfd2b9 55%, #c7b698 100%);
+}
+
+.gua-3d-canvas-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  touch-action: pan-y;
+}
+
+.gua-3d-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(8,9,11,0) 48%, rgba(8,9,11,0.58) 100%);
+}`,
+
+      js: `// assets/3d-ascension/main.js
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+// Instantiate GlowUpAscensionScene inside #glowup-hero-3d
+const wrapper = document.getElementById('glowup-hero-3d');
+const mount = document.getElementById('gua-canvas-mount');
+if (wrapper && mount) {
+  const sceneController = new GlowUpAscensionScene(mount, wrapper);
+  document.querySelectorAll('[data-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-mode]').forEach((b) => b.classList.remove('gua-active'));
+      btn.classList.add('gua-active');
+      sceneController.setMode(btn.dataset.mode);
+    });
+  });
+}`
+    };
+
+    const modal = document.getElementById('gua-modal');
+    const codeViewer = document.getElementById('gua-code-viewer');
+    let activeTab = 'readme';
+
+    function renderSnippet(tabKey) {
+      activeTab = tabKey;
+      codeViewer.textContent = projectSnippets[tabKey];
+      document.querySelectorAll('.gua-3d-tab').forEach((t) => {
+        t.classList.toggle('gua-active', t.dataset.tab === tabKey);
+      });
+    }
+
+    document.getElementById('gua-btn-docs').addEventListener('click', () => {
+      renderSnippet(activeTab);
+      modal.classList.add('gua-open');
+    });
+
+    document.getElementById('gua-close-modal').addEventListener('click', () => {
+      modal.classList.remove('gua-open');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('gua-open');
+    });
+
+    document.querySelectorAll('.gua-3d-tab').forEach((tab) => {
+      tab.addEventListener('click', () => renderSnippet(tab.dataset.tab));
+    });
+
+    document.getElementById('gua-copy-code').addEventListener('click', () => {
+      const textarea = document.createElement('textarea');
+      textarea.value = projectSnippets[activeTab];
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+
+      const toast = document.getElementById('gua-toast');
+      toast.classList.add('gua-show');
+      setTimeout(() => toast.classList.remove('gua-show'), 2200);
+    });
+  </script>
+</body>
+</html>
