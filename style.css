@@ -857,3 +857,71 @@ footer .copyright {
 @media (prefers-reduced-motion: reduce) {
   .golden-journey-controls button { transition: none; }
 }
+/* GlowUp Golden Journey — append to the end of style.css */
+.stairway-art-frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 25%, rgba(255,221,151,.32), transparent 48%),
+    linear-gradient(145deg, #f8f0df 0%, #c6a76c 48%, #182033 100%);
+}
+.golden-journey-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+.golden-journey-controls {
+  position: absolute;
+  z-index: 5;
+  top: 14px;
+  left: 14px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px;
+  border: 1px solid rgba(220,180,95,.5);
+  border-radius: 999px;
+  background: rgba(15,18,29,.72);
+  backdrop-filter: blur(12px);
+  direction: rtl;
+  box-shadow: 0 8px 26px rgba(0,0,0,.18);
+}
+.golden-journey-controls .gj-mode-label {
+  color: #f5dfb0;
+  font: 500 11px/1.2 inherit;
+  padding: 0 7px;
+  white-space: nowrap;
+}
+.golden-journey-controls button {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 7px 11px;
+  color: #f7e9c9;
+  background: transparent;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease;
+}
+.golden-journey-controls button[aria-pressed="true"] {
+  color: #21180b;
+  background: linear-gradient(135deg,#fff0bd,#c99a3d);
+  box-shadow: 0 2px 12px rgba(227,177,73,.25);
+}
+.golden-journey-controls button:focus-visible {
+  outline: 2px solid #fff0bd;
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .golden-journey-controls { top: 9px; left: 9px; gap: 2px; padding: 4px; }
+  .golden-journey-controls .gj-mode-label { font-size: 10px; padding: 0 4px; }
+  .golden-journey-controls button { font-size: 10px; padding: 6px 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .golden-journey-controls button { transition: none; }
+}
