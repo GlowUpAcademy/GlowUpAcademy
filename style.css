@@ -955,3 +955,33 @@ footer .copyright {
     width: min(100%, 220px);
   }
 }
+
+/* GlowUp pillars - right to left */
+.glowup-pillars-grid {
+  direction: rtl !important;
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+  justify-items: center;
+  align-items: stretch;
+}
+
+.glowup-pillars-grid > .pillar-card:nth-child(5) {
+  grid-column: 2 / span 2;
+  justify-self: center;
+  width: min(100%, 220px);
+}
+
+.glowup-pillars-grid .pillar-card {
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .glowup-pillars-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .glowup-pillars-grid > .pillar-card:nth-child(5) {
+    grid-column: 1 / -1;
+  }
+}
