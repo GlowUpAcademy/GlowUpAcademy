@@ -17,22 +17,32 @@
   <link rel="icon" type="image/png" sizes="512x512" href="glowup-logo-square.png">
   <link rel="apple-touch-icon" href="glowup-logo-square.png">
   <style>
-    .brand-logo {
-      width: 58px;
-      height: 58px;
-      object-fit: contain;
-      flex: 0 0 58px;
-      display: block;
+    .navbar .brand { display: flex; align-items: center; gap: 10px; }
+    .navbar .brand-logo {
+      display: block !important;
+      width: 58px !important;
+      height: 58px !important;
+      max-width: 58px !important;
+      object-fit: contain !important;
+      flex: 0 0 58px !important;
+    }
+    .glowup-programs-grid .program-image {
+      display: block !important;
+      width: 100% !important;
+      height: auto !important;
+      aspect-ratio: 1 / 1;
+      object-fit: cover !important;
     }
     @media (max-width: 600px) {
-      .brand-logo {
-        width: 46px;
-        height: 46px;
-        flex-basis: 46px;
+      .navbar .brand-logo {
+        width: 46px !important;
+        height: 46px !important;
+        max-width: 46px !important;
+        flex-basis: 46px !important;
       }
     }
   </style>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=glowup-logo-fix-2">
 </head>
 <body>
 
