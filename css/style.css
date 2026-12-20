@@ -1061,3 +1061,23 @@ footer .copyright {
   grid-column: 1 / -1 !important;
   justify-self: center !important;
 }
+/* نمایش ویدئوی آپارات در تمام عرض کادر */
+.h_iframe-aparat_embed_frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.h_iframe-aparat_embed_frame span {
+  display: none !important;
+}
+
+.h_iframe-aparat_embed_frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  border: 0;
+}
