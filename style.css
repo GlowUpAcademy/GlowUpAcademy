@@ -1120,3 +1120,43 @@ footer .copyright {
     border-radius: 9px;
   }
 }
+/* بازگرداندن منوی پنج‌گانه در دسکتاپ و موبایل */
+.nav-menu {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  list-style: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.nav-menu li {
+  display: block !important;
+}
+
+.nav-menu a {
+  display: inline-block !important;
+}
+
+@media (max-width: 960px) {
+  .navbar {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .nav-menu {
+    width: 100%;
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 14px;
+  }
+
+  .nav-menu a {
+    font-size: 12px;
+  }
+}
+
