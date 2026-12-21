@@ -1202,5 +1202,58 @@ footer .copyright {
     font-size: 11px !important;
   }
 }
+/* استایل نهایی پنج دکمه منوی Glow Up */
+.navbar .nav-menu {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 12px !important;
+  list-style: none !important;
+}
+
+.navbar .nav-menu li {
+  display: block !important;
+}
+
+.navbar .nav-menu li a {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  background: #081630 !important;
+  color: #f7df8b !important;
+  border: 1.5px solid #d4af37 !important;
+  border-radius: 30px !important;
+  padding: 10px 18px !important;
+  text-decoration: none !important;
+  font-weight: 800 !important;
+  transition: all .3s ease;
+}
+
+.navbar .nav-menu li a:hover {
+  background: #d4af37 !important;
+  color: #081630 !important;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 960px) {
+  .navbar .nav-menu {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar .nav-menu {
+    gap: 7px !important;
+  }
+
+  .navbar .nav-menu li a {
+    padding: 7px 10px !important;
+    font-size: 11px !important;
+  }
+}
+
 
 
