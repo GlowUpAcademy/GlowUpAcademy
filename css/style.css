@@ -1160,4 +1160,64 @@ footer .copyright {
     .video-frame-box .h_iframe-aparat_embed_frame {
         border-radius: 9px;
     }
+}/* اصلاح نهایی اندازه ویدئو و فاصله بخش تماس */
+.video-showcase {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    margin-bottom: 80px !important;
+    padding: 35px !important;
+    box-sizing: border-box !important;
+}
+
+.video-frame-box {
+    display: block !important;
+    width: 100% !important;
+    max-width: 1200px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: auto !important;
+    margin: 25px auto 0 !important;
+    padding: 20px !important;
+    box-sizing: border-box !important;
+}
+
+.video-frame-box .h_iframe-aparat_embed_frame {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+.video-frame-box .h_iframe-aparat_embed_frame span {
+    display: none !important;
+}
+
+.video-frame-box .h_iframe-aparat_embed_frame iframe {
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    border: 0 !important;
+}
+
+@media (max-width: 600px) {
+    .video-showcase {
+        padding: 18px 12px !important;
+        margin-bottom: 45px !important;
+    }
+
+    .video-frame-box {
+        padding: 10px !important;
+        margin-top: 15px !important;
+    }
+
+    .video-frame-box h3 {
+        font-size: 14px !important;
+    }
 }
