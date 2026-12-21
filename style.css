@@ -1159,4 +1159,48 @@ footer .copyright {
     font-size: 12px;
   }
 }
+/* استایل یکپارچه و لوکس تمام دکمه‌های منوی بالا */
+.nav-menu li a {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  background: #081630 !important;
+  color: #f7df8b !important;
+  border: 1px solid #d4af37 !important;
+  border-radius: 30px !important;
+  padding: 11px 19px !important;
+  font-weight: 800 !important;
+  text-decoration: none !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* جلوه هنگام رفتن موس روی گزینه‌ها */
+.nav-menu li a:hover {
+  background: #d4af37 !important;
+  color: #081630 !important;
+  border-color: #f7df8b !important;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 16px rgba(212, 175, 55, 0.3);
+}
+
+/* یکسان‌سازی گزینه ارتباط با ما */
+.nav-menu li a.nav-cta {
+  background: #081630 !important;
+  color: #f7df8b !important;
+  border: 1px solid #d4af37 !important;
+}
+
+/* اندازه مناسب در موبایل */
+@media (max-width: 600px) {
+  .nav-menu {
+    gap: 8px !important;
+  }
+
+  .nav-menu li a {
+    padding: 8px 11px !important;
+    font-size: 11px !important;
+  }
+}
+
 
