@@ -35,7 +35,7 @@
       object-fit: cover !important;
     }
     @media (max-width: 600px) {
-      .navbar . {
+      .navbar .brand-logo {
         width: 46px !important;
         height: 46px !important;
         max-width: 46px !important;
@@ -44,6 +44,33 @@
     }
   </style>
   <link rel="stylesheet" href="style.css?v=glowup-logo-fix-2">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+\n<style id="glowup-3d-scene-styles">
+:root{--gold-primary:#FFD000;--gold-bright:#FFEA00;--gold-light:#FFFACD;--gold-rich:#FF9900;--gold-deep:#B8860B}
+#canvas-container{position:absolute;inset:0;width:100%;height:100%;z-index:0;cursor:grab;overflow:hidden;border-radius:inherit}
+#canvas-container:active{cursor:grabbing}#canvas-container canvas{display:block;width:100%;height:100%}
+.stairway-art-frame{position:relative;isolation:isolate;overflow:hidden;min-height:540px;border-radius:24px}
+.stairway-art-frame>img{display:none!important}
+.stairway-art-frame:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(4,20,38,.04),rgba(4,20,38,.20));border-radius:inherit}
+.glowup-3d-controls{position:fixed;z-index:9999;left:18px;bottom:18px;direction:ltr;font-family:Arial,sans-serif}
+.glowup-3d-controls button,.glowup-3d-controls label{cursor:pointer}
+.glass-control{background:rgba(10,32,52,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,234,0,.58);box-shadow:0 16px 40px rgba(0,0,0,.28),0 0 18px rgba(255,208,0,.18);color:#fff}
+.gold-slider{width:100%;accent-color:#FFD000}
+#control-drawer{position:fixed;z-index:9998;left:18px;bottom:76px;max-height:72vh;overflow:auto;width:min(328px,calc(100vw - 36px));padding:18px;border-radius:18px;direction:ltr;color:white;font:12px Arial,sans-serif}
+#control-drawer.closed{display:none}
+#toast-msg{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:10000;background:rgba(10,32,52,.9);border:1px solid #FFD000;color:#FFFACD;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s}
+#toast-msg.show{opacity:1}
+#btn-toggle-overlay{position:absolute;top:12px;left:12px;z-index:5}
+@media(max-width:700px){.stairway-art-frame{min-height:390px}#control-drawer{bottom:70px}}
+</style>
 </head>
 <body>
 
@@ -74,7 +101,7 @@
 
   <!-- لندینگ پیج (Hero) با تصویرسازی پله‌های ترقی بالای ابرها -->
   <header class="hero">
-    <div class="hero-content">
+    <div class="hero-content" id="hero-overlay">
       <div class="hero-tag">✨ آموزش برای زندگی؛ فراتر از کلاس و کتاب</div>
       <h1 class="hero-title">
         آغاز یک <span class="gold-highlight">ماجراجویی</span> به سوی شکوفایی
@@ -90,60 +117,7 @@
     </div>
 
     <!-- صحنه پله‌های طلایی ترقی به سمت دروازه نور بالای ابرها -->
-    <div class="stairway-art-frame">
-      <!-- اگر فایل تصویر اختصاصی پله‌ها را دارید در پوشه images با نام hero-stairs.jpg بگذارید تا خودکار نمایش داده شود -->
-      <img src="images/hero-stairs.jpg" alt="پله‌های ترقی به سوی درخشش" onerror="this.style.display='none'">
-      
-      <!-- گرافیک برداری (SVG) اختصاصی پله‌های طلایی بالای ابرها -->
-      <svg class="stairway-svg" viewBox="0 0 500 550" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="portalGlow" cx="50%" cy="32%" r="45%">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
-            <stop offset="35%" stop-color="#f7df8b" stop-opacity="0.85"/>
-            <stop offset="70%" stop-color="#d4af37" stop-opacity="0.25"/>
-            <stop offset="100%" stop-color="#081630" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="goldStep" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#87610d"/>
-            <stop offset="50%" stop-color="#fff0b3"/>
-            <stop offset="100%" stop-color="#9c7418"/>
-          </linearGradient>
-        </defs>
-
-        <!-- هاله نور دروازه موفقیت -->
-        <circle cx="250" cy="175" r="210" fill="url(#portalGlow)"/>
-
-        <!-- دروازه نورانی طلایی در اوج -->
-        <rect x="205" y="105" width="90" height="125" rx="6" fill="#fffdf5" stroke="#d4af37" stroke-width="5"/>
-        <rect x="213" y="113" width="74" height="115" rx="3" fill="#ffffff"/>
-
-        <!-- سیلوت فرد در حال صعود به سمت دروازه نور -->
-        <circle cx="250" cy="176" r="7" fill="#070b14"/>
-        <path d="M240 218 L243 186 L257 186 L260 218 L254 218 L251 198 L249 218 Z" fill="#070b14"/>
-
-        <!-- پله‌های طلایی ترقی -->
-        <polygon points="195,230 305,230 315,244 185,244" fill="url(#goldStep)"/>
-        <polygon points="180,247 320,247 332,263 168,263" fill="url(#goldStep)"/>
-        <polygon points="163,266 337,266 352,284 148,284" fill="url(#goldStep)"/>
-        <polygon points="143,287 357,287 375,308 125,308" fill="url(#goldStep)"/>
-        <polygon points="120,311 380,311 402,335 98,335" fill="url(#goldStep)"/>
-        <polygon points="93,338 407,338 432,365 68,365" fill="url(#goldStep)"/>
-        <polygon points="62,368 438,368 468,398 32,398" fill="url(#goldStep)"/>
-        <polygon points="28,401 472,401 500,435 0,435" fill="url(#goldStep)"/>
-
-        <!-- ابرهای سفید و نقره‌ای در پایین پله‌ها -->
-        <g fill="#ffffff" opacity="0.96">
-          <circle cx="60" cy="440" r="55"/>
-          <circle cx="130" cy="455" r="65"/>
-          <circle cx="220" cy="470" r="60"/>
-          <circle cx="310" cy="460" r="68"/>
-          <circle cx="400" cy="445" r="60"/>
-          <circle cx="465" cy="435" r="50"/>
-          <rect x="0" y="450" width="500" height="110"/>
-        </g>
-      </svg>
-
-      <div class="art-caption">در مسیر درخشیدن همراه شما هستیم</div>
+    <div class="stairway-art-frame" aria-label="سازه سه‌بعدی پله‌ها و دروازه طلایی"><div id="canvas-container" aria-label="GLOW UP ACADEMY Interactive 3D World"></div></div>
     </div>
   </header>
 
@@ -544,12 +518,1382 @@
     </div>
   </section>
 
+
+<!-- کنترل‌های تعاملی صحنه سه‌بعدی -->
+<div class="glowup-3d-controls"><button id="btn-toggle-controls" class="glass-control" style="padding:11px 15px;border-radius:999px">⚙ 3D Controls</button></div>
+<aside id="control-drawer" class="glass-control closed">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><strong style="color:#FFEA00;letter-spacing:2px">SCENE STUDIO</strong><button id="btn-close-drawer" aria-label="بستن" style="padding:5px 9px">✕</button></div>
+  <div style="display:flex;gap:8px;margin-bottom:14px"><button id="btn-play-pause" class="glass-control" style="padding:8px;flex:1"><span id="icon-pause">Ⅱ</span><span id="icon-play" class="hidden">▶</span> <span id="label-play-pause">Pause Animation</span></button><button id="btn-reset-camera" class="glass-control" style="padding:8px">Reset</button></div>
+  <div style="margin:12px 0"><label for="slider-walk-speed">Walking Speed <span id="val-walk-speed">0.45x</span></label><input id="slider-walk-speed" class="gold-slider" type="range" min="0.1" max="2" step="0.05" value="0.45"></div>
+  <div style="margin:12px 0"><label for="slider-char-scale">Character Scale <span id="val-char-scale">1.00</span></label><input id="slider-char-scale" class="gold-slider" type="range" min="0.7" max="1.45" step="0.05" value="1"></div>
+  <div style="margin:12px 0"><label for="slider-cloud-speed">Cloud Drift Speed <span id="val-cloud-speed">1.0x</span></label><input id="slider-cloud-speed" class="gold-slider" type="range" min="0" max="3" step="0.1" value="1"></div>
+  <div style="margin:12px 0"><div style="margin-bottom:7px">Camera Presets</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:7px"><button class="cam-preset-btn glass-control" data-preset="hero" style="padding:7px">Hero View</button><button class="cam-preset-btn glass-control" data-preset="closeup" style="padding:7px">Close-up</button><button class="cam-preset-btn glass-control" data-preset="widesky" style="padding:7px">Wide Sky</button><button class="cam-preset-btn glass-control" data-preset="reset" style="padding:7px">Reset</button></div></div>
+  <div style="border-top:1px solid #ffffff33;padding-top:12px;margin-top:12px"><label for="logo-file-input">لوگوی رسمی روی پلاک سه‌بعدی</label><input id="logo-file-input" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" style="display:block;width:100%;margin-top:8px"></div>
+</aside>
+<div id="toast-msg"><span id="toast-text">صحنه سه‌بعدی آماده است.</span></div>
+<button id="btn-toggle-overlay" type="button" class="glass-control" style="position:fixed;top:14px;left:14px;z-index:9999;padding:8px 12px;border-radius:999px;font-size:11px"><svg id="icon-eye-open" width="14" height="14" viewBox="0 0 24 24" style="display:inline"><circle cx="12" cy="12" r="3" fill="none" stroke="#FFEA00" stroke-width="2"/><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12" fill="none" stroke="#FFEA00" stroke-width="2"/></svg><svg id="icon-eye-closed" class="hidden" width="14" height="14" viewBox="0 0 24 24"><path d="M3 3l18 18M2 12s3-7 10-7m10 7s-3 7-10 7" fill="none" stroke="currentColor" stroke-width="2"/></svg> <span id="label-overlay-toggle">Hide Text</span></button>
+<button id="btn-cta-primary" type="button" hidden></button><button id="btn-cta-secondary" type="button" hidden></button>
+
   <!-- فوتر -->
   <footer>
     <div class="footer-slogan">✨ در مسیر درخشیدن همراه شما هستیم ✨</div>
     <p class="copyright">© 2026 GLOW UP NATIONAL BUSINESS ACADEMY — با ما چالش‌ها و سفرهای جدیدی را تجربه کنید</p>
   </footer>
-<script type="module" src="js/golden-journey.js"></script>
+
+<script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // --- Scene Configuration State ---
+    const STATE = {
+      isPlaying: true,
+      walkSpeed: 0.45,
+      charScale: 1.0,
+      cloudSpeed: 1.0,
+      walkProgress: 0.14,
+      gaitPhase: 0,
+      overlayVisible: true
+    };
+
+    // --- Monumental Staircase Constants ---
+    const STAIR = {
+      count: 28,
+      width: 5.0,
+      stepHeight: 0.44,
+      stepDepth: 0.94,
+      startX: -4.1, // Slightly left of center for right-side Persian overlay
+      startY: -4.6,
+      startZ: 10.6
+    };
+    const STAIR_TOTAL_RISE = STAIR.count * STAIR.stepHeight;
+    const STAIR_TOTAL_RUN = STAIR.count * STAIR.stepDepth;
+    const STAIR_ANGLE = Math.atan2(STAIR.stepHeight, STAIR.stepDepth);
+
+    // --- Camera Presets ---
+    const CAMERA_PRESETS = {
+      hero: {
+        pos: new THREE.Vector3(6.6, 1.3, 16.0),
+        target: new THREE.Vector3(-1.5, -0.2, 1.8)
+      },
+      closeup: {
+        pos: new THREE.Vector3(-0.3, 0.35, 9.8),
+        target: new THREE.Vector3(-4.1, -0.6, 5.2)
+      },
+      widesky: {
+        pos: new THREE.Vector3(12.2, 7.6, 20.5),
+        target: new THREE.Vector3(-3.6, 1.4, -1.8)
+      },
+      reset: {
+        pos: new THREE.Vector3(6.6, 1.3, 16.0),
+        target: new THREE.Vector3(-1.5, -0.2, 1.8)
+      }
+    };
+
+    let scene, camera, renderer, controls, clock;
+    let businessmanRig = null;
+    let cloudClusters = [];
+    let sunRaysGroup = null;
+    let particleSystem = null;
+    let plaqueFaceMeshes = [];
+    let cameraLerpTarget = null;
+    let toastTimer = null;
+    // --- Procedural PMREM Environment Map (High-Contrast Luxury Gold Studio Reflections) ---
+    function createProceduralEnvMap(rendererInstance) {
+      const pmrem = new THREE.PMREMGenerator(rendererInstance);
+      pmrem.compileEquirectangularShader();
+
+      const envScene = new THREE.Scene();
+
+      // Rich high-contrast gradient dome so polished gold shows deep amber lows & bright cream highs
+      const skyGeo = new THREE.SphereGeometry(20, 32, 24);
+      const skyMat = new THREE.ShaderMaterial({
+        side: THREE.BackSide,
+        uniforms: {
+          uZenith: { value: new THREE.Color(0x0a3d66) },
+          uMid: { value: new THREE.Color(0x4cb8f0) },
+          uHorizon: { value: new THREE.Color(0xFFEA00) },
+          uGround: { value: new THREE.Color(0xB8860B) }
+        },
+        vertexShader: `
+          varying vec3 vWorldPos;
+          void main() {
+            vWorldPos = position;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          varying vec3 vWorldPos;
+          uniform vec3 uZenith;
+          uniform vec3 uMid;
+          uniform vec3 uHorizon;
+          uniform vec3 uGround;
+          void main() {
+            vec3 d = normalize(vWorldPos);
+            float h = d.y;
+            vec3 col = h > 0.0
+              ? mix(mix(uHorizon, uMid, smoothstep(0.0, 0.3, h)), uZenith, smoothstep(0.28, 1.0, h))
+              : mix(uHorizon, uGround, smoothstep(0.0, -0.45, h));
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `
+      });
+      envScene.add(new THREE.Mesh(skyGeo, skyMat));
+
+      // Intense warm golden key sun orb
+      const sunDisc = new THREE.Mesh(
+        new THREE.SphereGeometry(3.8, 16, 16),
+        new THREE.MeshBasicMaterial({ color: 0xFFFACD })
+      );
+      sunDisc.position.set(-8, 11, -10);
+      envScene.add(sunDisc);
+
+      // High-contrast warm specular light strips for gleaming metallic stair edges
+      const warmStripMat = new THREE.MeshBasicMaterial({ color: 0xFFFACD });
+      const strip1 = new THREE.Mesh(new THREE.BoxGeometry(16, 2.2, 1), warmStripMat);
+      strip1.position.set(10, 7, 6);
+      strip1.lookAt(0, 0, 0);
+      envScene.add(strip1);
+
+      const amberStripMat = new THREE.MeshBasicMaterial({ color: 0xFF9900 });
+      const strip2 = new THREE.Mesh(new THREE.BoxGeometry(14, 1.8, 1), amberStripMat);
+      strip2.position.set(-10, 3, 10);
+      strip2.lookAt(0, 0, 0);
+      envScene.add(strip2);
+
+      // Deep metallic gold reflector below to give 24K mirror gold rich chrome contrast
+      const darkBronzeMat = new THREE.MeshBasicMaterial({ color: 0xB8860B });
+      const floorBounce = new THREE.Mesh(new THREE.BoxGeometry(18, 1, 18), darkBronzeMat);
+      floorBounce.position.set(0, -10, 0);
+      envScene.add(floorBounce);
+
+      const envRT = pmrem.fromScene(envScene, 0.025);
+      pmrem.dispose();
+      return envRT.texture;
+    }
+
+    // --- 1. Custom GLSL Sky Dome (Bright Crisp Sky-Blue -> Luminous Horizon) ---
+    function buildSkyDome() {
+      const skyGeo = new THREE.SphereGeometry(120, 48, 32);
+      const skyMat = new THREE.ShaderMaterial({
+        side: THREE.BackSide,
+        depthWrite: false,
+        uniforms: {
+          uZenithColor: { value: new THREE.Color(0x2d9be8) },   // Crisp bright sky blue
+          uMidSkyColor: { value: new THREE.Color(0x6ec7ff) },   // Soft radiant sky blue
+          uHorizonColor: { value: new THREE.Color(0xdcf1ff) },  // Luminous pale sky-blue horizon
+          uSunDir: { value: new THREE.Vector3(-0.22, 0.36, -0.9).normalize() },
+          uSunColor: { value: new THREE.Color(0xFFFACD) }
+        },
+        vertexShader: `
+          varying vec3 vWorldDirection;
+          void main() {
+            vec4 worldPos = modelMatrix * vec4(position, 1.0);
+            vWorldDirection = normalize(position);
+            gl_Position = projectionMatrix * viewMatrix * worldPos;
+          }
+        `,
+        fragmentShader: `
+          varying vec3 vWorldDirection;
+          uniform vec3 uZenithColor;
+          uniform vec3 uMidSkyColor;
+          uniform vec3 uHorizonColor;
+          uniform vec3 uSunDir;
+          uniform vec3 uSunColor;
+
+          void main() {
+            vec3 dir = normalize(vWorldDirection);
+            float h = clamp(dir.y, -0.2, 1.0);
+
+            // Smooth transition from luminous horizon -> soft sky blue -> crisp azure zenith
+            vec3 col = mix(uHorizonColor, uMidSkyColor, smoothstep(-0.02, 0.28, h));
+            col = mix(col, uZenithColor, smoothstep(0.26, 0.92, h));
+
+            // Warm golden sun glow behind the top golden door
+            float sunDot = max(dot(dir, uSunDir), 0.0);
+            float sunHalo = pow(sunDot, 5.0) * 0.48;
+            float sunCore = pow(sunDot, 64.0) * 0.9;
+            col += uSunColor * (sunHalo + sunCore);
+
+            // Gentle soft pale-blue bottom hemisphere
+            if (dir.y < 0.0) {
+              col = mix(col, vec3(0.76, 0.90, 0.98), smoothstep(0.0, -0.35, dir.y));
+            }
+
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `
+      });
+
+      const skyDome = new THREE.Mesh(skyGeo, skyMat);
+      scene.add(skyDome);
+    }
+
+    // --- 2. Volumetric Soft Golden Sun Rays ---
+    function buildSunRays() {
+      sunRaysGroup = new THREE.Group();
+      const rayOrigin = new THREE.Vector3(STAIR.startX - 1.5, STAIR.startY + STAIR_TOTAL_RISE + 12.5, STAIR.startZ - STAIR_TOTAL_RUN - 10);
+
+      // Radial soft gradient texture for additive light shafts
+      const canvas = document.createElement('canvas');
+      canvas.width = 128;
+      canvas.height = 512;
+      const ctx = canvas.getContext('2d');
+      const grad = ctx.createLinearGradient(0, 0, 0, 512);
+      grad.addColorStop(0.0, 'rgba(255, 244, 198, 0.0)');
+      grad.addColorStop(0.18, 'rgba(255, 238, 178, 0.28)');
+      grad.addColorStop(0.55, 'rgba(255, 226, 148, 0.10)');
+      grad.addColorStop(1.0, 'rgba(255, 220, 130, 0.0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 128, 512);
+
+      // Horizontal soft feather mask
+      const hGrad = ctx.createLinearGradient(0, 0, 128, 0);
+      hGrad.addColorStop(0.0, 'rgba(0,0,0,1)');
+      hGrad.addColorStop(0.5, 'rgba(0,0,0,0)');
+      hGrad.addColorStop(1.0, 'rgba(0,0,0,1)');
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = hGrad;
+      ctx.fillRect(0, 0, 128, 512);
+
+      const rayTex = new THREE.CanvasTexture(canvas);
+      const rayMat = new THREE.MeshBasicMaterial({
+        map: rayTex,
+        transparent: true,
+        opacity: 0.42,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        side: THREE.DoubleSide
+      });
+
+      const configs = [
+        { w: 5.5, h: 36, rotZ: -0.26, offsetX: -3.2, offsetZ: 2.0 },
+        { w: 7.2, h: 42, rotZ: -0.10, offsetX: 0.5, offsetZ: 0.0 },
+        { w: 4.8, h: 34, rotZ: 0.08, offsetX: 3.4, offsetZ: 1.5 },
+        { w: 6.4, h: 38, rotZ: 0.24, offsetX: 6.2, offsetZ: -1.0 },
+        { w: 5.0, h: 32, rotZ: -0.40, offsetX: -5.5, offsetZ: -0.5 }
+      ];
+
+      configs.forEach((cfg, i) => {
+        const plane = new THREE.Mesh(new THREE.PlaneGeometry(cfg.w, cfg.h), rayMat.clone());
+        plane.position.set(rayOrigin.x + cfg.offsetX, rayOrigin.y - 12.5, rayOrigin.z + cfg.offsetZ);
+        plane.rotation.z = cfg.rotZ;
+        plane.rotation.y = 0.22;
+        plane.userData.baseOpacity = 0.34 + (i % 2) * 0.1;
+        plane.userData.phase = i * 1.4;
+        sunRaysGroup.add(plane);
+      });
+
+      scene.add(sunRaysGroup);
+    }
+
+    // --- 3. Initialize Renderer, Scene, Lights & Controls ---
+    function initScene() {
+      const container = document.getElementById('canvas-container');
+      clock = new THREE.Clock();
+
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x52b9e8);
+      scene.fog = new THREE.FogExp2(0x9ed9f0, 0.0145);
+
+      const width = container.clientWidth || window.innerWidth;
+      const height = container.clientHeight || window.innerHeight;
+
+      camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 200);
+      camera.position.copy(CAMERA_PRESETS.hero.pos);
+
+      renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        powerPreference: 'high-performance'
+      });
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.38;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+      container.appendChild(renderer.domElement);
+
+      // Apply procedural PMREM environment reflections
+      scene.environment = createProceduralEnvMap(renderer);
+
+      controls = new OrbitControls(camera, renderer.domElement);
+      controls.target.copy(CAMERA_PRESETS.hero.target);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.06;
+      controls.minDistance = 4.5;
+      controls.maxDistance = 42;
+      controls.maxPolarAngle = Math.PI * 0.56;
+      controls.minPolarAngle = Math.PI * 0.16;
+      controls.update();
+
+      controls.addEventListener('start', () => {
+        cameraLerpTarget = null;
+      });
+
+      buildSkyDome();
+      setupLighting();
+      buildGoldenStaircaseAndArchitecture();
+      buildSummitGoldenDoorAndFlowers();
+      buildBrandPedestal();
+      buildBusinessman();
+      buildVolumetricWhiteClouds();
+      buildSunRays();
+      buildGoldenParticles();
+      setupEventListeners();
+    }
+
+    // --- 4. Scene Lighting (Bright Sky Ambient + Warm Golden Key Sun) ---
+    function setupLighting() {
+      const hemiLight = new THREE.HemisphereLight(0xbbe6ff, 0xFFD000, 1.2);
+      scene.add(hemiLight);
+
+      const sunLight = new THREE.DirectionalLight(0xFFFACD, 2.6);
+      sunLight.position.set(-10, 18, -12);
+      sunLight.castShadow = true;
+      sunLight.shadow.mapSize.set(2048, 2048);
+      sunLight.shadow.camera.near = 2;
+      sunLight.shadow.camera.far = 65;
+      sunLight.shadow.camera.left = -22;
+      sunLight.shadow.camera.right = 22;
+      sunLight.shadow.camera.top = 22;
+      sunLight.shadow.camera.bottom = -22;
+      sunLight.shadow.bias = -0.0005;
+      scene.add(sunLight);
+
+      const fillLight = new THREE.DirectionalLight(0x9ed8ff, 0.95);
+      fillLight.position.set(14, 8, 16);
+      scene.add(fillLight);
+
+      const rimLight = new THREE.DirectionalLight(0xFFEA00, 1.35);
+      rimLight.position.set(-4, 10, 12);
+      scene.add(rimLight);
+    }
+
+    // --- 5. Monumental Rich High-Gloss 24k Golden Staircase & Champagne-Gold Columns ---
+    function buildGoldenStaircaseAndArchitecture() {
+      const archGroup = new THREE.Group();
+
+      // Rich high-gloss 24K mirror gold for staircase treads & handrails
+      const polishedGoldMat = new THREE.MeshPhysicalMaterial({
+        color: 0xFFD700,
+        metalness: 1.0,
+        roughness: 0.015,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.008,
+        reflectivity: 1.0,
+        sheen: 1.0,
+        sheenColor: new THREE.Color(0xFFFACD),
+        emissive: 0xFF9900,
+        emissiveIntensity: 0.42,
+        envMapIntensity: 6.0
+      });
+
+      // Warm champagne-amber gold for risers, nosings & balusters
+      const champagneGoldMat = new THREE.MeshPhysicalMaterial({
+        color: 0xFFFACD,
+        metalness: 1.0,
+        roughness: 0.025,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.01,
+        reflectivity: 1.0,
+        emissive: 0xFFEA00,
+        emissiveIntensity: 0.34,
+        envMapIntensity: 5.2
+      });
+
+      // Deep burnished gold-bronze for side walls, columns & underside slab (contrast against treads)
+      const warmIvoryMat = new THREE.MeshPhysicalMaterial({
+        color: 0xB8860B,
+        metalness: 1.0,
+        roughness: 0.045,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.02,
+        emissive: 0xFF9900,
+        emissiveIntensity: 0.22,
+        envMapIntensity: 4.6
+      });
+
+      // Lower palatial marble landing
+      const landingGeo = new THREE.BoxGeometry(STAIR.width + 3.6, 0.72, 4.2);
+      const landing = new THREE.Mesh(landingGeo, warmIvoryMat);
+      landing.position.set(STAIR.startX, STAIR.startY - 0.36, STAIR.startZ + 2.0);
+      landing.receiveShadow = true;
+      archGroup.add(landing);
+
+      const landingTrim = new THREE.Mesh(
+        new THREE.BoxGeometry(STAIR.width + 3.8, 0.14, 4.4),
+        polishedGoldMat
+      );
+      landingTrim.position.set(STAIR.startX, STAIR.startY - 0.02, STAIR.startZ + 2.0);
+      archGroup.add(landingTrim);
+
+      // Individual wide luxurious high-gloss golden steps
+      const treadGeo = new THREE.BoxGeometry(STAIR.width, 0.11, STAIR.stepDepth + 0.06);
+      const nosingGeo = new THREE.BoxGeometry(STAIR.width + 0.1, 0.065, 0.11);
+      const riserGeo = new THREE.BoxGeometry(STAIR.width - 0.06, STAIR.stepHeight - 0.05, 0.12);
+
+      for (let i = 0; i < STAIR.count; i++) {
+        const yBase = STAIR.startY + i * STAIR.stepHeight;
+        const zCenter = STAIR.startZ - i * STAIR.stepDepth - STAIR.stepDepth * 0.5;
+
+        const riser = new THREE.Mesh(riserGeo, champagneGoldMat);
+        riser.position.set(STAIR.startX, yBase + (STAIR.stepHeight - 0.05) * 0.5, zCenter + STAIR.stepDepth * 0.5 - 0.05);
+        riser.castShadow = true;
+        riser.receiveShadow = true;
+        archGroup.add(riser);
+
+        const tread = new THREE.Mesh(treadGeo, polishedGoldMat);
+        tread.position.set(STAIR.startX, yBase + STAIR.stepHeight - 0.05, zCenter);
+        tread.castShadow = true;
+        tread.receiveShadow = true;
+        archGroup.add(tread);
+
+        const nosing = new THREE.Mesh(nosingGeo, champagneGoldMat);
+        nosing.position.set(STAIR.startX, yBase + STAIR.stepHeight - 0.02, zCenter + STAIR.stepDepth * 0.5);
+        archGroup.add(nosing);
+      }
+
+      // Dual sloped champagne-gold stringers, balustrades & handrails
+      const slopeLen = Math.sqrt(STAIR_TOTAL_RISE * STAIR_TOTAL_RISE + STAIR_TOTAL_RUN * STAIR_TOTAL_RUN);
+      const midY = STAIR.startY + STAIR_TOTAL_RISE * 0.5;
+      const midZ = STAIR.startZ - STAIR_TOTAL_RUN * 0.5;
+
+      const stringerGeo = new THREE.BoxGeometry(0.38, 0.82, slopeLen + 1.2);
+      const railTopGeo = new THREE.BoxGeometry(0.2, 0.13, slopeLen + 1.4);
+      const balusterGeo = new THREE.CylinderGeometry(0.05, 0.066, 1.32, 12);
+
+      [-1, 1].forEach((side) => {
+        const xPos = STAIR.startX + side * (STAIR.width * 0.5 + 0.24);
+
+        const stringer = new THREE.Mesh(stringerGeo, polishedGoldMat);
+        stringer.position.set(xPos, midY - 0.14, midZ);
+        stringer.rotation.x = STAIR_ANGLE;
+        stringer.castShadow = true;
+        stringer.receiveShadow = true;
+        archGroup.add(stringer);
+
+        const handrail = new THREE.Mesh(railTopGeo, polishedGoldMat);
+        handrail.position.set(xPos, midY + 1.5, midZ);
+        handrail.rotation.x = STAIR_ANGLE;
+        handrail.castShadow = true;
+        archGroup.add(handrail);
+
+        for (let i = 0; i <= STAIR.count; i += 2) {
+          const py = STAIR.startY + i * STAIR.stepHeight + 0.78;
+          const pz = STAIR.startZ - i * STAIR.stepDepth;
+          const baluster = new THREE.Mesh(balusterGeo, champagneGoldMat);
+          baluster.position.set(xPos, py, pz);
+          baluster.castShadow = true;
+          archGroup.add(baluster);
+        }
+      });
+
+      // Solid underside support slab
+      const underSlab = new THREE.Mesh(
+        new THREE.BoxGeometry(STAIR.width + 0.2, 0.72, slopeLen + 0.6),
+        warmIvoryMat
+      );
+      underSlab.position.set(STAIR.startX, midY - 0.62, midZ);
+      underSlab.rotation.x = STAIR_ANGLE;
+      underSlab.castShadow = true;
+      archGroup.add(underSlab);
+
+      // Fluted columns + two subtle mid-staircase golden side-banner brand plaques
+      function createFlutedColumn(x, yBase, z, height) {
+        const col = new THREE.Group();
+        const shaft = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.32, 0.36, height, 18),
+          warmIvoryMat
+        );
+        shaft.position.y = height * 0.5;
+        shaft.castShadow = true;
+        shaft.receiveShadow = true;
+        col.add(shaft);
+
+        const base = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.45, 0.95), polishedGoldMat);
+        base.position.y = 0.225;
+        col.add(base);
+
+        const capital = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.38, 1.02), polishedGoldMat);
+        capital.position.y = height + 0.19;
+        col.add(capital);
+
+        col.position.set(x, yBase, z);
+        return col;
+      }
+
+      // Frame left side & add mid-staircase side plaques on both sides
+      archGroup.add(createFlutedColumn(STAIR.startX - 4.0, STAIR.startY - 0.1, STAIR.startZ + 0.6, 8.2));
+      archGroup.add(createFlutedColumn(STAIR.startX - 4.0, STAIR.startY + 3.2, STAIR.startZ - 7.8, 7.6));
+
+      scene.add(archGroup);
+    }
+
+    // --- 5B. Monumental Luminous Double Golden Doorway & Lush 3D Floral Arrangements at the Summit ---
+    function buildSummitGoldenDoorAndFlowers() {
+      const topY = STAIR.startY + STAIR_TOTAL_RISE;
+      const topZ = STAIR.startZ - STAIR_TOTAL_RUN;
+      const group = new THREE.Group();
+      group.position.set(STAIR.startX, topY, topZ);
+
+      const gold24kMat = new THREE.MeshPhysicalMaterial({
+        color: 0xFFD700,
+        metalness: 1.0,
+        roughness: 0.012,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.006,
+        reflectivity: 1.0,
+        sheen: 1.0,
+        sheenColor: new THREE.Color(0xFFFACD),
+        emissive: 0xFF9900,
+        emissiveIntensity: 0.58,
+        envMapIntensity: 5.8
+      });
+
+      const champagneMat = new THREE.MeshPhysicalMaterial({
+        color: 0xFFFACD,
+        metalness: 1.0,
+        roughness: 0.02,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.008,
+        reflectivity: 1.0,
+        emissive: 0xFFEA00,
+        emissiveIntensity: 0.5,
+        envMapIntensity: 5.0
+      });
+
+      const marbleMat = new THREE.MeshStandardMaterial({
+        color: 0xfbf8f1,
+        metalness: 0.06,
+        roughness: 0.28
+      });
+
+      const portalGlowMat = new THREE.MeshBasicMaterial({
+        color: 0xFFFACD,
+        transparent: true,
+        opacity: 0.96
+      });
+
+      // Radiant glowing architectural bulb material
+      const bulbMat = new THREE.MeshBasicMaterial({
+        color: 0xFFFACD
+      });
+
+      // Grand summit marble & gold landing platform
+      const platform = new THREE.Mesh(new THREE.BoxGeometry(STAIR.width + 5.2, 0.8, 5.2), marbleMat);
+      platform.position.set(0, -0.4, -2.4);
+      platform.receiveShadow = true;
+      group.add(platform);
+
+      const platTrim = new THREE.Mesh(new THREE.BoxGeometry(STAIR.width + 5.4, 0.14, 5.4), gold24kMat);
+      platTrim.position.set(0, -0.02, -2.4);
+      group.add(platTrim);
+
+      // Intense glowing inner doorway portal radiance
+      const portalLightPlane = new THREE.Mesh(new THREE.PlaneGeometry(4.0, 6.0), portalGlowMat);
+      portalLightPlane.position.set(0, 3.0, -3.55);
+      group.add(portalLightPlane);
+
+      // Warm golden halo behind the portal
+      const haloPlane = new THREE.Mesh(
+        new THREE.CircleGeometry(5.6, 32),
+        new THREE.MeshBasicMaterial({
+          color: 0xFFEA00,
+          transparent: true,
+          opacity: 0.36,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        })
+      );
+      haloPlane.position.set(0, 4.2, -3.75);
+      group.add(haloPlane);
+
+      // Strong warm portal lights illuminating the top stairs and doors
+      const portalPoint = new THREE.PointLight(0xFFD000, 10.5, 26);
+      portalPoint.position.set(0, 3.4, -1.6);
+      group.add(portalPoint);
+
+      const topArchPoint = new THREE.PointLight(0xFFEA00, 7.5, 22);
+      topArchPoint.position.set(0, 7.6, -1.4);
+      group.add(topArchPoint);
+
+      // Classical fluted golden frame columns + vertical glowing marquee bulbs
+      [-2.35, 2.35].forEach((x) => {
+        const col = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 6.2, 20), gold24kMat);
+        col.position.set(x, 3.1, -3.1);
+        col.castShadow = true;
+        group.add(col);
+
+        const base = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.45, 0.95), champagneMat);
+        base.position.set(x, 0.225, -3.1);
+        group.add(base);
+
+        const cap = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.4, 1.02), champagneMat);
+        cap.position.set(x, 6.3, -3.1);
+        group.add(cap);
+
+        // Glowing warm bulbs lined up the front of each column
+        for (let b = 0; b < 7; b++) {
+          const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 12), bulbMat);
+          bulb.position.set(x, 0.95 + b * 0.82, -2.68);
+          group.add(bulb);
+        }
+      });
+
+      // Ornate Golden Arch Header & Crown Pediment + glowing bulbs around the arch
+      const arch = new THREE.Mesh(new THREE.TorusGeometry(2.35, 0.34, 18, 48, Math.PI), gold24kMat);
+      arch.position.set(0, 6.2, -3.1);
+      group.add(arch);
+
+      for (let i = 0; i <= 10; i++) {
+        const angle = (i / 10) * Math.PI;
+        const bx = Math.cos(angle) * 2.35;
+        const by = 6.2 + Math.sin(angle) * 2.35;
+        const archBulb = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 12), bulbMat);
+        archBulb.position.set(bx, by, -2.72);
+        group.add(archBulb);
+      }
+
+      const headerBeam = new THREE.Mesh(new THREE.BoxGeometry(6.0, 0.55, 0.95), champagneMat);
+      headerBeam.position.set(0, 6.6, -3.1);
+      group.add(headerBeam);
+
+      // Double slightly-opened beveled gold doors with ornate handles
+      [-1, 1].forEach((side) => {
+        const doorPivot = new THREE.Group();
+        doorPivot.position.set(side * 1.9, 0, -3.2);
+        doorPivot.rotation.y = side * -0.42; // Elegantly ajar welcoming arrival
+
+        const leaf = new THREE.Mesh(new THREE.BoxGeometry(1.85, 5.7, 0.16), gold24kMat);
+        leaf.position.set(-side * 0.925, 2.85, 0);
+        leaf.castShadow = true;
+        doorPivot.add(leaf);
+
+        // Recessed beveled decorative panels
+        [1.45, 4.15].forEach((py) => {
+          const panel = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1.9, 0.2), champagneMat);
+          panel.position.set(-side * 0.925, py, 0);
+          doorPivot.add(panel);
+        });
+
+        // Ornate golden ring handle
+        const handle = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.032, 12, 24), champagneMat);
+        handle.position.set(-side * 1.56, 2.45, 0.14);
+        doorPivot.add(handle);
+
+        group.add(doorPivot);
+      });
+
+      // Prominent Official Brand Plaque above the Golden Door Arch/Pediment
+      const summitPlaqueFrame = new THREE.Mesh(new THREE.BoxGeometry(2.65, 1.62, 0.14), gold24kMat);
+      summitPlaqueFrame.position.set(0, 7.85, -2.85);
+      group.add(summitPlaqueFrame);
+
+      const summitPlaqueFace = new THREE.Mesh(
+        new THREE.PlaneGeometry(2.44, 1.44),
+        new THREE.MeshStandardMaterial({
+          map: createCleanPlaqueTexture(),
+          metalness: 0.24,
+          roughness: 0.26,
+          transparent: true
+        })
+      );
+      summitPlaqueFace.position.set(0, 7.85, -2.76);
+      group.add(summitPlaqueFace);
+      plaqueFaceMeshes.push(summitPlaqueFace);
+
+      // Lush 3D Floral Arrangements in Gold & Marble Planters framing the Golden Door
+      const leafMat = new THREE.MeshStandardMaterial({ color: 0x3b7a44, roughness: 0.65 });
+      const flowerColors = [0xffffff, 0xFFFACD, 0xf7c6cc, 0xe8a5b5, 0xFFD000];
+
+
+      function createFloralPlanter(px, pz, scale = 1.0) {
+        const pGroup = new THREE.Group();
+        pGroup.position.set(px, 0, pz);
+        pGroup.scale.setScalar(scale);
+
+        const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.42, 0.85, 16), marbleMat);
+        pot.position.y = 0.425;
+        pGroup.add(pot);
+
+        const potRim = new THREE.Mesh(new THREE.TorusGeometry(0.58, 0.06, 12, 24), gold24kMat);
+        potRim.rotation.x = Math.PI * 0.5;
+        potRim.position.y = 0.85;
+        pGroup.add(potRim);
+
+        // Foliage mound
+        for (let i = 0; i < 8; i++) {
+          const ang = (i / 8) * Math.PI * 2;
+          const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.32, 10, 10), leafMat);
+          leaf.scale.set(1.2, 0.65, 1.0);
+          leaf.position.set(Math.cos(ang) * 0.3, 1.05 + (i % 2) * 0.14, Math.sin(ang) * 0.3);
+          pGroup.add(leaf);
+        }
+
+        // Blooming flower clusters
+        for (let f = 0; f < 14; f++) {
+          const col = flowerColors[f % flowerColors.length];
+          const fMat = new THREE.MeshStandardMaterial({ color: col, roughness: 0.45 });
+          const bloom = new THREE.Mesh(new THREE.SphereGeometry(0.14 + (f % 3) * 0.03, 10, 10), fMat);
+          const ang = f * 2.399;
+          const rad = 0.12 + (f % 4) * 0.13;
+          bloom.position.set(Math.cos(ang) * rad, 1.24 + (f % 3) * 0.12, Math.sin(ang) * rad);
+          pGroup.add(bloom);
+        }
+
+        return pGroup;
+      }
+
+      group.add(createFloralPlanter(-3.3, -2.5, 1.15));
+      group.add(createFloralPlanter(3.3, -2.5, 1.15));
+      group.add(createFloralPlanter(-3.1, -0.8, 0.92));
+      group.add(createFloralPlanter(3.1, -0.8, 0.92));
+
+      scene.add(group);
+    }
+
+    // --- 6. Default Clean Architectural Plaque Texture ---
+    function createCleanPlaqueTexture() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1024;
+      canvas.height = 680;
+      const ctx = canvas.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, '#FFFACD');
+      grad.addColorStop(0.3, '#FFEA00');
+      grad.addColorStop(0.65, '#FFD000');
+      grad.addColorStop(1, '#FF9900');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = '#B8860B';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(42, 42, canvas.width - 84, canvas.height - 84);
+
+      ctx.fillStyle = '#3b2600';
+      ctx.textAlign = 'center';
+      ctx.font = '600 68px "Cinzel", Georgia, serif';
+      ctx.fillText('GLOW UP', canvas.width / 2, 315);
+
+      ctx.font = '500 28px "Cinzel", Georgia, serif';
+      ctx.fillStyle = '#B8860B';
+      ctx.fillText('NATIONAL BUSINESS ACADEMY', canvas.width / 2, 382);
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 8;
+      return tex;
+    }
+
+    // --- 7. White-Marble & Metallic Gold Official Brand Pedestal ---
+    function buildBrandPedestal() {
+      const group = new THREE.Group();
+
+      const marbleMat = new THREE.MeshStandardMaterial({
+        color: 0xfbf8f1,
+        metalness: 0.06,
+        roughness: 0.28
+      });
+
+      const goldMat = new THREE.MeshPhysicalMaterial({
+        color: 0xFFD000,
+        metalness: 1.0,
+        roughness: 0.04,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.02,
+        emissive: 0xFF9900,
+        emissiveIntensity: 0.38,
+        envMapIntensity: 3.2
+      });
+
+      const goldTieMat = new THREE.MeshPhysicalMaterial({
+        color: 0xFFD000,
+        metalness: 1.0,
+        roughness: 0.06,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.04,
+        emissive: 0xB8860B,
+        emissiveIntensity: 0.28,
+        envMapIntensity: 2.8
+      });
+
+      // Pedestal column
+      const column = new THREE.Mesh(new THREE.BoxGeometry(1.52, 2.05, 0.88), marbleMat);
+      column.position.y = 1.025;
+      column.castShadow = true;
+      column.receiveShadow = true;
+      group.add(column);
+
+      // Gold cap & base plinth
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(1.64, 0.1, 0.98), goldMat);
+      cap.position.y = 2.08;
+      group.add(cap);
+
+      const plinth = new THREE.Mesh(new THREE.BoxGeometry(1.72, 0.16, 1.08), goldMat);
+      plinth.position.y = 0.08;
+      group.add(plinth);
+
+      // Gold frame backing for logo plaque
+      const frame = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.88, 0.07), goldMat);
+      frame.position.set(0, 1.32, 0.45);
+      group.add(frame);
+
+      // Aspect-preserved logo face plane (updated directly when user uploads PNG)
+      const faceMat = new THREE.MeshStandardMaterial({
+        map: createCleanPlaqueTexture(),
+        metalness: 0.18,
+        roughness: 0.34,
+        transparent: true
+      });
+      const plaqueFaceMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.18, 0.78), faceMat);
+      plaqueFaceMesh.position.set(0, 1.32, 0.495);
+      group.add(plaqueFaceMesh);
+      plaqueFaceMeshes.push(plaqueFaceMesh);
+
+      group.position.set(STAIR.startX - STAIR.width * 0.5 - 1.25, STAIR.startY, STAIR.startZ + 1.6);
+      group.rotation.y = 0.28;
+      scene.add(group);
+    }
+
+    // --- 8. Refined, Realistically Proportioned 3D Businessman Rig ---
+    function buildBusinessman() {
+      const root = new THREE.Group();
+
+      const suitMat = new THREE.MeshStandardMaterial({
+        color: 0x11141c, // Tailored deep matte-black wool suit
+        metalness: 0.08,
+        roughness: 0.68
+      });
+      const lapelMat = new THREE.MeshStandardMaterial({
+        color: 0x090b10,
+        metalness: 0.22,
+        roughness: 0.42
+      });
+      const shirtMat = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        metalness: 0.02,
+        roughness: 0.8
+      });
+      const goldTieMat = new THREE.MeshStandardMaterial({
+        color: 0xe6be3a,
+        metalness: 0.88,
+        roughness: 0.2
+      });
+      const skinMat = new THREE.MeshStandardMaterial({
+        color: 0xdcb292,
+        metalness: 0.04,
+        roughness: 0.54
+      });
+      const hairMat = new THREE.MeshStandardMaterial({
+        color: 0x1c1510,
+        metalness: 0.1,
+        roughness: 0.58
+      });
+      const shoeMat = new THREE.MeshStandardMaterial({
+        color: 0x09090c,
+        metalness: 0.68,
+        roughness: 0.2
+      });
+
+      const hips = new THREE.Group();
+      hips.position.set(0, 1.02, 0);
+      root.add(hips);
+
+      const pelvis = new THREE.Mesh(new THREE.CylinderGeometry(0.175, 0.165, 0.18, 16), suitMat);
+      pelvis.scale.set(1.12, 1.0, 0.72);
+      pelvis.castShadow = true;
+      hips.add(pelvis);
+
+      const torso = new THREE.Group();
+      torso.position.set(0, 0.09, 0);
+      hips.add(torso);
+
+      // Tapered athletic jacket torso (broader shoulders, tailored waist)
+      const jacketWaist = new THREE.Mesh(new THREE.CylinderGeometry(0.215, 0.178, 0.52, 18), suitMat);
+      jacketWaist.scale.set(1.14, 1.0, 0.66);
+      jacketWaist.position.set(0, 0.26, 0);
+      jacketWaist.castShadow = true;
+      torso.add(jacketWaist);
+
+      // Rounded tailored shoulders
+      const shoulderBar = new THREE.Mesh(new THREE.CapsuleGeometry(0.088, 0.36, 8, 14), suitMat);
+      shoulderBar.rotation.z = Math.PI * 0.5;
+      shoulderBar.position.set(0, 0.5, 0);
+      shoulderBar.castShadow = true;
+      torso.add(shoulderBar);
+
+      // Tailored suit back center seam & vent
+      const vent = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.38, 0.02), lapelMat);
+      vent.position.set(0, 0.23, 0.145);
+      torso.add(vent);
+
+      // White shirt collar & metallic gold tie (front)
+      const shirt = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.26, 0.04), shirtMat);
+      shirt.position.set(0, 0.42, -0.12);
+      torso.add(shirt);
+
+      const tie = new THREE.Mesh(new THREE.BoxGeometry(0.044, 0.24, 0.02), goldTieMat);
+      tie.position.set(0, 0.39, -0.145);
+      torso.add(tie);
+
+      const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.086, 0.106, 0.06, 16), shirtMat);
+      collar.position.set(0, 0.585, 0);
+      torso.add(collar);
+
+      // Head, Neck & Sculpted Hairline
+      const headGroup = new THREE.Group();
+      headGroup.position.set(0, 0.62, 0);
+      torso.add(headGroup);
+
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.068, 0.11, 16), skinMat);
+      neck.position.y = 0.035;
+      headGroup.add(neck);
+
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.12, 22, 22), skinMat);
+      head.scale.set(0.9, 1.1, 0.96);
+      head.position.y = 0.17;
+      head.castShadow = true;
+      headGroup.add(head);
+
+      const hair = new THREE.Mesh(
+        new THREE.SphereGeometry(0.124, 20, 20, 0, Math.PI * 2, 0, Math.PI * 0.62),
+        hairMat
+      );
+      hair.scale.set(0.94, 1.07, 1.02);
+      hair.position.set(0, 0.184, 0.014);
+      headGroup.add(hair);
+
+      function makeArm(side) {
+        const armPivot = new THREE.Group();
+        armPivot.position.set(side * 0.285, 0.49, 0);
+        torso.add(armPivot);
+
+        const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.052, 0.3, 14), suitMat);
+        upper.position.y = -0.15;
+        upper.castShadow = true;
+        armPivot.add(upper);
+
+        const forearmPivot = new THREE.Group();
+        forearmPivot.position.y = -0.3;
+        armPivot.add(forearmPivot);
+
+        const forearm = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.04, 0.27, 14), suitMat);
+        forearm.position.y = -0.135;
+        forearm.castShadow = true;
+        forearmPivot.add(forearm);
+
+        const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.025, 14), shirtMat);
+        cuff.position.y = -0.265;
+        forearmPivot.add(cuff);
+
+        const hand = new THREE.Mesh(new THREE.SphereGeometry(0.04, 12, 12), skinMat);
+        hand.scale.set(0.84, 1.18, 0.72);
+        hand.position.y = -0.31;
+        forearmPivot.add(hand);
+
+        return { armPivot, forearmPivot };
+      }
+
+      function makeLeg(side) {
+        const hipPivot = new THREE.Group();
+        hipPivot.position.set(side * 0.105, -0.04, 0);
+        hips.add(hipPivot);
+
+        const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.088, 0.066, 0.47, 16), suitMat);
+        thigh.position.y = -0.235;
+        thigh.castShadow = true;
+        hipPivot.add(thigh);
+
+        const kneePivot = new THREE.Group();
+        kneePivot.position.y = -0.47;
+        hipPivot.add(kneePivot);
+
+        const calf = new THREE.Mesh(new THREE.CylinderGeometry(0.064, 0.046, 0.45, 16), suitMat);
+        calf.position.y = -0.225;
+        calf.castShadow = true;
+        kneePivot.add(calf);
+
+        const footPivot = new THREE.Group();
+        footPivot.position.y = -0.45;
+        kneePivot.add(footPivot);
+
+        const shoe = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.072, 0.245), shoeMat);
+        shoe.position.set(0, -0.03, -0.055);
+        shoe.castShadow = true;
+        footPivot.add(shoe);
+
+        return { hipPivot, kneePivot, footPivot };
+      }
+
+      const leftArm = makeArm(-1);
+      const rightArm = makeArm(1);
+      const leftLeg = makeLeg(-1);
+      const rightLeg = makeLeg(1);
+
+      scene.add(root);
+      businessmanRig = { root, hips, torso, headGroup, leftArm, rightArm, leftLeg, rightLeg };
+    }
+
+    // --- 9. Soft Pale-Blue Volumetric 3D Clouds with Sunlit Highlights ---
+    function buildVolumetricWhiteClouds() {
+      const puffGeo = new THREE.SphereGeometry(1, 16, 14);
+
+      const matSunlitPaleBlue = new THREE.MeshStandardMaterial({
+        color: 0xe2f4ff,
+        emissive: 0x1e4c70,
+        emissiveIntensity: 0.14,
+        roughness: 0.92,
+        metalness: 0.0
+      });
+
+      const matSoftHighlight = new THREE.MeshStandardMaterial({
+        color: 0xf4fbff,
+        emissive: 0x456b88,
+        emissiveIntensity: 0.12,
+        roughness: 0.9,
+        metalness: 0.0
+      });
+
+      const matCoolUnderside = new THREE.MeshStandardMaterial({
+        color: 0xbde0f7,
+        roughness: 0.95,
+        metalness: 0.0
+      });
+
+      const clusters = [
+        // Foreground & lower framing clouds
+        { x: -12.5, y: -5.2, z: 5.5, scale: 1.5, speed: 0.25 },
+        { x: -3.2, y: -8.2, z: 7.2, scale: 1.9, speed: 0.22 },
+        { x: 5.5, y: -7.5, z: 2.0, scale: 1.7, speed: 0.2 },
+        // Midground flanking clouds
+        { x: -15.2, y: -0.8, z: -4.5, scale: 2.1, speed: 0.18 },
+        { x: -11.5, y: 2.2, z: 8.8, scale: 1.35, speed: 0.28 },
+        { x: 7.2, y: -4.2, z: -9.5, scale: 2.1, speed: 0.16 },
+        // Background expansive clouds
+        { x: -14.0, y: 5.6, z: -16.5, scale: 2.5, speed: 0.14 },
+        { x: -5.2, y: -2.8, z: -19.5, scale: 2.4, speed: 0.13 },
+        { x: 4.5, y: 3.4, z: -21.0, scale: 2.3, speed: 0.15 },
+        { x: -19.5, y: 7.5, z: -20.0, scale: 2.7, speed: 0.11 }
+      ];
+
+      clusters.forEach((cfg, idx) => {
+        const group = new THREE.Group();
+        const puffCount = 7 + (idx % 4);
+
+        for (let p = 0; p < puffCount; p++) {
+          const isTop = p % 3 === 0;
+          const isBottom = p % 3 === 1;
+          const mat = isTop ? matSoftHighlight : isBottom ? matCoolUnderside : matSunlitPaleBlue;
+          const puff = new THREE.Mesh(puffGeo, mat);
+          const s = (0.95 + Math.random() * 0.95) * cfg.scale;
+          puff.scale.set(s * 1.38, s * 0.78, s * 1.05);
+          puff.position.set(
+            (Math.random() - 0.5) * 4.2 * cfg.scale,
+            (isTop ? 0.55 : isBottom ? -0.35 : 0.0) * cfg.scale + (Math.random() - 0.5) * 0.6,
+            (Math.random() - 0.5) * 2.8 * cfg.scale
+          );
+          group.add(puff);
+        }
+
+        group.position.set(cfg.x, cfg.y, cfg.z);
+        scene.add(group);
+
+        cloudClusters.push({
+          group,
+          baseX: cfg.x,
+          baseY: cfg.y,
+          speed: cfg.speed,
+          phase: idx * 1.25,
+          ampX: 1.1 + Math.random() * 1.0,
+          ampY: 0.38 + Math.random() * 0.38
+        });
+      });
+    }
+
+    // --- 10. Delicate Floating Golden Dust Particles ---
+    function buildGoldenParticles() {
+      const count = 380;
+      const positions = new Float32Array(count * 3);
+      const speeds = new Float32Array(count);
+
+      for (let i = 0; i < count; i++) {
+        positions[i * 3] = (Math.random() - 0.5) * 32 - 3;
+        positions[i * 3 + 1] = Math.random() * 22 - 6;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * 30;
+        speeds[i] = 0.25 + Math.random() * 0.48;
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+      const mat = new THREE.PointsMaterial({
+        color: 0xFFEA00,
+        size: 0.14,
+        transparent: true,
+        opacity: 0.9,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+
+      particleSystem = new THREE.Points(geo, mat);
+      particleSystem.userData.speeds = speeds;
+      scene.add(particleSystem);
+    }
+
+    // --- 11. Procedural Ascending Walk Animation ---
+    function updateBusinessman(dt) {
+      if (!businessmanRig) return;
+
+      businessmanRig.root.scale.setScalar(STATE.charScale);
+
+      if (STATE.isPlaying) {
+        STATE.walkProgress += dt * 0.048 * STATE.walkSpeed;
+        STATE.gaitPhase += dt * 5.2 * STATE.walkSpeed;
+      }
+
+      if (STATE.walkProgress > 1.0) STATE.walkProgress = 0.0;
+
+      const stepPos = STATE.walkProgress * STAIR.count;
+      const z = STAIR.startZ - stepPos * STAIR.stepDepth;
+      const y = STAIR.startY + stepPos * STAIR.stepHeight;
+
+      const bob = Math.abs(Math.sin(STATE.gaitPhase)) * 0.055;
+      businessmanRig.root.position.set(STAIR.startX, y + bob, z);
+
+      const s = Math.sin(STATE.gaitPhase);
+      const c = Math.cos(STATE.gaitPhase);
+
+      businessmanRig.torso.rotation.x = -0.14;
+      businessmanRig.torso.rotation.y = s * 0.085;
+      businessmanRig.hips.rotation.y = -s * 0.075;
+      businessmanRig.hips.rotation.z = s * 0.032;
+
+      const leftLift = Math.max(0, -s);
+      const rightLift = Math.max(0, s);
+
+      businessmanRig.leftLeg.hipPivot.rotation.x = s * 0.56 - leftLift * 0.24;
+      businessmanRig.leftLeg.kneePivot.rotation.x = -Math.max(0.08, leftLift * 0.92);
+      businessmanRig.leftLeg.footPivot.rotation.x = leftLift * 0.34;
+
+      businessmanRig.rightLeg.hipPivot.rotation.x = -s * 0.56 - rightLift * 0.24;
+      businessmanRig.rightLeg.kneePivot.rotation.x = -Math.max(0.08, rightLift * 0.92);
+      businessmanRig.rightLeg.footPivot.rotation.x = rightLift * 0.34;
+
+      businessmanRig.leftArm.armPivot.rotation.x = -s * 0.44;
+      businessmanRig.leftArm.forearmPivot.rotation.x = 0.26 + Math.max(0, s) * 0.28;
+
+      businessmanRig.rightArm.armPivot.rotation.x = s * 0.44;
+      businessmanRig.rightArm.forearmPivot.rotation.x = 0.26 + Math.max(0, -s) * 0.28;
+
+      businessmanRig.headGroup.rotation.x = 0.06 + c * 0.025;
+      businessmanRig.headGroup.rotation.y = -s * 0.035;
+    }
+
+    // --- 12. Render & Animation Loop ---
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const elapsed = clock.getElapsedTime();
+
+      updateBusinessman(dt);
+
+      // Independent volumetric cloud drifting
+      cloudClusters.forEach((c) => {
+        const t = elapsed * c.speed * STATE.cloudSpeed + c.phase;
+        c.group.position.x = c.baseX + Math.sin(t) * c.ampX;
+        c.group.position.y = c.baseY + Math.cos(t * 0.72) * c.ampY;
+        const breathe = 1.0 + Math.sin(t * 0.5) * 0.025;
+        c.group.scale.setScalar(breathe);
+      });
+
+      // Gentle sun-ray shimmer
+      if (sunRaysGroup) {
+        sunRaysGroup.children.forEach((ray) => {
+          ray.material.opacity =
+            ray.userData.baseOpacity + Math.sin(elapsed * 0.65 + ray.userData.phase) * 0.08;
+        });
+      }
+
+      // Floating golden dust rising slowly
+      if (particleSystem) {
+        const pos = particleSystem.geometry.attributes.position.array;
+        const speeds = particleSystem.userData.speeds;
+        for (let i = 0; i < speeds.length; i++) {
+          pos[i * 3 + 1] += speeds[i] * dt * 0.68;
+          if (pos[i * 3 + 1] > 15) pos[i * 3 + 1] = -6;
+        }
+        particleSystem.geometry.attributes.position.needsUpdate = true;
+      }
+
+      if (cameraLerpTarget) {
+        camera.position.lerp(cameraLerpTarget.pos, 0.06);
+        controls.target.lerp(cameraLerpTarget.target, 0.06);
+        if (camera.position.distanceTo(cameraLerpTarget.pos) < 0.05) {
+          cameraLerpTarget = null;
+        }
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    // --- 13. UI & Controls Binding ---
+    function showToast(message) {
+      const toast = document.getElementById('toast-msg');
+      const toastText = document.getElementById('toast-text');
+      if (!toast || !toastText) return;
+      toastText.textContent = message;
+      toast.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3200);
+    }
+
+    function setupEventListeners() {
+      window.addEventListener('resize', () => {
+        const container = document.getElementById('canvas-container');
+        const w = container.clientWidth || window.innerWidth;
+        const h = container.clientHeight || window.innerHeight;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      });
+
+      // Drawer toggle
+      const drawer = document.getElementById('control-drawer');
+      document.getElementById('btn-toggle-controls').addEventListener('click', () => {
+        drawer.classList.toggle('closed');
+      });
+      document.getElementById('btn-close-drawer').addEventListener('click', () => {
+        drawer.classList.add('closed');
+      });
+
+      // Play / Pause
+      const iconPlay = document.getElementById('icon-play');
+      const iconPause = document.getElementById('icon-pause');
+      const labelPlayPause = document.getElementById('label-play-pause');
+      document.getElementById('btn-play-pause').addEventListener('click', () => {
+        STATE.isPlaying = !STATE.isPlaying;
+        iconPlay.classList.toggle('hidden', STATE.isPlaying);
+        iconPause.classList.toggle('hidden', !STATE.isPlaying);
+        labelPlayPause.textContent = STATE.isPlaying ? 'Pause Animation' : 'Play Animation';
+      });
+
+      // Reset camera
+      document.getElementById('btn-reset-camera').addEventListener('click', () => {
+        cameraLerpTarget = {
+          pos: CAMERA_PRESETS.hero.pos.clone(),
+          target: CAMERA_PRESETS.hero.target.clone()
+        };
+      });
+
+      // Sliders
+      document.getElementById('slider-walk-speed').addEventListener('input', (e) => {
+        STATE.walkSpeed = parseFloat(e.target.value);
+        document.getElementById('val-walk-speed').textContent = `${STATE.walkSpeed.toFixed(2)}x`;
+      });
+
+      document.getElementById('slider-char-scale').addEventListener('input', (e) => {
+        STATE.charScale = parseFloat(e.target.value);
+        document.getElementById('val-char-scale').textContent = STATE.charScale.toFixed(2);
+      });
+
+      document.getElementById('slider-cloud-speed').addEventListener('input', (e) => {
+        STATE.cloudSpeed = parseFloat(e.target.value);
+        document.getElementById('val-cloud-speed').textContent = `${STATE.cloudSpeed.toFixed(1)}x`;
+      });
+
+      // Camera presets
+      document.querySelectorAll('.cam-preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-preset');
+          if (!CAMERA_PRESETS[key]) return;
+          cameraLerpTarget = {
+            pos: CAMERA_PRESETS[key].pos.clone(),
+            target: CAMERA_PRESETS[key].target.clone()
+          };
+          document.querySelectorAll('.cam-preset-btn').forEach((b) => {
+            b.className = 'cam-preset-btn py-1.5 px-2.5 rounded-lg text-[11px] font-medium bg-white/10 border border-white/20 text-white hover:bg-white/20 transition cursor-pointer';
+          });
+          btn.className = 'cam-preset-btn py-1.5 px-2.5 rounded-lg text-[11px] font-medium bg-[#FFD000]/30 border border-[#FFEA00]/80 text-[#FFFACD] shadow-[0_0_12px_rgba(255,208,0,0.35)] hover:bg-[#FFD000]/45 transition cursor-pointer';
+        });
+      });
+
+      // Upload Official Logo (PNG/JPG) -> Unaltered, aspect-ratio-preserved texture on ALL plaques
+      document.getElementById('logo-file-input').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file || plaqueFaceMeshes.length === 0) return;
+
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            // Preserve exact original aspect ratio inside a clean white-marble canvas
+            const canvas = document.createElement('canvas');
+            canvas.width = 1024;
+            canvas.height = 680;
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = '#fbf8f1';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            const pad = 54;
+            const maxW = canvas.width - pad * 2;
+            const maxH = canvas.height - pad * 2;
+            const ratio = Math.min(maxW / img.width, maxH / img.height);
+            const drawW = img.width * ratio;
+            const drawH = img.height * ratio;
+            const offsetX = (canvas.width - drawW) * 0.5;
+            const offsetY = (canvas.height - drawH) * 0.5;
+
+            ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.colorSpace = THREE.SRGBColorSpace;
+            tex.anisotropy = 8;
+            tex.needsUpdate = true;
+
+            plaqueFaceMeshes.forEach((mesh) => {
+              mesh.material.map = tex;
+              mesh.material.needsUpdate = true;
+            });
+            showToast('لوگوی رسمی بدون تغییر روی تمام پلاک‌های صحنه اعمال شد.');
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Hide / Show Text Overlay toggle
+      const heroOverlay = document.getElementById('hero-overlay');
+      const eyeOpen = document.getElementById('icon-eye-open');
+      const eyeClosed = document.getElementById('icon-eye-closed');
+      const labelOverlay = document.getElementById('label-overlay-toggle');
+      document.getElementById('btn-toggle-overlay').addEventListener('click', () => {
+        STATE.overlayVisible = !STATE.overlayVisible;
+        heroOverlay.classList.toggle('overlay-hidden', !STATE.overlayVisible);
+        eyeOpen.classList.toggle('hidden', !STATE.overlayVisible);
+        eyeClosed.classList.toggle('hidden', STATE.overlayVisible);
+        labelOverlay.textContent = STATE.overlayVisible ? 'Hide Text' : 'Show Text';
+      });
+
+      // CTA buttons feedback
+      document.getElementById('btn-cta-primary').addEventListener('click', () => {
+        showToast('خوش آمدید! مسیر رشد شما در GLOW UP ACADEMY آغاز شد.');
+      });
+      document.getElementById('btn-cta-secondary').addEventListener('click', () => {
+        showToast('در حال نمایش فهرست دوره‌های تخصصی آکادمی...');
+      });
+    }
+
+    window.addEventListener('load', () => {
+      initScene();
+      animate();
+    });
+  </script>
 </body>
 </html>
-<link rel="stylesheet" href="style.css?v=nav-final-4">
