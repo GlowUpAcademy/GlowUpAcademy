@@ -876,19 +876,20 @@
       const archGroup = new THREE.Group();
 
       // Rich high-gloss 24K mirror gold for staircase treads & handrails
-      const polishedGoldMat = new THREE.MeshPhysicalMaterial({
-        color: 0xFFD700,
-        metalness: 1.0,
-        roughness: 0.015,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.008,
-        reflectivity: 1.0,
-        sheen: 1.0,
-        sheenColor: new THREE.Color(0xFFFACD),
-        emissive: 0xFF9900,
-        emissiveIntensity: 0.42,
-        envMapIntensity: 6.0
-      });
+      
+// Ultra-bright 24K liquid mirror gold for staircase treads
+const polishedGoldMat = new THREE.MeshPhysicalMaterial({
+  color: 0xFFD700,
+  metalness: 1.0,
+  roughness: 0.07,
+  clearcoat: 1.0,
+  clearcoatRoughness: 0.025,
+  reflectivity: 1.0,
+  emissive: 0xFFB900,
+  emissiveIntensity: 0.65,
+  envMapIntensity: 5.0
+});
+
 
       // Warm champagne-amber gold for risers, nosings & balusters
       const champagneGoldMat = new THREE.MeshPhysicalMaterial({
