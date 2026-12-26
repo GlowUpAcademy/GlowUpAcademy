@@ -945,7 +945,10 @@ archGroup.add(landingTrim);
         riser.receiveShadow = true;
         archGroup.add(riser);
 
-        const tread = new THREE.Mesh(treadGeo, polishedGoldMat);
+        const tread = new THREE.Mesh(
+  treadGeo,
+  new THREE.MeshBasicMaterial({ color: 0xFF00FF })
+);
         tread.position.set(STAIR.startX, yBase + STAIR.stepHeight - 0.05, zCenter);
         tread.castShadow = true;
         tread.receiveShadow = true;
