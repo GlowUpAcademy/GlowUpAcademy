@@ -923,12 +923,12 @@ color: 0xFF0000,
       landing.receiveShadow = true;
       archGroup.add(landing);
 
-      const landingTrim = new THREE.Mesh(
-        new THREE.BoxGeometry(STAIR.width + 3.8, 0.14, 4.4),
-        
-      );
-      landingTrim.position.set(STAIR.startX, STAIR.startY - 0.02, STAIR.startZ + 2.0);
-      archGroup.add(landingTrim);
+     const landingTrim = new THREE.Mesh(
+  new THREE.BoxGeometry(STAIR.width + 3.8, 0.14, 4.4),
+  polishedGoldMat
+);
+landingTrim.position.set(STAIR.startX, STAIR.startY - 0.02, STAIR.startZ + 2.0);
+archGroup.add(landingTrim);
 
       // Individual wide luxurious high-gloss golden steps
       const treadGeo = new THREE.BoxGeometry(STAIR.width, 0.11, STAIR.stepDepth + 0.06);
