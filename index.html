@@ -6,11 +6,11 @@
   <meta name="google-site-verification" content="SSpHNZ43hrilbB7r5KYBAI4A9H2RI-wccEDCxQNFA38" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>آکادمی ملی کسب و کار گلوآپ | GLOW UP National Business Academy</title>
+  <title>آکادمی ملی توسعه کسب و کار گلوآپ | glow up academy</title>
 <meta name="description" content="آکادمی ملی کسب و کار گلوآپ؛ برگزارکننده کارگاه‌های تخصصی مهارت‌های نرم، کار تیمی، خلاقیت، تست‌های شخصیت‌شناسی و سفرهای خودشناسی و جامعه‌شناسی ویژه کودکان، نوجوانان، جوانان و سازمان‌ها.">
 <meta name="keywords" content="آکادمی ملی کسب و کار گلوآپ, آکادمی گلوآپ, مهارت‌های نرم, کارگاه کار تیمی, سفر خودشناسی, آموزش نوجوانان, Glow Up Academy">
 <meta name="robots" content="index, follow">
-<meta property="og:title" content="آکادمی ملی کسب و کار گلوآپ | GLOW UP">
+<meta property="og:title" content="آکادمی ملی توسعه کسب و کار گلوآپ | glow up academy">
 <meta property="og:description" content="تلفیق علوم انسانی، تربیتی، مهندسی و مدیریت برای شکوفایی استعدادها و آموزش مهارت‌های زندگی و کار تیمی.">
 <meta property="og:url" content="https://glowupacademy.github.io/GlowUpAcademy/">
 <meta property="og:type" content="website">
@@ -70,13 +70,43 @@
 #toast-msg.show{opacity:1}
 #btn-toggle-overlay{position:absolute;top:12px;left:12px;z-index:5}
 @media(max-width:700px){.stairway-art-frame{min-height:390px}#control-drawer{bottom:70px}}
+.glowup-nav-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-inline-start:auto;padding:4px 8px;border-radius:14px;background:rgba(245,250,255,.72);border:1px solid rgba(190,205,220,.55);color:#18334a;white-space:nowrap}
+.glowup-datetime,.topbar-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.glowup-datetime{font-variant-numeric:tabular-nums}.topbar-weather{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;background:rgba(255,211,77,.16);border:1px solid rgba(205,157,38,.34);font-size:12px;font-weight:800;color:#9b6b00}.topbar-weather small{font-size:10px;font-weight:600;opacity:.78}.topbar-weather .weather-icon{font-size:15px}.topbar-clock{font-weight:800;color:#9b6b00;letter-spacing:1px}.topbar-date{font-size:12px;color:#38556b}.language-switch{display:inline-flex;overflow:hidden;border:1px solid #d5a52c;border-radius:999px;background:#fff}.language-option{border:0;background:transparent;color:#29465b;padding:7px 11px;font-size:12px;cursor:pointer}.language-option.active{background:linear-gradient(135deg,#ffe58a,#c88a16);color:#17283a;font-weight:800}.theme-switch{display:inline-flex;align-items:center;gap:6px;border:1px solid #d5a52c;border-radius:999px;background:#fff;color:#29465b;padding:7px 11px;font-size:12px;cursor:pointer}
+/* Full-page day/night appearance, including every content section and fixed controls. */
+body.day-mode{background:#eaf7ff!important;color:#18334a!important;color-scheme:light}body.day-mode main,body.day-mode .hero,body.day-mode .section,body.day-mode footer,body.day-mode .footer,body.day-mode .contact-section{background-color:#eaf7ff!important;color:#18334a!important}body.day-mode .navbar{background:rgba(247,252,255,.98)!important;color:#17364f!important}body.day-mode .navbar a,body.day-mode .navbar .brand-text{color:#17364f!important}body.day-mode .section{background:linear-gradient(180deg,#f4fbff,#dcefff)!important;color:#18334a!important}body.day-mode .section-title,body.day-mode .section h1,body.day-mode .section h2,body.day-mode .section h3,body.day-mode .section p,body.day-mode .hero-title,body.day-mode .hero-lead{color:#18334a!important}body.day-mode .manifesto-box,body.day-mode .pillar-card,body.day-mode .program-card,body.day-mode .channel-card,body.day-mode .contact-card{background:rgba(255,255,255,.9)!important;color:#18334a!important}body.day-mode .glowup-nav-tools{background:rgba(255,255,255,.94);color:#17364f}body.day-mode .topbar-date{color:#244b66}
+body:not(.day-mode){background:#071525!important;color:#e9f3ff!important;color-scheme:dark}body:not(.day-mode) .navbar{background:rgba(5,20,36,.98)!important;color:#f4f7fb!important}body:not(.day-mode) .navbar a,body:not(.day-mode) .navbar .brand-text{color:#f4f7fb!important}body:not(.day-mode) main,body:not(.day-mode) .hero,body:not(.day-mode) .section,body:not(.day-mode) footer,body:not(.day-mode) .footer,body:not(.day-mode) .contact-section{background-color:#0a1c30!important;color:#e9f3ff!important}body:not(.day-mode) .section{background:linear-gradient(180deg,#0a1c30,#102b45)!important}body:not(.day-mode) .section-title,body:not(.day-mode) .section h1,body:not(.day-mode) .section h2,body:not(.day-mode) .section h3,body:not(.day-mode) .section p,body:not(.day-mode) .hero-title,body:not(.day-mode) .hero-lead{color:#e9f3ff!important}body:not(.day-mode) .manifesto-box,body:not(.day-mode) .pillar-card,body:not(.day-mode) .program-card,body:not(.day-mode) .channel-card,body:not(.day-mode) .contact-card{background:rgba(17,43,67,.94)!important;color:#e9f3ff!important}body:not(.day-mode) .glowup-nav-tools{background:rgba(12,35,56,.95);border-color:rgba(255,211,77,.3);color:#f3f7ff}body:not(.day-mode) .topbar-date{color:#d5e8f7}body:not(.day-mode) .topbar-weather{color:#ffe08a;background:rgba(255,211,77,.10);border-color:rgba(255,211,77,.28)}body:not(.day-mode) input,body:not(.day-mode) select,body:not(.day-mode) textarea{background:#102b45!important;color:#f4f7fb!important;border-color:#52718d!important}
+@media(max-width:900px){.glowup-nav-tools{width:100%;justify-content:center;margin:8px 0 0;white-space:normal}.navbar{flex-wrap:wrap}}@media(max-width:600px){.glowup-nav-tools{gap:6px}.glowup-datetime{justify-content:center;width:100%}.topbar-actions{justify-content:center;width:100%}.language-option,.theme-switch{padding:6px 9px}}
 </style>
+
+<style id="glowup-requested-layout-and-contrast">
+/* Navigation remains in its own row; the information strip sits immediately below it. */
+.navbar{display:flex!important;align-items:center!important;justify-content:flex-start!important;direction:rtl!important;width:100%!important;}
+.navbar .brand{flex:0 0 auto!important;}
+.navbar .nav-menu{margin-left:auto!important;margin-right:0!important;direction:rtl!important;}
+.glowup-info-row{width:100%!important;min-height:48px!important;box-sizing:border-box!important;margin:0!important;border-radius:0!important;padding:7px clamp(12px,3vw,36px)!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;flex-wrap:nowrap!important;}
+.glowup-info-row .glowup-datetime,.glowup-info-row .topbar-actions{display:flex!important;align-items:center!important;justify-content:center!important;flex-wrap:nowrap!important;white-space:nowrap!important;}
+.glowup-info-row .glowup-datetime{gap:12px!important}.glowup-info-row .topbar-actions{gap:10px!important}
+body.day-mode,body.day-mode main,body.day-mode .hero,body.day-mode .section,body.day-mode footer,body.day-mode .footer,body.day-mode .contact-section{background:#fff!important;color:#000!important;}
+body.day-mode :is(h1,h2,h3,h4,h5,h6,p,li,label,small,strong,span,.section-title,.hero-title,.hero-lead,.brand-text,.nav-menu a){color:#000!important;}
+body.day-mode .navbar{background:#fff!important;color:#000!important;}
+body.day-mode .manifesto-box,body.day-mode .pillar-card,body.day-mode .program-card,body.day-mode .channel-card,body.day-mode .contact-card{background:#fff!important;color:#000!important;border-color:#dedede!important;}
+body:not(.day-mode),body:not(.day-mode) main,body:not(.day-mode) .hero,body:not(.day-mode) .section,body:not(.day-mode) footer,body:not(.day-mode) .footer,body:not(.day-mode) .contact-section{background:#071525!important;color:#fff!important;}
+body:not(.day-mode) :is(h1,h2,h3,h4,h5,h6,p,li,label,small,strong,span,.section-title,.hero-title,.hero-lead,.brand-text,.nav-menu a){color:#fff!important;}
+body:not(.day-mode) .navbar{background:#050f1d!important;color:#fff!important;}
+body:not(.day-mode) .manifesto-box,body:not(.day-mode) .pillar-card,body:not(.day-mode) .program-card,body:not(.day-mode) .channel-card,body:not(.day-mode) .contact-card{background:#10243a!important;color:#fff!important;border-color:#29445f!important;}
+body.day-mode .topbar-clock,body.day-mode .topbar-date,body.day-mode .topbar-weather,body.day-mode .language-option,body.day-mode .theme-switch{color:#000!important;}
+body:not(.day-mode) .topbar-clock,body:not(.day-mode) .topbar-date,body:not(.day-mode) .topbar-weather,body:not(.day-mode) .language-option,body:not(.day-mode) .theme-switch{color:#fff!important;}
+@media(max-width:900px){.glowup-info-row{flex-wrap:wrap!important;justify-content:center!important}.glowup-info-row .glowup-datetime,.glowup-info-row .topbar-actions{flex-wrap:wrap!important}.navbar .nav-menu{margin-left:0!important}}
+@media(max-width:560px){.glowup-info-row{gap:8px!important}.glowup-info-row .glowup-datetime{gap:7px!important}.glowup-info-row .topbar-actions{gap:7px!important}}
+</style>
+
 </head>
-<body>
+<body class="day-mode">
+
+<div id="google_translate_element" style="display:none"></div>
 
 <!-- نوار ناوبری اصلی -->
-<nav class="navbar">
-  <a href="#" class="brand">
+<nav class="navbar"><a href="#" class="brand">
     <img
       class="brand-logo"
       src="glow up academyآکادمی ملی کسب و کار گلو آپ.png"
@@ -95,7 +125,20 @@
     <li><a href="#showcase">نمونه فعالیت‌ها</a></li>
     <li><a href="#contact">ارتباط با ما</a></li>
   </ul>
+
 </nav>
+
+<!-- نوار اطلاعات در یک ردیف مستقل، دقیقاً زیر ناوبری -->
+<div class="glowup-nav-tools glowup-info-row" dir="rtl">
+  <div class="glowup-datetime"><span class="topbar-clock" id="glowup-clock">--:--:--</span><span class="topbar-date" id="glowup-date">---</span><span class="topbar-weather" id="glowup-weather" title="دمای هوای تهران"><span class="weather-icon" id="weather-icon">🌤️</span><span id="weather-temp">--°</span><small id="weather-city">تهران</small></span></div>
+  <div class="topbar-actions">
+    <div class="language-switch" role="group" aria-label="انتخاب زبان">
+      <button type="button" class="language-option active" id="lang-fa" aria-pressed="true">فارسی</button>
+      <button type="button" class="language-option" id="lang-en" aria-pressed="false">English</button>
+    </div>
+    <button type="button" class="theme-switch" id="glowup-theme-toggle" aria-label="تغییر حالت روز و شب"><span id="theme-icon">☀️</span><span id="theme-label">حالت روز</span></button>
+  </div>
+</div>
 
 
 
@@ -527,11 +570,12 @@
   <div style="margin:12px 0"><label for="slider-walk-speed">Walking Speed <span id="val-walk-speed">0.45x</span></label><input id="slider-walk-speed" class="gold-slider" type="range" min="0.1" max="2" step="0.05" value="0.45"></div>
   <div style="margin:12px 0"><label for="slider-char-scale">Character Scale <span id="val-char-scale">1.00</span></label><input id="slider-char-scale" class="gold-slider" type="range" min="0.7" max="1.45" step="0.05" value="1"></div>
   <div style="margin:12px 0"><label for="slider-cloud-speed">Cloud Drift Speed <span id="val-cloud-speed">1.0x</span></label><input id="slider-cloud-speed" class="gold-slider" type="range" min="0" max="3" step="0.1" value="1"></div>
+  <div style="margin:14px 0;padding:12px;border:1px solid #FFD70066;border-radius:12px;background:#FFD70012"><label for="slider-doorway-light">شدة إضاءة إطار المدخل <span id="val-doorway-light">1.0x</span></label><input id="slider-doorway-light" class="gold-slider" type="range" min="1" max="30" step="0.1" value="1"><div style="display:flex;justify-content:space-between;font-size:11px;color:#fff9">حداقل: نور فعلی <span>حداکثر: انتشار بسیار گسترده</span></div></div>
   <div style="margin:12px 0"><div style="margin-bottom:7px">Camera Presets</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:7px"><button class="cam-preset-btn glass-control" data-preset="hero" style="padding:7px">Hero View</button><button class="cam-preset-btn glass-control" data-preset="closeup" style="padding:7px">Close-up</button><button class="cam-preset-btn glass-control" data-preset="widesky" style="padding:7px">Wide Sky</button><button class="cam-preset-btn glass-control" data-preset="reset" style="padding:7px">Reset</button></div></div>
   <div style="border-top:1px solid #ffffff33;padding-top:12px;margin-top:12px"><label for="logo-file-input">لوگوی رسمی روی پلاک سه‌بعدی</label><input id="logo-file-input" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" style="display:block;width:100%;margin-top:8px"></div>
 </aside>
 <div id="toast-msg"><span id="toast-text">صحنه سه‌بعدی آماده است.</span></div>
-<button id="btn-toggle-overlay" type="button" class="glass-control" style="position:fixed;top:14px;left:14px;z-index:9999;padding:8px 12px;border-radius:999px;font-size:11px"><svg id="icon-eye-open" width="14" height="14" viewBox="0 0 24 24" style="display:inline"><circle cx="12" cy="12" r="3" fill="none" stroke="#FFEA00" stroke-width="2"/><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12" fill="none" stroke="#FFEA00" stroke-width="2"/></svg><svg id="icon-eye-closed" class="hidden" width="14" height="14" viewBox="0 0 24 24"><path d="M3 3l18 18M2 12s3-7 10-7m10 7s-3 7-10 7" fill="none" stroke="currentColor" stroke-width="2"/></svg> <span id="label-overlay-toggle">Hide Text</span></button>
+
 <button id="btn-cta-primary" type="button" hidden></button><button id="btn-cta-secondary" type="button" hidden></button>
 
   <!-- فوتر -->
@@ -551,8 +595,7 @@
       charScale: 1.0,
       cloudSpeed: 1.0,
       walkProgress: 0.14,
-      gaitPhase: 0,
-      overlayVisible: true
+      gaitPhase: 0
     };
 
     // --- Monumental Staircase Constants ---
@@ -792,8 +835,9 @@
       clock = new THREE.Clock();
 
       scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x52b9e8);
-      scene.fog = new THREE.FogExp2(0x9ed9f0, 0.0145);
+      scene.background = new THREE.Color(document.body.classList.contains('day-mode') ? 0x79c9ef : 0x142b4b);
+      scene.fog = new THREE.FogExp2(document.body.classList.contains('day-mode') ? 0x9ed9f0 : 0x203a57, 0.0145);
+      window.__glowupSetSceneTheme = (isDay) => { if (scene) { scene.background.set(isDay ? 0x79c9ef : 0x142b4b); if (scene.fog) scene.fog.color.set(isDay ? 0x9ed9f0 : 0x203a57); } };
 
       const width = container.clientWidth || window.innerWidth;
       const height = container.clientHeight || window.innerHeight;
@@ -810,7 +854,7 @@
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.38;
+      renderer.toneMappingExposure = 1.62;
       renderer.outputColorSpace = THREE.SRGBColorSpace;
 
       container.appendChild(renderer.domElement);
@@ -875,44 +919,34 @@
     function buildGoldenStaircaseAndArchitecture() {
       const archGroup = new THREE.Group();
 
-      // Rich high-gloss 24K mirror gold for staircase treads & handrails
-      const polishedGoldMat = new THREE.MeshPhysicalMaterial({
-        color: 0xFFD700,
-        metalness: 1.0,
-        roughness: 0.015,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.008,
-        reflectivity: 1.0,
-        sheen: 1.0,
-        sheenColor: new THREE.Color(0xFFFACD),
-        emissive: 0xFF9900,
-        emissiveIntensity: 0.42,
-        envMapIntensity: 6.0
+      // Stable satin-gold architecture: deliberately low-reflection, no mirror finish.
+      const polishedGoldMat = new THREE.MeshStandardMaterial({
+        color: 0xD9A521,
+        metalness: 0.12,
+        roughness: 0.78,
+        emissive: 0x5A3A00,
+        emissiveIntensity: 0.10,
+        envMapIntensity: 0
       });
 
-      // Warm champagne-amber gold for risers, nosings & balusters
-      const champagneGoldMat = new THREE.MeshPhysicalMaterial({
-        color: 0xFFFACD,
-        metalness: 1.0,
-        roughness: 0.025,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.01,
-        reflectivity: 1.0,
-        emissive: 0xFFEA00,
-        emissiveIntensity: 0.34,
-        envMapIntensity: 5.2
+      // Matching warm gold for risers, nosings and balusters.
+      const champagneGoldMat = new THREE.MeshStandardMaterial({
+        color: 0xE2B638,
+        metalness: 0.10,
+        roughness: 0.82,
+        emissive: 0x684600,
+        emissiveIntensity: 0.08,
+        envMapIntensity: 0
       });
 
-      // Deep burnished gold-bronze for side walls, columns & underside slab (contrast against treads)
-      const warmIvoryMat = new THREE.MeshPhysicalMaterial({
-        color: 0xB8860B,
-        metalness: 1.0,
-        roughness: 0.045,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.02,
-        emissive: 0xFF9900,
-        emissiveIntensity: 0.22,
-        envMapIntensity: 4.6
+      // Rich solid gold for side walls, columns and the underside.
+      const warmIvoryMat = new THREE.MeshStandardMaterial({
+        color: 0xC89516,
+        metalness: 0.08,
+        roughness: 0.88,
+        emissive: 0x4D3100,
+        emissiveIntensity: 0.08,
+        envMapIntensity: 0
       });
 
       // Lower palatial marble landing
@@ -922,12 +956,12 @@
       landing.receiveShadow = true;
       archGroup.add(landing);
 
-      const landingTrim = new THREE.Mesh(
-        new THREE.BoxGeometry(STAIR.width + 3.8, 0.14, 4.4),
-        polishedGoldMat
-      );
-      landingTrim.position.set(STAIR.startX, STAIR.startY - 0.02, STAIR.startZ + 2.0);
-      archGroup.add(landingTrim);
+     const landingTrim = new THREE.Mesh(
+  new THREE.BoxGeometry(STAIR.width + 3.8, 0.14, 4.4),
+  polishedGoldMat
+);
+landingTrim.position.set(STAIR.startX, STAIR.startY - 0.02, STAIR.startZ + 2.0);
+archGroup.add(landingTrim);
 
       // Individual wide luxurious high-gloss golden steps
       const treadGeo = new THREE.BoxGeometry(STAIR.width, 0.11, STAIR.stepDepth + 0.06);
@@ -944,10 +978,13 @@
         riser.receiveShadow = true;
         archGroup.add(riser);
 
-        const tread = new THREE.Mesh(treadGeo, polishedGoldMat);
+        const tread = new THREE.Mesh(
+          treadGeo,
+          new THREE.MeshBasicMaterial({ color: 0xD9A521, toneMapped: false })
+        );
         tread.position.set(STAIR.startX, yBase + STAIR.stepHeight - 0.05, zCenter);
-        tread.castShadow = true;
-        tread.receiveShadow = true;
+        tread.castShadow = false;
+        tread.receiveShadow = false;
         archGroup.add(tread);
 
         const nosing = new THREE.Mesh(nosingGeo, champagneGoldMat);
@@ -1038,48 +1075,91 @@
       const group = new THREE.Group();
       group.position.set(STAIR.startX, topY, topZ);
 
-      const gold24kMat = new THREE.MeshPhysicalMaterial({
-        color: 0xFFD700,
-        metalness: 1.0,
-        roughness: 0.012,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.006,
-        reflectivity: 1.0,
-        sheen: 1.0,
-        sheenColor: new THREE.Color(0xFFFACD),
-        emissive: 0xFF9900,
-        emissiveIntensity: 0.58,
-        envMapIntensity: 5.8
+      // Bright, readable gold for the entrance frame; restrained reflections and
+      // a warm emissive component keep the frame visibly illuminated.
+      const gold24kMat = new THREE.MeshStandardMaterial({
+        color: 0xFFD02F,
+        metalness: 0.18,
+        roughness: 0.30,
+        emissive: 0xFFB000,
+        emissiveIntensity: 1.35,
+        envMapIntensity: 0.35
       });
 
-      const champagneMat = new THREE.MeshPhysicalMaterial({
-        color: 0xFFFACD,
-        metalness: 1.0,
-        roughness: 0.02,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.008,
-        reflectivity: 1.0,
-        emissive: 0xFFEA00,
-        emissiveIntensity: 0.5,
-        envMapIntensity: 5.0
+      const champagneMat = new THREE.MeshStandardMaterial({
+        color: 0xFFF0A8,
+        metalness: 0.12,
+        roughness: 0.34,
+        emissive: 0xFFD34E,
+        emissiveIntensity: 1.05,
+        envMapIntensity: 0.25
       });
 
       const marbleMat = new THREE.MeshStandardMaterial({
-        color: 0xfbf8f1,
-        metalness: 0.06,
-        roughness: 0.28
+        color: 0xF4E4B7,
+        metalness: 0.04,
+        roughness: 0.88,
+        emissive: 0x5A3B0A,
+        emissiveIntensity: 0.06,
+        envMapIntensity: 0
       });
 
       const portalGlowMat = new THREE.MeshBasicMaterial({
-        color: 0xFFFACD,
+        color: 0xFFFFFF,
         transparent: true,
-        opacity: 0.96
+        opacity: 1.0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        toneMapped: false
+      });
+
+      // Soft golden-yellow atmospheric spill: a feathered rectangular wash,
+      // not a hard circular halo. It spreads light visibly around the doorway.
+      const makeGlowTexture = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 512; canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+        const grad = ctx.createRadialGradient(256, 250, 18, 256, 250, 248);
+        grad.addColorStop(0, 'rgba(255,248,190,0.95)');
+        grad.addColorStop(0.22, 'rgba(255,214, seventy,0.72)'.replace('seventy','190'));
+        grad.addColorStop(0.52, 'rgba(255,174,24,0.34)');
+        grad.addColorStop(0.78, 'rgba(255,190,45,0.12)');
+        grad.addColorStop(1, 'rgba(255,190,45,0)');
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, 512, 512);
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      };
+      const ambientSpillMat = new THREE.MeshBasicMaterial({
+        map: makeGlowTexture(), color: 0xFFD34E, transparent: true,
+        opacity: 0.62, blending: THREE.AdditiveBlending,
+        depthWrite: false, toneMapped: false, side: THREE.DoubleSide
+      });
+      const floorSpillMat = new THREE.MeshBasicMaterial({
+        map: makeGlowTexture(), color: 0xFFC52E, transparent: true,
+        opacity: 0.52, blending: THREE.AdditiveBlending,
+        depthWrite: false, toneMapped: false, side: THREE.DoubleSide
       });
 
       // Radiant glowing architectural bulb material
       const bulbMat = new THREE.MeshBasicMaterial({
         color: 0xFFFACD
       });
+
+      // Broad, feathered gold/yellow radiance around the full entrance.
+      const ambientSpill = new THREE.Mesh(new THREE.PlaneGeometry(13.5, 11.5), ambientSpillMat);
+      ambientSpill.position.set(0, 5.0, -3.72);
+      group.add(ambientSpill);
+      const sideSpillL = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 8.5), ambientSpillMat);
+      sideSpillL.position.set(-4.0, 4.2, -2.95);
+      group.add(sideSpillL);
+      const sideSpillR = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 8.5), ambientSpillMat);
+      sideSpillR.position.set(4.0, 4.2, -2.95);
+      group.add(sideSpillR);
+      const floorSpill = new THREE.Mesh(new THREE.PlaneGeometry(12.5, 8.0), floorSpillMat);
+      floorSpill.rotation.x = -Math.PI / 2;
+      floorSpill.position.set(0, 0.035, -0.7);
+      group.add(floorSpill);
 
       // Grand summit marble & gold landing platform
       const platform = new THREE.Mesh(new THREE.BoxGeometry(STAIR.width + 5.2, 0.8, 5.2), marbleMat);
@@ -1092,32 +1172,102 @@
       group.add(platTrim);
 
       // Intense glowing inner doorway portal radiance
-      const portalLightPlane = new THREE.Mesh(new THREE.PlaneGeometry(4.0, 6.0), portalGlowMat);
-      portalLightPlane.position.set(0, 3.0, -3.55);
+      const portalLightPlane = new THREE.Mesh(new THREE.PlaneGeometry(4.25, 6.35), portalGlowMat);
+      portalLightPlane.position.set(0, 3.05, -3.55);
       group.add(portalLightPlane);
 
-      // Warm golden halo behind the portal
-      const haloPlane = new THREE.Mesh(
-        new THREE.CircleGeometry(5.6, 32),
-        new THREE.MeshBasicMaterial({
-          color: 0xFFEA00,
-          transparent: true,
-          opacity: 0.36,
-          blending: THREE.AdditiveBlending,
-          depthWrite: false
-        })
-      );
-      haloPlane.position.set(0, 4.2, -3.75);
-      group.add(haloPlane);
+      // Broad heavenly light curtains behind the doorway, visible from the front.
+      [-1, 0, 1].forEach((lane) => {
+        const ray = new THREE.Mesh(
+          new THREE.PlaneGeometry(lane === 0 ? 1.35 : 0.82, 8.8),
+          new THREE.MeshBasicMaterial({
+            color: lane === 0 ? 0xFFFFFF : 0xFFF0C2,
+            transparent: true,
+            opacity: lane === 0 ? 0.30 : 0.20,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+            toneMapped: false
+          })
+        );
+        ray.position.set(lane * 1.45, 4.0, -3.48);
+        group.add(ray);
+      });
+
+      // No circular halo: illumination is confined to the architectural doorway frame.
+      const doorwayLights = [];
+      const addDoorwayLight = (light) => {
+        group.add(light);
+        doorwayLights.push({ light, baseIntensity: light.intensity, baseDistance: light.distance });
+      };
 
       // Strong warm portal lights illuminating the top stairs and doors
-      const portalPoint = new THREE.PointLight(0xFFD000, 10.5, 26);
-      portalPoint.position.set(0, 3.4, -1.6);
-      group.add(portalPoint);
+      const portalPoint = new THREE.PointLight(0xFFD34D, 240, 110);
+      portalPoint.position.set(0, 3.8, -1.4);
+      addDoorwayLight(portalPoint);
 
-      const topArchPoint = new THREE.PointLight(0xFFEA00, 7.5, 22);
-      topArchPoint.position.set(0, 7.6, -1.4);
-      group.add(topArchPoint);
+      const topArchPoint = new THREE.PointLight(0xFFCC33, 210, 105);
+      topArchPoint.position.set(0, 8.0, -1.2);
+      addDoorwayLight(topArchPoint);
+
+      // Extra high-intensity heavenly radiance above and around the doorway.
+      const crownLight = new THREE.PointLight(0xFFF0A8, 185, 110);
+      crownLight.position.set(0, 10.2, -3.0);
+      addDoorwayLight(crownLight);
+      const frontBounceLight = new THREE.PointLight(0xFFB900, 175, 105);
+      frontBounceLight.position.set(0, 5.0, 5.0);
+      addDoorwayLight(frontBounceLight);
+
+      // Soft additive reflection pool on the landing, directly in front of the portal.
+      const reflectedLight = new THREE.Mesh(
+        new THREE.PlaneGeometry(8.8, 5.8),
+        new THREE.MeshBasicMaterial({
+          color: 0xFFF0B8,
+          transparent: true,
+          opacity: 0.42,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+          toneMapped: false
+        })
+      );
+      reflectedLight.rotation.x = -Math.PI / 2;
+      reflectedLight.position.set(0, 0.018, -0.05);
+      group.add(reflectedLight);
+
+      // Broad, overlapping fills keep the complete entrance bright and readable.
+      const doorwayFill = new THREE.PointLight(0xFFD34D, 150, 105);
+      doorwayFill.position.set(0, 4.2, 3.2);
+      addDoorwayLight(doorwayFill);
+      const overheadHeavenLight = new THREE.PointLight(0xFFDA66, 190, 110);
+      overheadHeavenLight.position.set(0, 11.0, -2.0);
+      addDoorwayLight(overheadHeavenLight);
+      const portalLeftFill = new THREE.PointLight(0xFFF0CF, 30, 38);
+      portalLeftFill.position.set(-3.4, 5.2, 0.4);
+      addDoorwayLight(portalLeftFill);
+      const portalRightFill = new THREE.PointLight(0xFFF0CF, 30, 38);
+      portalRightFill.position.set(3.4, 5.2, 0.4);
+      addDoorwayLight(portalRightFill);
+
+      const doorwaySideFillL = new THREE.PointLight(0xFFE6A0, 18, 30);
+      doorwaySideFillL.position.set(-4.2, 3.8, -1.8);
+      addDoorwayLight(doorwaySideFillL);
+
+      const doorwaySideFillR = new THREE.PointLight(0xFFE6A0, 18, 30);
+      doorwaySideFillR.position.set(4.2, 3.8, -1.8);
+      addDoorwayLight(doorwaySideFillR);
+
+      // Very wide golden/yellow atmospheric lights: illuminate the entire stairway and nearby scene.
+      const wideGoldWash = new THREE.PointLight(0xFFD21F, 420, 190);
+      wideGoldWash.position.set(0, 7.5, 7.0);
+      addDoorwayLight(wideGoldWash);
+      const wideAmberLeft = new THREE.PointLight(0xFFB900, 260, 155);
+      wideAmberLeft.position.set(-9, 5.0, 1.0);
+      addDoorwayLight(wideAmberLeft);
+      const wideAmberRight = new THREE.PointLight(0xFFB900, 260, 155);
+      wideAmberRight.position.set(9, 5.0, 1.0);
+      addDoorwayLight(wideAmberRight);
+      const skyGoldBounce = new THREE.PointLight(0xFFE27A, 300, 180);
+      skyGoldBounce.position.set(0, 15, -1.0);
+      addDoorwayLight(skyGoldBounce);
 
       // Classical fluted golden frame columns + vertical glowing marquee bulbs
       [-2.35, 2.35].forEach((x) => {
@@ -1159,6 +1309,51 @@
       const headerBeam = new THREE.Mesh(new THREE.BoxGeometry(6.0, 0.55, 0.95), champagneMat);
       headerBeam.position.set(0, 6.6, -3.1);
       group.add(headerBeam);
+
+      // Continuous, clearly visible golden LED outlines: the doorway itself
+      // glows as a bright architectural feature, not only through point lights.
+      const ledGold = new THREE.MeshBasicMaterial({
+        color: 0xFFF0A0, toneMapped: false
+      });
+      const ledWhite = new THREE.MeshBasicMaterial({
+        color: 0xFFFFFF, toneMapped: false
+      });
+      [-2.72, 2.72].forEach((x) => {
+        const verticalGold = new THREE.Mesh(new THREE.BoxGeometry(0.105, 6.35, 0.12), ledGold);
+        verticalGold.position.set(x, 3.15, -2.48);
+        group.add(verticalGold);
+        const verticalWhite = new THREE.Mesh(new THREE.BoxGeometry(0.035, 6.15, 0.14), ledWhite);
+        verticalWhite.position.set(x, 3.15, -2.39);
+        group.add(verticalWhite);
+      });
+      const topGoldLED = new THREE.Mesh(new THREE.BoxGeometry(5.55, 0.12, 0.13), ledGold);
+      topGoldLED.position.set(0, 6.78, -2.48);
+      group.add(topGoldLED);
+      const topWhiteLED = new THREE.Mesh(new THREE.BoxGeometry(5.35, 0.035, 0.15), ledWhite);
+      topWhiteLED.position.set(0, 6.78, -2.38);
+      group.add(topWhiteLED);
+
+      // Frame-only illumination: no circular backdrop and no detached radial beams.
+      // The continuous LED strips and marquee bulbs trace the doorway itself.
+      window.__glowupDoorwayLighting = {
+        lights: doorwayLights,
+        setLevel(level) {
+          const factor = Math.max(1, Math.min(30, Number(level) || 1));
+          doorwayLights.forEach(({ light, baseIntensity, baseDistance }) => {
+            light.intensity = baseIntensity * factor;
+            light.distance = baseDistance + (factor - 1) * 18;
+          });
+          gold24kMat.emissiveIntensity = 1.35 + (factor - 1) * 0.95;
+          champagneMat.emissiveIntensity = 1.05 + (factor - 1) * 0.78;
+          // The same control expands the soft gold/yellow atmospheric spill.
+          ambientSpillMat.opacity = Math.min(0.98, 0.62 + (factor - 1) * 0.018);
+          floorSpillMat.opacity = Math.min(0.96, 0.52 + (factor - 1) * 0.018);
+          ambientSpill.scale.setScalar(1 + (factor - 1) * 0.22);
+          sideSpillL.scale.setScalar(1 + (factor - 1) * 0.24);
+          sideSpillR.scale.setScalar(1 + (factor - 1) * 0.24);
+          floorSpill.scale.setScalar(1 + (factor - 1) * 0.28);
+        }
+      };
 
       // Double slightly-opened beveled gold doors with ornate handles
       [-1, 1].forEach((side) => {
@@ -1204,53 +1399,96 @@
       group.add(summitPlaqueFace);
       plaqueFaceMeshes.push(summitPlaqueFace);
 
-      // Lush 3D Floral Arrangements in Gold & Marble Planters framing the Golden Door
-      const leafMat = new THREE.MeshStandardMaterial({ color: 0x3b7a44, roughness: 0.65 });
-      const flowerColors = [0xffffff, 0xFFFACD, 0xf7c6cc, 0xe8a5b5, 0xFFD000];
-
-
-      function createFloralPlanter(px, pz, scale = 1.0) {
-        const pGroup = new THREE.Group();
-        pGroup.position.set(px, 0, pz);
-        pGroup.scale.setScalar(scale);
-
-        const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.42, 0.85, 16), marbleMat);
-        pot.position.y = 0.425;
-        pGroup.add(pot);
-
-        const potRim = new THREE.Mesh(new THREE.TorusGeometry(0.58, 0.06, 12, 24), gold24kMat);
-        potRim.rotation.x = Math.PI * 0.5;
-        potRim.position.y = 0.85;
-        pGroup.add(potRim);
-
-        // Foliage mound
-        for (let i = 0; i < 8; i++) {
-          const ang = (i / 8) * Math.PI * 2;
-          const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.32, 10, 10), leafMat);
-          leaf.scale.set(1.2, 0.65, 1.0);
-          leaf.position.set(Math.cos(ang) * 0.3, 1.05 + (i % 2) * 0.14, Math.sin(ang) * 0.3);
-          pGroup.add(leaf);
-        }
-
-        // Blooming flower clusters
-        for (let f = 0; f < 14; f++) {
-          const col = flowerColors[f % flowerColors.length];
-          const fMat = new THREE.MeshStandardMaterial({ color: col, roughness: 0.45 });
-          const bloom = new THREE.Mesh(new THREE.SphereGeometry(0.14 + (f % 3) * 0.03, 10, 10), fMat);
-          const ang = f * 2.399;
-          const rad = 0.12 + (f % 4) * 0.13;
-          bloom.position.set(Math.cos(ang) * rad, 1.24 + (f % 3) * 0.12, Math.sin(ang) * rad);
-          pGroup.add(bloom);
-        }
-
-        return pGroup;
+      // Refined, independent flower garden: tightly frames the doorway only.
+      // Keep the staircase centerline and walking path completely clear.
+      const gardenRoot = new THREE.Group();
+      gardenRoot.name = 'GLOWUP_DOORFRAME_GARDEN';
+      // Rich, saturated garden palette. Emissive color keeps petals vivid and
+      // visually consistent under the scene's strong golden lighting.
+      const leafMats = [
+        new THREE.MeshStandardMaterial({ color: 0x176B35, roughness: 0.78, emissive: 0x073817, emissiveIntensity: 0.12 }),
+        new THREE.MeshStandardMaterial({ color: 0x238A43, roughness: 0.78, emissive: 0x0A4A20, emissiveIntensity: 0.12 }),
+        new THREE.MeshStandardMaterial({ color: 0x4D9B36, roughness: 0.80, emissive: 0x244A12, emissiveIntensity: 0.10 })
+      ];
+      const petals = [
+        0xE60068, // vivid rose / fuchsia
+        0xFF3D91, // bright pink
+        0x8737D6, // saturated violet
+        0x168FE5, // vivid sky blue
+        0xFFC000, // rich golden yellow
+        0xFFF8E8, // clean warm white
+        0xF04B32, // coral red
+        0x24A85A  // fresh emerald green
+      ];
+      const goldCenter = new THREE.MeshBasicMaterial({color:0xFFD21F, toneMapped:false});
+      function gardenLeaf(parent,x,y,z,scale,rotation=0,mi=0){
+        const m=new THREE.Mesh(new THREE.SphereGeometry(1,10,8),leafMats[mi%leafMats.length]);
+        m.scale.set(scale*0.42,scale*0.15,scale);m.position.set(x,y,z);m.rotation.set(0.2,rotation,0.18);parent.add(m);return m;
       }
-
-      group.add(createFloralPlanter(-3.3, -2.5, 1.15));
-      group.add(createFloralPlanter(3.3, -2.5, 1.15));
-      group.add(createFloralPlanter(-3.1, -0.8, 0.92));
-      group.add(createFloralPlanter(3.1, -0.8, 0.92));
-
+      function gardenFlower(parent,x,y,z,color,size=0.18,count=5){
+        const g=new THREE.Group();
+        const mat=new THREE.MeshStandardMaterial({
+          color, roughness:0.48, metalness:0.0,
+          emissive:color, emissiveIntensity:0.30,
+          toneMapped:false
+        });
+        for(let k=0;k<count;k++){
+          const a=k*Math.PI*2/count;
+          const p=new THREE.Mesh(new THREE.SphereGeometry(size*0.48,10,8),mat);
+          p.scale.set(0.9,0.58,1.35);p.position.set(Math.cos(a)*size*0.52,Math.sin(a)*size*0.22,Math.sin(a)*size*0.52);p.rotation.y=-a;g.add(p);
+        }
+        const c=new THREE.Mesh(new THREE.SphereGeometry(size*0.2,9,8),goldCenter);c.position.z=size*0.12;g.add(c);
+        g.position.set(x,y,z);parent.add(g);return g;
+      }
+      // Two substantial but compact planters sit immediately outside the door jambs.
+      for(const side of [-1,1]){
+        const bed=new THREE.Group();bed.position.set(side*3.18,0,-2.82);
+        const pot=new THREE.Mesh(new THREE.CylinderGeometry(0.46,0.34,0.68,20),marbleMat);pot.position.y=0.34;bed.add(pot);
+        const rim=new THREE.Mesh(new THREE.TorusGeometry(0.46,0.045,10,24),gold24kMat);rim.rotation.x=Math.PI/2;rim.position.y=0.68;bed.add(rim);
+        // Rounded evergreen foliage creates a natural base, with flowers facing outward.
+        for(let n=0;n<18;n++){
+          const a=n*2.399,r=0.18+(n%4)*0.075;
+          const x=Math.cos(a)*r,z=Math.sin(a)*r*0.65,y=0.88+(n%3)*0.13;
+          gardenLeaf(bed,x,y,z,0.42+(n%3)*0.08,a,n%3);
+          if(n%2===0)gardenFlower(bed,x*1.16,y+0.16,z*1.1,petals[(n+(side===1?2:0))%petals.length],0.14+(n%3)*0.025,5+(n%2));
+        }
+        // A few upright flowering stems, kept below the arch and outside the doorway.
+        for(let j=0;j<5;j++){
+          const sx=side*(0.10+(j%3)*0.13),h=1.15+(j%3)*0.25;
+          const stem=new THREE.Mesh(new THREE.CylinderGeometry(0.014,0.025,h,7),new THREE.MeshStandardMaterial({color:0x397B3D,roughness:0.85}));
+          stem.position.set(sx,0.85+h/2,(j-2)*0.07);bed.add(stem);
+          gardenLeaf(bed,sx+0.12,1.15+h*0.35,(j-2)*0.07,0.38,j, j%3);
+          gardenFlower(bed,sx,0.85+h,(j-2)*0.07,petals[(j*2+1)%petals.length],0.17,6);
+        }
+        gardenRoot.add(bed);
+      }
+      // Slim climbing vines follow the OUTER vertical edges of the door frame.
+      for(const side of [-1,1]){
+        const pts=[];
+        for(let j=0;j<=20;j++){
+          const t=j/20;
+          pts.push(new THREE.Vector3(side*(2.98+Math.sin(t*Math.PI*3)*0.055),0.75+t*5.75,-2.72));
+        }
+        const curve=new THREE.CatmullRomCurve3(pts);
+        const vine=new THREE.Mesh(new THREE.TubeGeometry(curve,48,0.022,6,false),new THREE.MeshStandardMaterial({color:0x347C3D,roughness:0.86}));
+        gardenRoot.add(vine);
+        for(let j=2;j<20;j+=2){
+          const pt=curve.getPoint(j/20),off=(j%4===0?1:-1)*0.16;
+          gardenLeaf(gardenRoot,pt.x+off,pt.y,pt.z,0.34+(j%3)*0.035,j*0.7,j%3);
+          if(j%4===0)gardenFlower(gardenRoot,pt.x+off*0.55,pt.y+0.08,pt.z-0.025,petals[(j/2+(side===1?3:0))%petals.length],0.135,5);
+        }
+      }
+      // Light floral crown follows the top arch, not the sky or staircase.
+      for(let i=0;i<=18;i++){
+        const a=Math.PI*(i/18),x=Math.cos(a)*2.55,y=6.18+Math.sin(a)*2.48;
+        gardenFlower(gardenRoot,x,y,-2.72,petals[(i*3)%petals.length],0.16,6);
+        if(i%3===0)gardenLeaf(gardenRoot,x+(i%2?0.2:-0.2),y-0.16,-2.70,0.34,i*0.4,i%3);
+      }
+      gardenRoot.traverse(obj=>{if(obj.isMesh){obj.castShadow=true;obj.receiveShadow=true;}});
+      // Parent the garden to the doorway group so every planter, vine and flower
+      // inherits the exact summit-door position instead of staying at world origin
+      // (which incorrectly places the garden down by the staircase).
+      group.add(gardenRoot);
       scene.add(group);
     }
 
@@ -1807,6 +2045,15 @@
         document.getElementById('val-cloud-speed').textContent = `${STATE.cloudSpeed.toFixed(1)}x`;
       });
 
+      // Adjustable, frame-bound doorway lighting. Minimum preserves the current look.
+      const doorwaySlider = document.getElementById('slider-doorway-light');
+      const doorwayValue = document.getElementById('val-doorway-light');
+      doorwaySlider.addEventListener('input', (e) => {
+        const level = parseFloat(e.target.value);
+        doorwayValue.textContent = `${level.toFixed(1)}x`;
+        window.__glowupDoorwayLighting?.setLevel(level);
+      });
+
       // Camera presets
       document.querySelectorAll('.cam-preset-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -1868,19 +2115,6 @@
         reader.readAsDataURL(file);
       });
 
-      // Hide / Show Text Overlay toggle
-      const heroOverlay = document.getElementById('hero-overlay');
-      const eyeOpen = document.getElementById('icon-eye-open');
-      const eyeClosed = document.getElementById('icon-eye-closed');
-      const labelOverlay = document.getElementById('label-overlay-toggle');
-      document.getElementById('btn-toggle-overlay').addEventListener('click', () => {
-        STATE.overlayVisible = !STATE.overlayVisible;
-        heroOverlay.classList.toggle('overlay-hidden', !STATE.overlayVisible);
-        eyeOpen.classList.toggle('hidden', !STATE.overlayVisible);
-        eyeClosed.classList.toggle('hidden', STATE.overlayVisible);
-        labelOverlay.textContent = STATE.overlayVisible ? 'Hide Text' : 'Show Text';
-      });
-
       // CTA buttons feedback
       document.getElementById('btn-cta-primary').addEventListener('click', () => {
         showToast('خوش آمدید! مسیر رشد شما در GLOW UP ACADEMY آغاز شد.');
@@ -1895,5 +2129,43 @@
       animate();
     });
   </script>
+<script>
+(function(){
+  const clockEl=document.getElementById('glowup-clock');
+  const dateEl=document.getElementById('glowup-date');
+  function tick(){const now=new Date();if(clockEl)clockEl.textContent=new Intl.DateTimeFormat('fa-IR',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);if(dateEl){const parts=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'numeric',day:'2-digit'}).formatToParts(now);const get=t=>parts.find(p=>p.type===t)?.value||'';const month=Number(get('month'));const icon=month>=1&&month<=3?'🌱':month<=6?'☀️':month<=9?'🍂':'❄️';dateEl.textContent=`${icon} ${get('year')}/${get('month').padStart(2,'0')}/${get('day')}`;}}
+  tick();setInterval(tick,1000);
+  // Live current weather for Tehran, Iran (Open-Meteo); refresh every 10 minutes.
+  const weatherTemp=document.getElementById('weather-temp');
+  const weatherIcon=document.getElementById('weather-icon');
+  const weatherCity=document.getElementById('weather-city');
+  const weatherLabels={0:['☀️','آفتابی'],1:['🌤️','کمی ابری'],2:['⛅','نیمه‌ابری'],3:['☁️','ابری'],45:['🌫️','مه‌آلود'],48:['🌫️','مه‌آلود'],51:['🌦️','نم‌نم باران'],53:['🌦️','باران'],55:['🌧️','باران'],61:['🌧️','باران'],63:['🌧️','باران'],65:['🌧️','باران شدید'],71:['🌨️','برف'],73:['❄️','برف'],75:['❄️','برف شدید'],80:['🌦️','رگبار'],81:['🌧️','رگبار'],82:['⛈️','رگبار شدید'],95:['⛈️','رعدوبرق'],96:['⛈️','رعدوبرق'],99:['⛈️','رعدوبرق']};
+  async function loadTehranWeather(){
+    if(!weatherTemp)return;
+    try{
+      const url='https://api.open-meteo.com/v1/forecast?latitude=35.6892&longitude=51.3890&current=temperature_2m,weather_code&temperature_unit=celsius&timezone=Asia%2FTehran';
+      const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw new Error('weather');
+      const data=await response.json();const current=data.current;const code=Number(current.weather_code);const info=weatherLabels[code]||['🌤️',''];
+      weatherTemp.textContent=`${Math.round(current.temperature_2m)}°C`;weatherIcon.textContent=info[0];if(weatherCity)weatherCity.textContent='تهران';
+      const weather=document.getElementById('glowup-weather');if(weather)weather.title=`دمای فعلی تهران · ${info[1]} · به‌روزرسانی هر ۱۰ دقیقه`;
+    }catch(e){weatherTemp.textContent='--°C';weatherIcon.textContent='🌤️';if(weatherCity)weatherCity.textContent='تهران';}
+  }
+  loadTehranWeather();
+  setInterval(loadTehranWeather,10*60*1000);
+  const themeBtn=document.getElementById('glowup-theme-toggle');
+  themeBtn?.addEventListener('click',()=>{const day=document.body.classList.toggle('day-mode');document.getElementById('theme-icon').textContent=day?'🌙':'☀️';document.getElementById('theme-label').textContent=day?'حالت شب':'حالت روز';themeBtn.setAttribute('aria-pressed',String(day));if(window.__glowupSetSceneTheme)window.__glowupSetSceneTheme(day);});
+  function selectLanguage(lang){
+    document.getElementById('lang-fa').classList.toggle('active',lang==='fa');document.getElementById('lang-en').classList.toggle('active',lang==='en');
+    document.getElementById('lang-fa').setAttribute('aria-pressed',String(lang==='fa'));document.getElementById('lang-en').setAttribute('aria-pressed',String(lang==='en'));
+    if(lang==='fa'){document.documentElement.lang='fa';document.documentElement.dir='rtl';const combo=document.querySelector('.goog-te-combo');if(combo){combo.value='';combo.dispatchEvent(new Event('change'));}return;}
+    const apply=()=>{const combo=document.querySelector('.goog-te-combo');if(combo){combo.value='en';combo.dispatchEvent(new Event('change'));}else{setTimeout(apply,400);}};apply();
+  }
+  document.getElementById('lang-fa')?.addEventListener('click',()=>selectLanguage('fa'));
+  document.getElementById('lang-en')?.addEventListener('click',()=>selectLanguage('en'));
+  window.googleTranslateElementInit=function(){new google.translate.TranslateElement({pageLanguage:'fa',includedLanguages:'fa,en',autoDisplay:false},'google_translate_element');};
+  const gt=document.createElement('script');gt.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';gt.async=true;document.head.appendChild(gt);
+})();
+</script>
 </body>
 </html>
+
