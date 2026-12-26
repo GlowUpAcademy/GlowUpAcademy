@@ -70,32 +70,20 @@
 #toast-msg.show{opacity:1}
 #btn-toggle-overlay{position:absolute;top:12px;left:12px;z-index:5}
 @media(max-width:700px){.stairway-art-frame{min-height:390px}#control-drawer{bottom:70px}}
-.glowup-topbar{position:relative;z-index:10001;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px clamp(14px,4vw,48px);background:linear-gradient(100deg,#071b32,#123c5a 55%,#071b32);color:#fff;border-bottom:1px solid rgba(255,211,77,.48);font-family:inherit}
-.glowup-datetime,.topbar-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.glowup-datetime{font-variant-numeric:tabular-nums}.topbar-clock{font-weight:800;color:#ffe17a;letter-spacing:1px}.topbar-date{font-size:12px;color:#e5f4ff}
-.language-switch{display:inline-flex;overflow:hidden;border:1px solid #f5d36b;border-radius:999px;background:#071b32}.language-option{border:0;background:transparent;color:#fff;padding:7px 14px;font-size:12px;cursor:pointer}.language-option.active{background:linear-gradient(135deg,#ffe58a,#c88a16);color:#17283a;font-weight:800}
-.theme-switch{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,222,130,.8);border-radius:999px;background:#173b55;color:#fff;padding:7px 13px;font-size:12px;cursor:pointer}
-body.day-mode{background:#eaf7ff!important;color:#18334a!important}body.day-mode .navbar{background:rgba(230,247,255,.96)!important;color:#17364f!important}body.day-mode .navbar a,body.day-mode .navbar .brand-text{color:#17364f!important}body.day-mode .section{background:linear-gradient(180deg,#f4fbff,#dcefff)!important;color:#18334a!important}body.day-mode .section-title,body.day-mode .section h2,body.day-mode .section h3,body.day-mode .section p{color:#18334a}body.day-mode .manifesto-box,body.day-mode .pillar-card{background:rgba(255,255,255,.82)!important;color:#18334a!important}body.day-mode .glowup-topbar{background:linear-gradient(100deg,#dff4ff,#a8dcf7 55%,#dff4ff);color:#17364f}body.day-mode .topbar-date{color:#244b66}
-@media(max-width:600px){.glowup-topbar{align-items:flex-start;flex-direction:column}.topbar-actions{width:100%;justify-content:space-between}.glowup-datetime{width:100%;justify-content:space-between}}
+.glowup-nav-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-inline-start:auto;padding:4px 8px;border-radius:14px;background:rgba(245,250,255,.72);border:1px solid rgba(190,205,220,.55);color:#18334a;white-space:nowrap}
+.glowup-datetime,.topbar-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.glowup-datetime{font-variant-numeric:tabular-nums}.topbar-weather{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;background:rgba(255,211,77,.16);border:1px solid rgba(205,157,38,.34);font-size:12px;font-weight:800;color:#9b6b00}.topbar-weather small{font-size:10px;font-weight:600;opacity:.78}.topbar-weather .weather-icon{font-size:15px}.topbar-clock{font-weight:800;color:#9b6b00;letter-spacing:1px}.topbar-date{font-size:12px;color:#38556b}.language-switch{display:inline-flex;overflow:hidden;border:1px solid #d5a52c;border-radius:999px;background:#fff}.language-option{border:0;background:transparent;color:#29465b;padding:7px 11px;font-size:12px;cursor:pointer}.language-option.active{background:linear-gradient(135deg,#ffe58a,#c88a16);color:#17283a;font-weight:800}.theme-switch{display:inline-flex;align-items:center;gap:6px;border:1px solid #d5a52c;border-radius:999px;background:#fff;color:#29465b;padding:7px 11px;font-size:12px;cursor:pointer}
+/* Full-page day/night appearance, including every content section and fixed controls. */
+body.day-mode{background:#eaf7ff!important;color:#18334a!important;color-scheme:light}body.day-mode main,body.day-mode .hero,body.day-mode .section,body.day-mode footer,body.day-mode .footer,body.day-mode .contact-section{background-color:#eaf7ff!important;color:#18334a!important}body.day-mode .navbar{background:rgba(247,252,255,.98)!important;color:#17364f!important}body.day-mode .navbar a,body.day-mode .navbar .brand-text{color:#17364f!important}body.day-mode .section{background:linear-gradient(180deg,#f4fbff,#dcefff)!important;color:#18334a!important}body.day-mode .section-title,body.day-mode .section h1,body.day-mode .section h2,body.day-mode .section h3,body.day-mode .section p,body.day-mode .hero-title,body.day-mode .hero-lead{color:#18334a!important}body.day-mode .manifesto-box,body.day-mode .pillar-card,body.day-mode .program-card,body.day-mode .channel-card,body.day-mode .contact-card{background:rgba(255,255,255,.9)!important;color:#18334a!important}body.day-mode .glowup-nav-tools{background:rgba(255,255,255,.94);color:#17364f}body.day-mode .topbar-date{color:#244b66}
+body:not(.day-mode){background:#071525!important;color:#e9f3ff!important;color-scheme:dark}body:not(.day-mode) .navbar{background:rgba(5,20,36,.98)!important;color:#f4f7fb!important}body:not(.day-mode) .navbar a,body:not(.day-mode) .navbar .brand-text{color:#f4f7fb!important}body:not(.day-mode) main,body:not(.day-mode) .hero,body:not(.day-mode) .section,body:not(.day-mode) footer,body:not(.day-mode) .footer,body:not(.day-mode) .contact-section{background-color:#0a1c30!important;color:#e9f3ff!important}body:not(.day-mode) .section{background:linear-gradient(180deg,#0a1c30,#102b45)!important}body:not(.day-mode) .section-title,body:not(.day-mode) .section h1,body:not(.day-mode) .section h2,body:not(.day-mode) .section h3,body:not(.day-mode) .section p,body:not(.day-mode) .hero-title,body:not(.day-mode) .hero-lead{color:#e9f3ff!important}body:not(.day-mode) .manifesto-box,body:not(.day-mode) .pillar-card,body:not(.day-mode) .program-card,body:not(.day-mode) .channel-card,body:not(.day-mode) .contact-card{background:rgba(17,43,67,.94)!important;color:#e9f3ff!important}body:not(.day-mode) .glowup-nav-tools{background:rgba(12,35,56,.95);border-color:rgba(255,211,77,.3);color:#f3f7ff}body:not(.day-mode) .topbar-date{color:#d5e8f7}body:not(.day-mode) .topbar-weather{color:#ffe08a;background:rgba(255,211,77,.10);border-color:rgba(255,211,77,.28)}body:not(.day-mode) input,body:not(.day-mode) select,body:not(.day-mode) textarea{background:#102b45!important;color:#f4f7fb!important;border-color:#52718d!important}
+@media(max-width:900px){.glowup-nav-tools{width:100%;justify-content:center;margin:8px 0 0;white-space:normal}.navbar{flex-wrap:wrap}}@media(max-width:600px){.glowup-nav-tools{gap:6px}.glowup-datetime{justify-content:center;width:100%}.topbar-actions{justify-content:center;width:100%}.language-option,.theme-switch{padding:6px 9px}}
 </style>
 </head>
-<body>
+<body class="day-mode">
 
-<!-- نوار ابزار بالای سایت: ساعت، تاریخ، زبان و حالت نمایش -->
-<div class="glowup-topbar" dir="rtl">
-  <div class="glowup-datetime"><span class="topbar-clock" id="glowup-clock">--:--:--</span><span class="topbar-date" id="glowup-date">---</span></div>
-  <div class="topbar-actions">
-    <div class="language-switch" role="group" aria-label="انتخاب زبان">
-      <button type="button" class="language-option active" id="lang-fa" aria-pressed="true">فارسی</button>
-      <button type="button" class="language-option" id="lang-en" aria-pressed="false">English</button>
-    </div>
-    <button type="button" class="theme-switch" id="glowup-theme-toggle" aria-label="تغییر حالت روز و شب"><span id="theme-icon">☀️</span><span id="theme-label">حالت روز</span></button>
-  </div>
-</div>
 <div id="google_translate_element" style="display:none"></div>
 
 <!-- نوار ناوبری اصلی -->
-<nav class="navbar">
-  <a href="#" class="brand">
+<nav class="navbar"><a href="#" class="brand">
     <img
       class="brand-logo"
       src="glow up academyآکادمی ملی کسب و کار گلو آپ.png"
@@ -114,6 +102,19 @@ body.day-mode{background:#eaf7ff!important;color:#18334a!important}body.day-mode
     <li><a href="#showcase">نمونه فعالیت‌ها</a></li>
     <li><a href="#contact">ارتباط با ما</a></li>
   </ul>
+
+  <div class="glowup-nav-tools" dir="rtl">
+
+  <div class="glowup-datetime"><span class="topbar-clock" id="glowup-clock">--:--:--</span><span class="topbar-date" id="glowup-date">---</span><span class="topbar-weather" id="glowup-weather" title="دمای هوای تهران"><span class="weather-icon" id="weather-icon">🌤️</span><span id="weather-temp">--°</span><small id="weather-city">تهران</small></span></div>
+  <div class="topbar-actions">
+    <div class="language-switch" role="group" aria-label="انتخاب زبان">
+      <button type="button" class="language-option active" id="lang-fa" aria-pressed="true">فارسی</button>
+      <button type="button" class="language-option" id="lang-en" aria-pressed="false">English</button>
+    </div>
+    <button type="button" class="theme-switch" id="glowup-theme-toggle" aria-label="تغییر حالت روز و شب"><span id="theme-icon">☀️</span><span id="theme-label">حالت روز</span></button>
+  </div>
+
+  </div>
 </nav>
 
 
@@ -811,8 +812,9 @@ body.day-mode{background:#eaf7ff!important;color:#18334a!important}body.day-mode
       clock = new THREE.Clock();
 
       scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x52b9e8);
-      scene.fog = new THREE.FogExp2(0x9ed9f0, 0.0145);
+      scene.background = new THREE.Color(document.body.classList.contains('day-mode') ? 0x79c9ef : 0x142b4b);
+      scene.fog = new THREE.FogExp2(document.body.classList.contains('day-mode') ? 0x9ed9f0 : 0x203a57, 0.0145);
+      window.__glowupSetSceneTheme = (isDay) => { if (scene) { scene.background.set(isDay ? 0x79c9ef : 0x142b4b); if (scene.fog) scene.fog.color.set(isDay ? 0x9ed9f0 : 0x203a57); } };
 
       const width = container.clientWidth || window.innerWidth;
       const height = container.clientHeight || window.innerHeight;
@@ -1374,280 +1376,96 @@ archGroup.add(landingTrim);
       group.add(summitPlaqueFace);
       plaqueFaceMeshes.push(summitPlaqueFace);
 
-      // Lush 3D Floral Arrangements in Gold & Marble Planters framing the Golden Door
-      const leafMat = new THREE.MeshStandardMaterial({ color: 0x287A42, roughness: 0.72 });
-      const flowerColors = [
-        0xFFFFFF, 0xFFF2A6, 0xFFB7D5, 0xF58AB7, 0xD9B5FF,
-        0xA9D8FF, 0xFF8F76, 0xFFC857, 0xF7A8E4, 0xB7E7C2
+      // Refined, independent flower garden: tightly frames the doorway only.
+      // Keep the staircase centerline and walking path completely clear.
+      const gardenRoot = new THREE.Group();
+      gardenRoot.name = 'GLOWUP_DOORFRAME_GARDEN';
+      // Rich, saturated garden palette. Emissive color keeps petals vivid and
+      // visually consistent under the scene's strong golden lighting.
+      const leafMats = [
+        new THREE.MeshStandardMaterial({ color: 0x176B35, roughness: 0.78, emissive: 0x073817, emissiveIntensity: 0.12 }),
+        new THREE.MeshStandardMaterial({ color: 0x238A43, roughness: 0.78, emissive: 0x0A4A20, emissiveIntensity: 0.12 }),
+        new THREE.MeshStandardMaterial({ color: 0x4D9B36, roughness: 0.80, emissive: 0x244A12, emissiveIntensity: 0.10 })
       ];
-
-
-      function createFloralPlanter(px, pz, scale = 1.0) {
-        const pGroup = new THREE.Group();
-        pGroup.position.set(px, 0, pz);
-        pGroup.scale.setScalar(scale);
-
-        const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.42, 0.85, 16), marbleMat);
-        pot.position.y = 0.425;
-        pGroup.add(pot);
-
-        const potRim = new THREE.Mesh(new THREE.TorusGeometry(0.58, 0.06, 12, 24), gold24kMat);
-        potRim.rotation.x = Math.PI * 0.5;
-        potRim.position.y = 0.85;
-        pGroup.add(potRim);
-
-        // Foliage mound
-        for (let i = 0; i < 8; i++) {
-          const ang = (i / 8) * Math.PI * 2;
-          const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.32, 10, 10), leafMat);
-          leaf.scale.set(1.2, 0.65, 1.0);
-          leaf.position.set(Math.cos(ang) * 0.3, 1.05 + (i % 2) * 0.14, Math.sin(ang) * 0.3);
-          pGroup.add(leaf);
-        }
-
-        // Dense, multicolour blossoms with distinct petals and bright centres.
-        for (let f = 0; f < 24; f++) {
-          const col = flowerColors[f % flowerColors.length];
-          const fMat = new THREE.MeshStandardMaterial({
-            color: col, roughness: 0.58, emissive: col, emissiveIntensity: 0.08
-          });
-          const ang = f * 2.399;
-          const rad = 0.16 + (f % 5) * 0.105;
-          const fx = Math.cos(ang) * rad;
-          const fz = Math.sin(ang) * rad;
-          const fy = 1.22 + (f % 4) * 0.13;
-          const petalSize = 0.105 + (f % 3) * 0.018;
-          for (let petal = 0; petal < 5; petal++) {
-            const pa = (petal / 5) * Math.PI * 2;
-            const petalMesh = new THREE.Mesh(
-              new THREE.SphereGeometry(petalSize, 10, 8), fMat
-            );
-            petalMesh.scale.set(1.0, 0.62, 1.45);
-            petalMesh.position.set(
-              fx + Math.cos(pa) * petalSize * 1.45,
-              fy + Math.sin(pa) * petalSize * 0.35,
-              fz + Math.sin(pa) * petalSize * 1.45
-            );
-            pGroup.add(petalMesh);
-          }
-          const centreMat = new THREE.MeshBasicMaterial({ color: 0xFFE36E, toneMapped: false });
-          const centre = new THREE.Mesh(new THREE.SphereGeometry(0.065, 10, 8), centreMat);
-          centre.position.set(fx, fy + 0.015, fz);
-          pGroup.add(centre);
-        }
-
-        return pGroup;
+      const petals = [
+        0xE60068, // vivid rose / fuchsia
+        0xFF3D91, // bright pink
+        0x8737D6, // saturated violet
+        0x168FE5, // vivid sky blue
+        0xFFC000, // rich golden yellow
+        0xFFF8E8, // clean warm white
+        0xF04B32, // coral red
+        0x24A85A  // fresh emerald green
+      ];
+      const goldCenter = new THREE.MeshBasicMaterial({color:0xFFD21F, toneMapped:false});
+      function gardenLeaf(parent,x,y,z,scale,rotation=0,mi=0){
+        const m=new THREE.Mesh(new THREE.SphereGeometry(1,10,8),leafMats[mi%leafMats.length]);
+        m.scale.set(scale*0.42,scale*0.15,scale);m.position.set(x,y,z);m.rotation.set(0.2,rotation,0.18);parent.add(m);return m;
       }
-
-      group.add(createFloralPlanter(-3.3, -2.5, 1.15));
-      group.add(createFloralPlanter(3.3, -2.5, 1.15));
-      group.add(createFloralPlanter(-3.1, -0.8, 0.92));
-      group.add(createFloralPlanter(3.1, -0.8, 0.92));
-
-      // Additional colourful flower garlands frame the doorway without covering the logo.
-      const garlandPalette = [0xFFFFFF, 0xFF83BE, 0xD5A2FF, 0x8FD8FF, 0xFFD34F, 0xFF927D, 0xFFC4E2, 0xB6F0D0];
-      for (let side of [-1, 1]) {
-        for (let i = 0; i < 25; i++) {
-          const y = 0.55 + i * 0.29;
-          const x = side * (2.95 + Math.sin(i * 0.62) * 0.22);
-          const color = garlandPalette[i % garlandPalette.length];
-          const flowerMat = new THREE.MeshStandardMaterial({
-            color, roughness: 0.58, emissive: color, emissiveIntensity: 0.24
-          });
-          const flower = new THREE.Group();
-          for (let petal = 0; petal < 5; petal++) {
-            const a = petal * Math.PI * 2 / 5;
-            const petalMesh = new THREE.Mesh(new THREE.SphereGeometry(0.135, 10, 9), flowerMat);
-            petalMesh.scale.set(0.9, 0.62, 1.35);
-            petalMesh.position.set(Math.cos(a) * 0.135, Math.sin(a) * 0.08, 0);
-            flower.add(petalMesh);
-          }
-          const centre = new THREE.Mesh(
-            new THREE.SphereGeometry(0.045, 8, 8),
-            new THREE.MeshBasicMaterial({ color: 0xFFE36E, toneMapped: false })
-          );
-          flower.add(centre);
-          flower.position.set(x, y, -2.45);
-          group.add(flower);
-        }
-      }
-
-      // A lush floral crown follows the upper curve of the doorway, with visible buds.
-      for (let i = 0; i <= 22; i++) {
-        const a = Math.PI * (i / 22);
-        const x = Math.cos(a) * 2.55;
-        const y = 6.18 + Math.sin(a) * 2.48;
-        const color = garlandPalette[i % garlandPalette.length];
-        const blossomMat = new THREE.MeshStandardMaterial({
-          color, roughness: 0.62, emissive: color, emissiveIntensity: 0.28
+      function gardenFlower(parent,x,y,z,color,size=0.18,count=5){
+        const g=new THREE.Group();
+        const mat=new THREE.MeshStandardMaterial({
+          color, roughness:0.48, metalness:0.0,
+          emissive:color, emissiveIntensity:0.30,
+          toneMapped:false
         });
-        const blossom = new THREE.Group();
-        for (let petal = 0; petal < 6; petal++) {
-          const pa = petal * Math.PI * 2 / 6;
-          const petalMesh = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 9), blossomMat);
-          petalMesh.scale.set(0.9, 0.68, 1.3);
-          petalMesh.position.set(Math.cos(pa) * 0.14, Math.sin(pa) * 0.10, 0);
-          blossom.add(petalMesh);
+        for(let k=0;k<count;k++){
+          const a=k*Math.PI*2/count;
+          const p=new THREE.Mesh(new THREE.SphereGeometry(size*0.48,10,8),mat);
+          p.scale.set(0.9,0.58,1.35);p.position.set(Math.cos(a)*size*0.52,Math.sin(a)*size*0.22,Math.sin(a)*size*0.52);p.rotation.y=-a;g.add(p);
         }
-        const heart = new THREE.Mesh(new THREE.SphereGeometry(0.065, 10, 8), new THREE.MeshBasicMaterial({ color: 0xFFF1A6, toneMapped: false }));
-        blossom.add(heart);
-        blossom.position.set(x, y, -2.42);
-        group.add(blossom);
-
-        // Paired unopened flower buds add a natural, garden-like finish.
-        if (i % 2 === 0) {
-          const budMat = new THREE.MeshStandardMaterial({ color, roughness: 0.52, emissive: color, emissiveIntensity: 0.16 });
-          const bud = new THREE.Mesh(new THREE.SphereGeometry(0.105, 10, 12), budMat);
-          bud.scale.set(0.72, 1.45, 0.72);
-          bud.position.set(x + (i % 4 === 0 ? 0.22 : -0.22), y - 0.18, -2.40);
-          group.add(bud);
-          const sepal = new THREE.Mesh(new THREE.ConeGeometry(0.065, 0.16, 7), leafMat);
-          sepal.position.set(bud.position.x, bud.position.y - 0.10, bud.position.z);
-          group.add(sepal);
+        const c=new THREE.Mesh(new THREE.SphereGeometry(size*0.2,9,8),goldCenter);c.position.z=size*0.12;g.add(c);
+        g.position.set(x,y,z);parent.add(g);return g;
+      }
+      // Two substantial but compact planters sit immediately outside the door jambs.
+      for(const side of [-1,1]){
+        const bed=new THREE.Group();bed.position.set(side*3.18,0,-2.82);
+        const pot=new THREE.Mesh(new THREE.CylinderGeometry(0.46,0.34,0.68,20),marbleMat);pot.position.y=0.34;bed.add(pot);
+        const rim=new THREE.Mesh(new THREE.TorusGeometry(0.46,0.045,10,24),gold24kMat);rim.rotation.x=Math.PI/2;rim.position.y=0.68;bed.add(rim);
+        // Rounded evergreen foliage creates a natural base, with flowers facing outward.
+        for(let n=0;n<18;n++){
+          const a=n*2.399,r=0.18+(n%4)*0.075;
+          const x=Math.cos(a)*r,z=Math.sin(a)*r*0.65,y=0.88+(n%3)*0.13;
+          gardenLeaf(bed,x,y,z,0.42+(n%3)*0.08,a,n%3);
+          if(n%2===0)gardenFlower(bed,x*1.16,y+0.16,z*1.1,petals[(n+(side===1?2:0))%petals.length],0.14+(n%3)*0.025,5+(n%2));
         }
-      }
-
-      // Small luminous pollen-like accents around the entrance for a refined magical glow.
-      const sparkleMat = new THREE.MeshBasicMaterial({ color: 0xFFF4C2, toneMapped: false });
-      for (let i = 0; i < 54; i++) {
-        const sparkle = new THREE.Mesh(new THREE.SphereGeometry(0.025 + (i % 3) * 0.012, 8, 8), sparkleMat);
-        const side = i % 2 === 0 ? -1 : 1;
-        sparkle.position.set(side * (2.9 + (i % 5) * 0.22), 0.9 + ((i * 7) % 13) * 0.48, -2.15 - (i % 3) * 0.08);
-        group.add(sparkle);
-      }
-
-
-      // Rich, welcoming botanical garden around the entrance: layered foliage,
-      // flowering shrubs, climbing vines and cascading blossoms on both sides.
-      const gardenLeafMats = [
-        new THREE.MeshStandardMaterial({ color: 0x176B3A, roughness: 0.78 }),
-        new THREE.MeshStandardMaterial({ color: 0x2E8B57, roughness: 0.76 }),
-        new THREE.MeshStandardMaterial({ color: 0x6EAA54, roughness: 0.8 }),
-        new THREE.MeshStandardMaterial({ color: 0xA6C96A, roughness: 0.82 })
-      ];
-      const gardenFlowerColors = [
-        0xFF4F91, 0xFF83B5, 0xE8A6FF, 0xA98BFF, 0x69C8FF,
-        0xFFB347, 0xFFF078, 0xF45B45, 0xFF6F61, 0xF7D6E0,
-        0xFFFFFF, 0xD7F28B, 0xF2A1D1
-      ];
-
-      function addGardenLeaf(parent, x, y, z, angle, size, matIndex = 0) {
-        const leaf = new THREE.Mesh(
-          new THREE.SphereGeometry(1, 10, 8),
-          gardenLeafMats[matIndex % gardenLeafMats.length]
-        );
-        leaf.scale.set(size * 0.48, size * 0.16, size);
-        leaf.position.set(x, y, z);
-        leaf.rotation.set(0.18, angle, Math.sin(angle) * 0.28);
-        parent.add(leaf);
-        return leaf;
-      }
-
-      function addGardenBloom(parent, x, y, z, color, size = 0.22, petals = 6) {
-        const mat = new THREE.MeshStandardMaterial({
-          color, roughness: 0.5, metalness: 0.02,
-          emissive: color, emissiveIntensity: 0.11
-        });
-        const bloom = new THREE.Group();
-        for (let k = 0; k < petals; k++) {
-          const a = k * Math.PI * 2 / petals;
-          const petal = new THREE.Mesh(new THREE.SphereGeometry(size * 0.48, 10, 8), mat);
-          petal.scale.set(0.78, 0.52, 1.35);
-          petal.position.set(Math.cos(a) * size * 0.52, Math.sin(a) * size * 0.24, Math.sin(a) * size * 0.52);
-          petal.rotation.y = -a;
-          bloom.add(petal);
+        // A few upright flowering stems, kept below the arch and outside the doorway.
+        for(let j=0;j<5;j++){
+          const sx=side*(0.10+(j%3)*0.13),h=1.15+(j%3)*0.25;
+          const stem=new THREE.Mesh(new THREE.CylinderGeometry(0.014,0.025,h,7),new THREE.MeshStandardMaterial({color:0x397B3D,roughness:0.85}));
+          stem.position.set(sx,0.85+h/2,(j-2)*0.07);bed.add(stem);
+          gardenLeaf(bed,sx+0.12,1.15+h*0.35,(j-2)*0.07,0.38,j, j%3);
+          gardenFlower(bed,sx,0.85+h,(j-2)*0.07,petals[(j*2+1)%petals.length],0.17,6);
         }
-        const centerColor = [0xFFE36E, 0xFFF4C2, 0xDDAA33][Math.floor(Math.random() * 3)];
-        const center = new THREE.Mesh(
-          new THREE.SphereGeometry(size * 0.22, 10, 8),
-          new THREE.MeshBasicMaterial({ color: centerColor, toneMapped: false })
-        );
-        center.position.z = size * 0.12;
-        bloom.add(center);
-        bloom.position.set(x, y, z);
-        parent.add(bloom);
-        return bloom;
+        gardenRoot.add(bed);
       }
-
-      // Dense, asymmetrical garden beds at the foot and outer edges of the doorway.
-      for (const side of [-1, 1]) {
-        const bed = new THREE.Group();
-        bed.position.set(side * 3.35, 0, -1.75);
-        for (let n = 0; n < 34; n++) {
-          const a = n * 2.399;
-          const radius = 0.25 + (n % 7) * 0.105;
-          const x = Math.cos(a) * radius;
-          const z = Math.sin(a) * radius * 0.72;
-          const y = 0.86 + (n % 5) * 0.12;
-          addGardenLeaf(bed, x, y, z, a, 0.42 + (n % 4) * 0.09, n % 4);
-          if (n % 2 === 0) {
-            const c = gardenFlowerColors[(n * 3 + (side === 1 ? 2 : 0)) % gardenFlowerColors.length];
-            addGardenBloom(bed, x * 1.18, y + 0.22, z * 1.12, c, 0.17 + (n % 3) * 0.035, 5 + (n % 3));
-          }
+      // Slim climbing vines follow the OUTER vertical edges of the door frame.
+      for(const side of [-1,1]){
+        const pts=[];
+        for(let j=0;j<=20;j++){
+          const t=j/20;
+          pts.push(new THREE.Vector3(side*(2.98+Math.sin(t*Math.PI*3)*0.055),0.75+t*5.75,-2.72));
         }
-        // Tall flowering stems create a soft garden silhouette framing the door.
-        for (let stem = 0; stem < 9; stem++) {
-          const sx = side * (0.18 + (stem % 3) * 0.17);
-          const height = 1.35 + (stem % 4) * 0.34;
-          const stemMat = new THREE.MeshStandardMaterial({ color: 0x397B3D, roughness: 0.8 });
-          const stalk = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.032, height, 7), stemMat);
-          stalk.position.set(sx, 1.0 + height / 2, (stem % 3 - 1) * 0.16);
-          stalk.rotation.z = (stem % 2 ? -1 : 1) * 0.12;
-          bed.add(stalk);
-          for (let l = 0; l < 3; l++) {
-            addGardenLeaf(bed, sx + (l - 1) * 0.12, 1.25 + l * 0.3, (stem % 3 - 1) * 0.16, l * 1.8, 0.48, l);
-          }
-          const bloomColor = gardenFlowerColors[(stem * 2 + 1) % gardenFlowerColors.length];
-          addGardenBloom(bed, sx, 1.0 + height, (stem % 3 - 1) * 0.16, bloomColor, 0.2 + (stem % 3) * 0.035, 6);
-        }
-        group.add(bed);
-      }
-
-      // Climbing leafy tendrils weave around the outer frame, leaving the doorway clear.
-      for (const side of [-1, 1]) {
-        for (let strand = 0; strand < 3; strand++) {
-          const vine = new THREE.Group();
-          const points = [];
-          for (let j = 0; j <= 18; j++) {
-            const t = j / 18;
-            points.push(new THREE.Vector3(
-              side * (3.12 + strand * 0.13 + Math.sin(t * Math.PI * 3 + strand) * 0.13),
-              0.55 + t * 6.45,
-              -2.22 + strand * 0.08
-            ));
-          }
-          const curve = new THREE.CatmullRomCurve3(points);
-          const stem = new THREE.Mesh(
-            new THREE.TubeGeometry(curve, 48, 0.025, 6, false),
-            new THREE.MeshStandardMaterial({ color: 0x397D3C, roughness: 0.82 })
-          );
-          vine.add(stem);
-          for (let j = 1; j < 18; j++) {
-            const t = j / 18;
-            const pt = curve.getPoint(t);
-            const sideOffset = (j % 2 ? -1 : 1) * (0.13 + (j % 3) * 0.035);
-            addGardenLeaf(vine, pt.x + sideOffset, pt.y, pt.z, j * 0.8, 0.38 + (j % 3) * 0.08, j % 4);
-            if (j % 3 === 0) {
-              const c = gardenFlowerColors[(j + strand * 2) % gardenFlowerColors.length];
-              addGardenBloom(vine, pt.x - sideOffset * 0.5, pt.y + 0.08, pt.z - 0.035, c, 0.15, 5);
-            }
-          }
-          group.add(vine);
+        const curve=new THREE.CatmullRomCurve3(pts);
+        const vine=new THREE.Mesh(new THREE.TubeGeometry(curve,48,0.022,6,false),new THREE.MeshStandardMaterial({color:0x347C3D,roughness:0.86}));
+        gardenRoot.add(vine);
+        for(let j=2;j<20;j+=2){
+          const pt=curve.getPoint(j/20),off=(j%4===0?1:-1)*0.16;
+          gardenLeaf(gardenRoot,pt.x+off,pt.y,pt.z,0.34+(j%3)*0.035,j*0.7,j%3);
+          if(j%4===0)gardenFlower(gardenRoot,pt.x+off*0.55,pt.y+0.08,pt.z-0.025,petals[(j/2+(side===1?3:0))%petals.length],0.135,5);
         }
       }
-
-      // Soft low border of mixed flowers and ornamental grasses along the entrance approach.
-      for (let i = 0; i < 42; i++) {
-        const side = i % 2 === 0 ? -1 : 1;
-        const x = side * (2.55 + (i % 7) * 0.23);
-        const z = -0.35 - (i % 4) * 0.34;
-        const y = 0.28 + (i % 3) * 0.035;
-        addGardenLeaf(group, x, y + 0.22, z, i * 0.72, 0.48 + (i % 3) * 0.08, i % 4);
-        if (i % 2 === 0) {
-          addGardenBloom(group, x + side * 0.06, y + 0.48 + (i % 3) * 0.07, z, gardenFlowerColors[(i * 5) % gardenFlowerColors.length], 0.16 + (i % 3) * 0.025, 5 + (i % 2));
-        }
+      // Light floral crown follows the top arch, not the sky or staircase.
+      for(let i=0;i<=18;i++){
+        const a=Math.PI*(i/18),x=Math.cos(a)*2.55,y=6.18+Math.sin(a)*2.48;
+        gardenFlower(gardenRoot,x,y,-2.72,petals[(i*3)%petals.length],0.16,6);
+        if(i%3===0)gardenLeaf(gardenRoot,x+(i%2?0.2:-0.2),y-0.16,-2.70,0.34,i*0.4,i%3);
       }
-
+      gardenRoot.traverse(obj=>{if(obj.isMesh){obj.castShadow=true;obj.receiveShadow=true;}});
+      // Parent the garden to the doorway group so every planter, vine and flower
+      // inherits the exact summit-door position instead of staying at world origin
+      // (which incorrectly places the garden down by the staircase).
+      group.add(gardenRoot);
       scene.add(group);
     }
 
@@ -2292,10 +2110,27 @@ archGroup.add(landingTrim);
 (function(){
   const clockEl=document.getElementById('glowup-clock');
   const dateEl=document.getElementById('glowup-date');
-  function tick(){const now=new Date();if(clockEl)clockEl.textContent=new Intl.DateTimeFormat('fa-IR',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);if(dateEl)dateEl.textContent=new Intl.DateTimeFormat('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(now);}
+  function tick(){const now=new Date();if(clockEl)clockEl.textContent=new Intl.DateTimeFormat('fa-IR',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);if(dateEl){const parts=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'numeric',day:'2-digit'}).formatToParts(now);const get=t=>parts.find(p=>p.type===t)?.value||'';const month=Number(get('month'));const icon=month>=1&&month<=3?'🌱':month<=6?'☀️':month<=9?'🍂':'❄️';dateEl.textContent=`${icon} ${get('year')}/${get('month').padStart(2,'0')}/${get('day')}`;}}
   tick();setInterval(tick,1000);
+  // Live current weather for Tehran, Iran (Open-Meteo); refresh every 10 minutes.
+  const weatherTemp=document.getElementById('weather-temp');
+  const weatherIcon=document.getElementById('weather-icon');
+  const weatherCity=document.getElementById('weather-city');
+  const weatherLabels={0:['☀️','آفتابی'],1:['🌤️','کمی ابری'],2:['⛅','نیمه‌ابری'],3:['☁️','ابری'],45:['🌫️','مه‌آلود'],48:['🌫️','مه‌آلود'],51:['🌦️','نم‌نم باران'],53:['🌦️','باران'],55:['🌧️','باران'],61:['🌧️','باران'],63:['🌧️','باران'],65:['🌧️','باران شدید'],71:['🌨️','برف'],73:['❄️','برف'],75:['❄️','برف شدید'],80:['🌦️','رگبار'],81:['🌧️','رگبار'],82:['⛈️','رگبار شدید'],95:['⛈️','رعدوبرق'],96:['⛈️','رعدوبرق'],99:['⛈️','رعدوبرق']};
+  async function loadTehranWeather(){
+    if(!weatherTemp)return;
+    try{
+      const url='https://api.open-meteo.com/v1/forecast?latitude=35.6892&longitude=51.3890&current=temperature_2m,weather_code&temperature_unit=celsius&timezone=Asia%2FTehran';
+      const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw new Error('weather');
+      const data=await response.json();const current=data.current;const code=Number(current.weather_code);const info=weatherLabels[code]||['🌤️',''];
+      weatherTemp.textContent=`${Math.round(current.temperature_2m)}°C`;weatherIcon.textContent=info[0];if(weatherCity)weatherCity.textContent='تهران';
+      const weather=document.getElementById('glowup-weather');if(weather)weather.title=`دمای فعلی تهران · ${info[1]} · به‌روزرسانی هر ۱۰ دقیقه`;
+    }catch(e){weatherTemp.textContent='--°C';weatherIcon.textContent='🌤️';if(weatherCity)weatherCity.textContent='تهران';}
+  }
+  loadTehranWeather();
+  setInterval(loadTehranWeather,10*60*1000);
   const themeBtn=document.getElementById('glowup-theme-toggle');
-  themeBtn?.addEventListener('click',()=>{const day=document.body.classList.toggle('day-mode');document.getElementById('theme-icon').textContent=day?'🌙':'☀️';document.getElementById('theme-label').textContent=day?'حالت شب':'حالت روز';themeBtn.setAttribute('aria-pressed',String(day));});
+  themeBtn?.addEventListener('click',()=>{const day=document.body.classList.toggle('day-mode');document.getElementById('theme-icon').textContent=day?'🌙':'☀️';document.getElementById('theme-label').textContent=day?'حالت شب':'حالت روز';themeBtn.setAttribute('aria-pressed',String(day));if(window.__glowupSetSceneTheme)window.__glowupSetSceneTheme(day);});
   function selectLanguage(lang){
     document.getElementById('lang-fa').classList.toggle('active',lang==='fa');document.getElementById('lang-en').classList.toggle('active',lang==='en');
     document.getElementById('lang-fa').setAttribute('aria-pressed',String(lang==='fa'));document.getElementById('lang-en').setAttribute('aria-pressed',String(lang==='en'));
