@@ -179,6 +179,211 @@
   body:not(.day-mode) :is(h1,h2,h3,h4,p,li,.section-title,.hero-lead,.program-quote) { opacity:1 !important; }
   @media(max-width:700px) { .glowup-info-row { justify-content:center; padding:10px 12px !important; } .glowup-info-row .glowup-datetime,.glowup-info-row .topbar-actions { justify-content:center; width:100%; } .glowup-info-row .topbar-clock,.glowup-info-row .topbar-date,.glowup-info-row .topbar-weather { font-size:12px; padding:7px 10px; } }
 </style>
+
+  <style id="glowup-header-two-row-fix">
+    /* دو ردیف مستقل: ناوبری در بالا، ساعت و تنظیمات در ردیف دوم */
+    html body > nav.navbar {
+      position: relative !important;
+      inset: auto !important;
+      top: auto !important;
+      left: auto !important;
+      right: auto !important;
+      width: 100% !important;
+      min-height: 78px !important;
+      height: auto !important;
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      flex-wrap: wrap !important;
+      gap: 12px 24px !important;
+      padding: 10px clamp(14px, 3vw, 38px) !important;
+      margin: 0 !important;
+      background: linear-gradient(110deg, #fffdf6 0%, #fff1c5 48%, #fffaf0 100%) !important;
+      background-color: #fff7df !important;
+      color: #3b2a08 !important;
+      border: 0 !important;
+      border-bottom: 1px solid rgba(184,134,11,.24) !important;
+      border-radius: 0 !important;
+      box-shadow: 0 3px 14px rgba(92,65,0,.07) !important;
+      z-index: 1001 !important;
+      float: none !important;
+      transform: none !important;
+    }
+    html body > nav.navbar .brand { flex: 0 0 auto !important; }
+    html body > nav.navbar .nav-menu {
+      display: flex !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      position: static !important;
+      inset: auto !important;
+      flex: 1 1 520px !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex-wrap: wrap !important;
+      gap: 8px 22px !important;
+      width: auto !important;
+      height: auto !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      transform: none !important;
+    }
+    html body > nav.navbar .nav-menu li {
+      display: block !important;
+      position: static !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: transparent !important;
+    }
+    html body > nav.navbar .nav-menu a {
+      display: inline-flex !important;
+      color: #493507 !important;
+      background: transparent !important;
+      padding: 8px 5px !important;
+      white-space: nowrap !important;
+      text-decoration: none !important;
+    }
+
+    html body > .glowup-info-row {
+      position: relative !important;
+      inset: auto !important;
+      clear: both !important;
+      display: flex !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      width: 100% !important;
+      min-height: 64px !important;
+      height: auto !important;
+      margin: 0 !important;
+      padding: 10px clamp(14px, 3vw, 38px) !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      flex-wrap: wrap !important;
+      gap: 10px 18px !important;
+      overflow: visible !important;
+      background: linear-gradient(105deg, #fff8df 0%, #ffe9a3 50%, #fff9e9 100%) !important;
+      background-color: #fff3cb !important;
+      color: #493507 !important;
+      border: 0 !important;
+      border-bottom: 1px solid rgba(184,134,11,.30) !important;
+      border-radius: 0 !important;
+      box-shadow: 0 5px 16px rgba(124,85,0,.08) !important;
+      z-index: 1000 !important;
+      float: none !important;
+      transform: none !important;
+    }
+    html body > .glowup-info-row .glowup-datetime,
+    html body > .glowup-info-row .topbar-actions {
+      display: flex !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      position: static !important;
+      flex: 0 1 auto !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex-wrap: wrap !important;
+      gap: 9px !important;
+      width: auto !important;
+      height: auto !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    html body > .glowup-info-row .topbar-clock,
+    html body > .glowup-info-row .topbar-date,
+    html body > .glowup-info-row .topbar-weather,
+    html body > .glowup-info-row .language-switch,
+    html body > .glowup-info-row .theme-switch {
+      display: inline-flex !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      position: static !important;
+      align-items: center !important;
+      justify-content: center !important;
+      min-height: 38px !important;
+      height: auto !important;
+      padding: 7px 12px !important;
+      margin: 0 !important;
+      border-radius: 999px !important;
+      color: #493507 !important;
+      background: rgba(255,255,255,.82) !important;
+      border: 1px solid rgba(160,112,0,.24) !important;
+      box-shadow: 0 2px 7px rgba(105,75,0,.06) !important;
+      font: 700 13px/1.5 var(--font-fa) !important;
+      white-space: nowrap !important;
+    }
+    html body > .glowup-info-row .topbar-weather {
+      background: linear-gradient(135deg,#ffe8a0,#fff9e6) !important;
+    }
+    html body > .glowup-info-row .language-option {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      min-height: 30px !important;
+      color: #61480e !important;
+      background: transparent !important;
+      border: 0 !important;
+      border-radius: 999px !important;
+      padding: 5px 10px !important;
+      cursor: pointer !important;
+    }
+    html body > .glowup-info-row .language-option.active {
+      background: linear-gradient(135deg,#ffe27a,#d9a928) !important;
+      color: #241800 !important;
+    }
+    html body > .glowup-info-row .theme-switch { cursor: pointer !important; }
+
+    /* حالت شب نیز آبیِ روشن یا آبیِ پیش‌فرض ناخواسته ایجاد نمی‌کند */
+    html body:not(.day-mode) > nav.navbar {
+      background: linear-gradient(110deg,#171b25,#242536,#171b25) !important;
+      color: #fff1bd !important;
+      border-bottom-color: rgba(255,208,0,.22) !important;
+    }
+    html body:not(.day-mode) > nav.navbar .nav-menu a { color: #fff1bd !important; }
+    html body:not(.day-mode) > .glowup-info-row {
+      background: linear-gradient(105deg,#1b202b,#292638,#1b202b) !important;
+      color: #fff1bd !important;
+      border-bottom-color: rgba(255,208,0,.25) !important;
+    }
+    html body:not(.day-mode) > .glowup-info-row .topbar-clock,
+    html body:not(.day-mode) > .glowup-info-row .topbar-date,
+    html body:not(.day-mode) > .glowup-info-row .topbar-weather,
+    html body:not(.day-mode) > .glowup-info-row .language-switch,
+    html body:not(.day-mode) > .glowup-info-row .theme-switch {
+      color: #fff1bd !important;
+      background: rgba(255,255,255,.08) !important;
+      border-color: rgba(255,208,0,.25) !important;
+    }
+    @media (max-width: 760px) {
+      html body > nav.navbar {
+        justify-content: center !important;
+        gap: 8px !important;
+        padding: 10px 12px !important;
+      }
+      html body > nav.navbar .nav-menu {
+        flex: 1 1 100% !important;
+        gap: 4px 12px !important;
+      }
+      html body > nav.navbar .nav-menu a { font-size: 12px !important; }
+      html body > .glowup-info-row {
+        justify-content: center !important;
+        padding: 10px 8px !important;
+      }
+      html body > .glowup-info-row .glowup-datetime,
+      html body > .glowup-info-row .topbar-actions {
+        width: 100% !important;
+        justify-content: center !important;
+      }
+      html body > .glowup-info-row .topbar-clock,
+      html body > .glowup-info-row .topbar-date,
+      html body > .glowup-info-row .topbar-weather,
+      html body > .glowup-info-row .theme-switch { font-size: 11px !important; }
+    }
+  </style>
+
 </head>
 <body class="day-mode">
 
