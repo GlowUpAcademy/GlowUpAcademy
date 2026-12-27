@@ -1453,27 +1453,48 @@ footer .copyright {
   margin: 0;
 }
 
-/* حالت تبلت */
-@media (max-width: 1050px) {
-  .trips-grid {
+/* Fix travel images inside their cards */
+
+#trips .trips-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+}
+
+#trips .trip-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  min-width: 0;
+  border: 3px solid #c99b38;
+  border-radius: 22px;
+}
+
+#trips .trip-card img {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  height: 340px !important;
+  max-width: 100%;
+  object-fit: cover;
+  opacity: 1 !important;
+  visibility: visible !important;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  #trips .trips-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* حالت موبایل */
-@media (max-width: 600px) {
-  .trips-grid {
+@media (max-width: 550px) {
+  #trips .trips-grid {
     grid-template-columns: 1fr;
-    gap: 22px;
-  }
-
-  .trip-card {
-    min-height: 420px;
-  }
-
-  .trip-card img {
-    height: 290px;
   }
 }
+
 
 
