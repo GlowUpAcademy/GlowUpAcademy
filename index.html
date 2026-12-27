@@ -384,6 +384,121 @@
     }
   </style>
 
+
+<style id="glowup-full-page-theme-and-program-layout">
+  /* حالت شب: تم تیره و هماهنگ برای تمام بخش‌های صفحه، نه فقط هدر */
+  body:not(.day-mode) {
+    background: #10131c !important;
+    color: #f5efdc !important;
+  }
+  body:not(.day-mode) main,
+  body:not(.day-mode) section,
+  body:not(.day-mode) .section,
+  body:not(.day-mode) .process-wrapper,
+  body:not(.day-mode) footer,
+  body:not(.day-mode) .hero {
+    background-color: #151a26 !important;
+    color: #f5efdc !important;
+  }
+  body:not(.day-mode) .hero {
+    background-image: linear-gradient(125deg, #151a26 0%, #202333 55%, #171c29 100%) !important;
+  }
+  body:not(.day-mode) .manifesto-box,
+  body:not(.day-mode) .pillar-card,
+  body:not(.day-mode) .program-card,
+  body:not(.day-mode) .step-card,
+  body:not(.day-mode) .contact-card,
+  body:not(.day-mode) .contact-form,
+  body:not(.day-mode) .showcase-card,
+  body:not(.day-mode) .activity-card,
+  body:not(.day-mode) .service-card,
+  body:not(.day-mode) .process-wrapper .section,
+  body:not(.day-mode) .form-container,
+  body:not(.day-mode) .contact-info,
+  body:not(.day-mode) .portfolio-card {
+    background: linear-gradient(145deg, #202637, #191f2d) !important;
+    color: #f5efdc !important;
+    border-color: rgba(226, 184, 75, .28) !important;
+    box-shadow: 0 10px 28px rgba(0,0,0,.22) !important;
+  }
+  body:not(.day-mode) h1,
+  body:not(.day-mode) h2,
+  body:not(.day-mode) h3,
+  body:not(.day-mode) h4,
+  body:not(.day-mode) p,
+  body:not(.day-mode) li,
+  body:not(.day-mode) label,
+  body:not(.day-mode) .section-title,
+  body:not(.day-mode) .hero-lead,
+  body:not(.day-mode) .program-quote,
+  body:not(.day-mode) .program-source,
+  body:not(.day-mode) .pillar-card *,
+  body:not(.day-mode) .step-card *,
+  body:not(.day-mode) .manifesto-box * {
+    color: #f5efdc !important;
+  }
+  body:not(.day-mode) .section-kicker,
+  body:not(.day-mode) .gold-highlight,
+  body:not(.day-mode) .gold-divider,
+  body:not(.day-mode) .age-badge,
+  body:not(.day-mode) .pillar-letter {
+    color: #f1c75b !important;
+  }
+  body:not(.day-mode) .skills-pills .skill-chip {
+    background: rgba(226,184,75,.12) !important;
+    color: #f5d98b !important;
+    border-color: rgba(226,184,75,.3) !important;
+  }
+  body:not(.day-mode) input,
+  body:not(.day-mode) textarea,
+  body:not(.day-mode) select {
+    background: #111722 !important;
+    color: #f5efdc !important;
+    border-color: rgba(226,184,75,.35) !important;
+  }
+  body:not(.day-mode) input::placeholder,
+  body:not(.day-mode) textarea::placeholder {
+    color: #aeb5c2 !important;
+  }
+  body:not(.day-mode) .btn-outline {
+    color: #f5d98b !important;
+    border-color: #c99b37 !important;
+  }
+  body:not(.day-mode) .btn-primary,
+  body:not(.day-mode) button[type="submit"] {
+    color: #241b08 !important;
+  }
+  body:not(.day-mode) .stairway-art-frame {
+    border-color: rgba(226,184,75,.42) !important;
+  }
+  body:not(.day-mode) footer,
+  body:not(.day-mode) .site-footer {
+    background: #0d111a !important;
+    color: #f5efdc !important;
+    border-top: 1px solid rgba(226,184,75,.25) !important;
+  }
+
+  /* چهار کارت مسیر آموزشی در دو ستون و دقیقاً دو ردیف */
+  .glowup-programs-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: repeat(2, auto) !important;
+    align-items: stretch !important;
+    gap: 24px !important;
+  }
+  .glowup-programs-grid > .program-card {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  @media (max-width: 640px) {
+    .glowup-programs-grid {
+      grid-template-columns: minmax(0, 1fr) !important;
+      grid-template-rows: auto !important;
+      gap: 18px !important;
+    }
+  }
+</style>
+
 </head>
 <body class="day-mode">
 
@@ -400,7 +515,9 @@
 
     <ul class="nav-menu">
       <li><a href="#philosophy">فلسفه ما</a></li>
-      <li><a href="#programs">دوره‌ها</a></li>
+      <li><a href="#labs">آزمایشگاه‌ها</a></li>
+      <li><a href="#trips">سفرها</a></li>
+      <li><a href="#competitions">مسابقه‌ها</a></li>
       <li><a href="#process">فرآیند اجرا</a></li>
       <li><a href="#showcase">نمونه فعالیت‌ها</a></li>
       <li><a href="#contact">ارتباط با ما</a></li>
