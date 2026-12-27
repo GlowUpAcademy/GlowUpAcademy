@@ -116,6 +116,74 @@ body:not(.day-mode) .glowup-info-row .topbar-weather{color:#ffe08a!important;}
 @media(max-width:600px){.navbar{gap:10px!important;padding:10px 12px!important}.navbar .nav-menu{gap:10px!important}.glowup-info-row{gap:8px;padding:9px 10px}.glowup-info-row .glowup-datetime{gap:8px}.glowup-info-row .topbar-actions{gap:8px}}
 </style>
 
+
+<style id="glowup-showcase-readable-fix">
+/* خوانایی حرفه‌ای بخش نمونه فعالیت‌ها؛ محدود به همین بخش */
+#showcase{
+  background: linear-gradient(180deg,#ffffff 0%,#f7f9fc 100%) !important;
+  color:#17212b !important;
+  border-top:1px solid rgba(190,145,35,.18);
+  border-bottom:1px solid rgba(190,145,35,.18);
+}
+#showcase .video-showcase{
+  color:#17212b !important;
+}
+#showcase .section-kicker{
+  display:inline-block;
+  color:#8a6100 !important;
+  font-weight:800 !important;
+  letter-spacing:.08em;
+  text-shadow:none !important;
+}
+#showcase h1,#showcase h2,#showcase h3{
+  color:#111827 !important;
+  font-weight:800 !important;
+  line-height:1.8;
+  text-shadow:none !important;
+}
+#showcase p{
+  color:#344256 !important;
+  font-weight:500 !important;
+  line-height:2.1;
+  text-shadow:none !important;
+}
+#showcase .video-frame-box{
+  background:#fff !important;
+  border:1px solid rgba(190,145,35,.25);
+  border-radius:18px;
+  box-shadow:0 16px 38px rgba(20,35,55,.12);
+  overflow:hidden;
+}
+body:not(.day-mode) #showcase{
+  background:linear-gradient(180deg,#09182a 0%,#10243a 100%) !important;
+  color:#f4f7fb !important;
+}
+body:not(.day-mode) #showcase .video-showcase{
+  color:#f4f7fb !important;
+}
+body:not(.day-mode) #showcase .section-kicker{
+  color:#f3cf68 !important;
+}
+body:not(.day-mode) #showcase h1,
+body:not(.day-mode) #showcase h2,
+body:not(.day-mode) #showcase h3{
+  color:#ffffff !important;
+}
+body:not(.day-mode) #showcase p{
+  color:#e2eaf3 !important;
+}
+body:not(.day-mode) #showcase .video-frame-box{
+  background:#071525 !important;
+  border-color:rgba(243,207,104,.3);
+  box-shadow:0 18px 42px rgba(0,0,0,.3);
+}
+@media (max-width:600px){
+  #showcase .video-showcase{padding-inline:16px}
+  #showcase h2{font-size:clamp(1.25rem,5vw,1.7rem);line-height:1.75}
+  #showcase p{font-size: .98rem;line-height:2}
+}
+</style>
+
 </head>
 <body class="day-mode">
 
