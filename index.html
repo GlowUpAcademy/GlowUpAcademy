@@ -164,7 +164,60 @@
     font-weight: 700 !important;
     opacity: 1 !important;
   }
+</style>
+  @media (max-width: 700px) {
+      .stairway-art-frame { min-height: 390px; }
+    }
+  </style>
 
+  <style id="glowup-final-layout-theme">
+    /* ۱. حذف باکس آبی منو و آیتم‌های نوار اطلاعات */
+    .navbar,
+    .navbar .nav-menu,
+    .navbar .nav-menu li,
+    .navbar .nav-menu a,
+    .glowup-info-row .topbar-clock,
+    .glowup-info-row .topbar-date,
+    .glowup-info-row .topbar-weather {
+      background-image: none !important;
+      box-shadow: none !important;
+    }
+
+    .navbar .nav-menu a {
+      background: transparent !important;
+      background-color: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      padding: 6px 4px !important;
+      font-weight: 700 !important;
+      opacity: 1 !important;
+    }
+  </style>
+
+  <!-- اینجا: دقیقاً بعد از </style> بالا و قبل از </head> -->
+  <style id="glowup-restore-info-row">
+    .glowup-info-row {
+      display: flex !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      height: auto !important;
+      min-height: 52px !important;
+      overflow: visible !important;
+      position: relative !important;
+      z-index: 95 !important;
+    }
+    .glowup-info-row .glowup-datetime,
+    .glowup-info-row .topbar-actions,
+    .glowup-info-row .topbar-clock,
+    .glowup-info-row .topbar-date,
+    .glowup-info-row .topbar-weather,
+    .language-switch,
+    .theme-switch {
+      display: inline-flex !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
+  </style>
   /* ۲. برگرداندن آیکون شناور تنظیمات سه‌بعدی به گوشه پایین-چپ */
   .glowup-3d-controls {
     position: fixed !important;
