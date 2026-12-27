@@ -2810,31 +2810,59 @@ body:not(.day-mode) .glowup-info-row .topbar-weather {
       };
 
       async function loadTehranWeather() {
-        if (!weatherTemp || !weatherIcon) return;
-        try {
-          const url = 'https://api.open-meteo.com/v1/forecast?latitude=35.6892&longitude=51.3890&current=temperature_2m,weather_code&temperature_unit=celsius&timezone=Asia%2FTehran';
-          const response = await fetch(url, { cache: 'no-store' });
-          if (!response.ok) throw new Error('HTTP ' + response.status);
-          const data = await response.json();
-          if (!data || !data.current || typeof data.current.temperature_2m !== 'number') {
-            throw new Error('Invalid weather payload');
-          }
-          const current = data.current;
-          const code = Number(current.weather_code);
-          const info = weatherLabels[code] || ['🌤️', 'نامشخص'];
-          weatherBox?.classList.remove('is-error');
-          weatherTemp.textContent = `${Math.round(current.temperature_2m)}°C`;
-          weatherIcon.textContent = info[0];
-          if (weatherCity) weatherCity.textContent = 'تهران';
-          if (weatherBox) weatherBox.title = `دمای فعلی تهران · ${info[1]} · به‌روزرسانی هر ۱۰ دقیقه`;
-        } catch (e) {
-          weatherBox?.classList.add('is-error');
-          weatherTemp.textContent = 'ناموجود';
-          weatherIcon.textContent = '⚠️';
-          if (weatherCity) weatherCity.textContent = 'تهران';
-          if (weatherBox) weatherBox.title = 'دریافت اطلاعات آب‌وهوای تهران ناموفق بود';
-        }
-      }
+        iasync function fetchWithTimeout(url, timeoutMs = 7000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { cache: 'no-store', signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function loadTehranWeather() {
+  if (!weatherTemp || !weatherIcon) return;
+
+  try {
+    const openMeteoUrl =
+      'https://api.open-meteo.com/v1/forecast?latitude=35.6892&longitude=51.3890&current=temperature_2m,weather_code&temperature_unit=celsius&timezone=Asia%2FTehran';
+    const res = await fetchWithTimeout(openMeteoUrl, 7000);
+    if (!res.ok) throw new Error('Open-Meteo HTTP ' + res.status);
+    const data = await res.json();
+    const current = data?.current;
+    if (typeof current?.temperature_2m !== 'number') throw new Error('Invalid payload');
+
+    const code = Number(current.weather_code);
+    const info = weatherLabels[code] || ['🌤️', 'نامشخص'];
+    weatherBox?.classList.remove('is-error');
+    weatherTemp.textContent = `${Math.round(current.temperature_2m)}°C`;
+    weatherIcon.textContent = info[0];
+    if (weatherCity) weatherCity.textContent = 'تهران';
+    if (weatherBox) weatherBox.title = `دمای فعلی تهران · ${info[1]}`;
+    return;
+  } catch (_) {
+    try {
+      const fbRes = await fetchWithTimeout('https://wttr.in/Tehran?format=j1', 7000);
+      if (!fbRes.ok) throw new Error('wttr HTTP ' + fbRes.status);
+      const fbData = await fbRes.json();
+      const cond = fbData?.current_condition?.[0];
+      const tempC = Number(cond?.temp_C);
+      if (!Number.isFinite(tempC)) throw new Error('Invalid fallback');
+
+      weatherBox?.classList.remove('is-error');
+      weatherTemp.textContent = `${Math.round(tempC)}°C`;
+      weatherIcon.textContent = '🌤️';
+      if (weatherCity) weatherCity.textContent = 'تهران';
+      if (weatherBox) weatherBox.title = 'دمای فعلی تهران';
+      return;
+    } catch (_) {
+      weatherBox?.classList.add('is-error');
+      weatherTemp.textContent = 'ناموجود';
+      weatherIcon.textContent = '⚠️';
+      if (weatherCity) weatherCity.textContent = 'تهران';
+    }
+  }
+}
 
       loadTehranWeather();
       setInterval(loadTehranWeather, 10 * 60 * 1000);
