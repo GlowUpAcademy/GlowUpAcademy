@@ -142,232 +142,111 @@
     }
     @media (max-width: 700px) {
       .stairway-art-frame { min-height: 390px; }
-    }
-  </style>
+    }<style id="glowup-final-layout-theme">
+  /* ۱. حذف باکس آبی منو و آیتم‌های نوار اطلاعات */
+  .navbar,
+  .navbar .nav-menu,
+  .navbar .nav-menu li,
+  .navbar .nav-menu a,
+  .glowup-info-row .topbar-clock,
+  .glowup-info-row .topbar-date,
+  .glowup-info-row .topbar-weather {
+    background-image: none !important;
+    box-shadow: none !important;
+  }
 
-  <style id="glowup-final-layout-theme">
-    /* 1. نوار ناوبری یکپارچه و بدون باکس آبی */
-    .navbar {
-      box-sizing: border-box;
-      position: relative;
-      z-index: 100;
-      width: 100%;
-      margin: 0 !important;
-      padding: 12px clamp(16px, 3vw, 44px) !important;
-      display: flex !important;
-      flex-direction: row !important;
-      align-items: center !important;
-      justify-content: space-between !important;
-      gap: 24px !important;
-      flex-wrap: nowrap !important;
-      direction: rtl !important;
-      border-bottom: 1px solid rgba(200, 150, 30, 0.28);
-      box-shadow: 0 6px 22px rgba(15, 23, 42, 0.06);
-      transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-    }
+  .navbar .nav-menu a {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 6px 4px !important;
+    font-weight: 700 !important;
+    opacity: 1 !important;
+  }
 
-    .navbar .brand { order: 1; flex: 0 0 auto !important; margin: 0 !important; }
+  /* ۲. برگرداندن آیکون شناور تنظیمات سه‌بعدی به گوشه پایین-چپ */
+  .glowup-3d-controls {
+    position: fixed !important;
+    left: 18px !important;
+    bottom: 18px !important;
+    z-index: 9999 !important;
+    direction: ltr;
+  }
 
-    .navbar .nav-menu {
-      order: 2;
-      display: flex !important;
-      flex-direction: row !important;
-      align-items: center !important;
-      justify-content: flex-end !important;
-      gap: clamp(14px, 2.2vw, 32px) !important;
-      margin: 0 !important;
-      margin-inline-start: auto !important;
-      padding: 0 !important;
-      list-style: none !important;
-      background: transparent !important;
-    }
+  #control-drawer {
+    position: fixed !important;
+    left: 18px !important;
+    bottom: 76px !important;
+    z-index: 9998 !important;
+    max-height: 72vh;
+    overflow: auto;
+    width: min(328px, calc(100vw - 36px));
+    padding: 18px;
+    border-radius: 18px;
+    direction: ltr;
+  }
 
-    .navbar .nav-menu li,
-    .navbar .nav-menu a {
-      background: transparent !important;
-      background-color: transparent !important;
-      background-image: none !important;
-      border: none !important;
-      border-radius: 0 !important;
-      box-shadow: none !important;
-    }
+  #control-drawer.closed {
+    display: none !important;
+  }
 
-    .navbar .nav-menu a {
-      display: inline-block !important;
-      padding: 6px 4px !important;
-      text-decoration: none !important;
-      font-family: var(--font-fa) !important;
-      font-size: 15px !important;
-      font-weight: 700 !important;
-      white-space: nowrap !important;
-      position: relative;
-      transition: color 0.2s ease;
-    }
+  /* ۳. حالت روز: کنتراست بالا + بدون آبی خام */
+  body.day-mode {
+    background: #fffdf7 !important;
+    color: #0f172a !important;
+  }
+  body.day-mode .navbar,
+  body.day-mode .glowup-info-row {
+    background-color: #fff8e4 !important;
+    color: #0f172a !important;
+    border-bottom: 1px solid rgba(184, 134, 11, 0.25) !important;
+  }
+  body.day-mode .navbar .nav-menu a,
+  body.day-mode .glowup-info-row .topbar-clock,
+  body.day-mode .glowup-info-row .topbar-date {
+    color: #0f172a !important;
+    background-color: transparent !important;
+    border-color: transparent !important;
+  }
+  body.day-mode .glowup-info-row .topbar-weather {
+    color: #5c3a00 !important;
+    background-color: #ffe89e !important;
+    border: 1px solid rgba(184, 134, 11, 0.4) !important;
+  }
+  body.day-mode :is(h1, h2, h3, h4, p, li, .section-title, .hero-lead, .program-quote) {
+    color: #0f172a !important;
+    opacity: 1 !important;
+  }
 
-    .navbar .nav-menu a::after {
-      content: "";
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      width: 0;
-      height: 2.5px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #f59e0b, #ffd000);
-      transition: width 0.25s ease;
-    }
-    .navbar .nav-menu a:hover::after { width: 100%; }
-
-    /* 2. نوار اطلاعات مستقل */
-    .glowup-info-row {
-      box-sizing: border-box;
-      width: 100%;
-      min-height: 54px;
-      padding: 8px clamp(16px, 3vw, 44px);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: nowrap;
-      direction: rtl;
-      position: relative;
-      z-index: 90;
-      border-bottom: 1px solid rgba(200, 150, 30, 0.28);
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
-      font-family: var(--font-fa);
-    }
-
-    .glowup-info-row .glowup-datetime,
-    .glowup-info-row .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: nowrap;
-    }
-
-    .glowup-info-row .topbar-clock,
-    .glowup-info-row .topbar-date,
-    .glowup-info-row .topbar-weather {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(200, 150, 30, 0.35);
-      white-space: nowrap;
-      font-size: 12.5px;
-      font-weight: 700;
-    }
-
-    .language-switch {
-      display: inline-flex;
-      overflow: hidden;
-      border: 1.5px solid #d5a52c;
-      border-radius: 999px;
-      direction: rtl;
-    }
-    .language-option {
-      border: 0;
-      background: transparent;
-      padding: 6px 14px;
-      font-family: var(--font-fa);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .language-option.active {
-      background: linear-gradient(135deg, #ffe58a, #e09b00) !important;
-      color: #141923 !important;
-      font-weight: 800;
-    }
-
-    .theme-switch {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border: 1.5px solid #d5a52c;
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-family: var(--font-fa);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* 3. حالت روز: عاجی گرم + طلایی + سرمه‌ای */
-    body.day-mode {
-      background: #fffdf7 !important;
-      color: #141923 !important;
-      color-scheme: light;
-    }
-    body.day-mode .navbar,
-    body.day-mode .glowup-info-row {
-      background: linear-gradient(105deg, #fff6db 0%, #fffdf7 55%, #fef0c7 100%) !important;
-      color: #141923 !important;
-    }
-    body.day-mode .navbar .nav-menu a,
-    body.day-mode .navbar .brand-text strong,
-    body.day-mode .navbar .brand-text span { color: #141923 !important; }
-    body.day-mode .glowup-info-row .topbar-clock,
-    body.day-mode .glowup-info-row .topbar-date {
-      background: rgba(255, 255, 255, 0.88);
-      color: #141923 !important;
-    }
-    body.day-mode .glowup-info-row .topbar-weather {
-      background: linear-gradient(135deg, #ffe58a, #f5b82e) !important;
-      color: #3d2600 !important;
-    }
-    body.day-mode .language-switch,
-    body.day-mode .theme-switch { background: #ffffff !important; color: #141923 !important; }
-    body.day-mode .btn-primary {
-      background: linear-gradient(135deg, #ffd000, #e09b00) !important;
-      color: #141923 !important;
-    }
-    body.day-mode .manifesto-box,
-    body.day-mode .pillar-card,
-    body.day-mode .program-card {
-      background: #ffffff !important;
-      color: #141923 !important;
-      border: 1px solid rgba(200, 150, 30, 0.28) !important;
-      box-shadow: 0 12px 30px rgba(180, 134, 11, 0.08) !important;
-    }
-
-    /* 4. حالت شب: سرمه‌ای عمیق + طلایی درخشان */
-    body:not(.day-mode) {
-      background: #070d19 !important;
-      color: #f8fafc !important;
-      color-scheme: dark;
-    }
-    body:not(.day-mode) .navbar,
-    body:not(.day-mode) .glowup-info-row {
-      background: linear-gradient(105deg, #071022 0%, #112240 55%, #071022 100%) !important;
-      color: #f8fafc !important;
-    }
-    body:not(.day-mode) .navbar .nav-menu a,
-    body:not(.day-mode) .navbar .brand-text strong,
-    body:not(.day-mode) .navbar .brand-text span { color: #f8fafc !important; }
-    body:not(.day-mode) .glowup-info-row .topbar-clock,
-    body:not(.day-mode) .glowup-info-row .topbar-date {
-      background: rgba(255, 255, 255, 0.07);
-      color: #f8fafc !important;
-    }
-    body:not(.day-mode) .glowup-info-row .topbar-weather {
-      background: rgba(255, 208, 0, 0.18) !important;
-      color: #ffe680 !important;
-    }
-    body:not(.day-mode) .language-switch,
-    body:not(.day-mode) .theme-switch {
-      background: #10203b !important;
-      color: #f8fafc !important;
-      border-color: #ffd000 !important;
-    }
-    body:not(.day-mode) .manifesto-box,
-    body:not(.day-mode) .pillar-card,
-    body:not(.day-mode) .program-card {
-      background: linear-gradient(160deg, #10203b 0%, #0b162b 100%) !important;
-      color: #f8fafc !important;
-      border: 1px solid rgba(255, 208, 0, 0.25) !important;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35) !important;
-    }
+  /* ۴. حالت شب: سرمه‌ای تیره + طلایی واضح */
+  body:not(.day-mode) {
+    background: #070d19 !important;
+    color: #f8fafc !important;
+  }
+  body:not(.day-mode) .navbar,
+  body:not(.day-mode) .glowup-info-row {
+    background-color: #0b162a !important;
+    color: #f8fafc !important;
+    border-bottom: 1px solid rgba(255, 208, 0, 0.22) !important;
+  }
+  body:not(.day-mode) .navbar .nav-menu a,
+  body:not(.day-mode) .glowup-info-row .topbar-clock,
+  body:not(.day-mode) .glowup-info-row .topbar-date {
+    color: #f8fafc !important;
+    background-color: transparent !important;
+    border-color: transparent !important;
+  }
+  body:not(.day-mode) .glowup-info-row .topbar-weather {
+    color: #ffe680 !important;
+    background-color: rgba(255, 208, 0, 0.16) !important;
+    border: 1px solid rgba(255, 208, 0, 0.35) !important;
+  }
+  body:not(.day-mode) :is(h1, h2, h3, h4, p, li, .section-title, .hero-lead, .program-quote) {
+    color: #f8fafc !important;
+    opacity: 1 !important;
+  }
+</style>
   </style>
 </head>
 <body class="day-mode">
