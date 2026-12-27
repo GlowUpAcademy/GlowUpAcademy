@@ -142,165 +142,43 @@
     }
     @media (max-width: 700px) {
       .stairway-art-frame { min-height: 390px; }
-    }<style id="glowup-final-layout-theme">
-  /* ۱. حذف باکس آبی منو و آیتم‌های نوار اطلاعات */
-  .navbar,
-  .navbar .nav-menu,
-  .navbar .nav-menu li,
-  .navbar .nav-menu a,
-  .glowup-info-row .topbar-clock,
-  .glowup-info-row .topbar-date,
-  .glowup-info-row .topbar-weather {
-    background-image: none !important;
-    box-shadow: none !important;
-  }
-
-  .navbar .nav-menu a {
-    background: transparent !important;
-    background-color: transparent !important;
-    border: none !important;
-    border-radius: 0 !important;
-    padding: 6px 4px !important;
-    font-weight: 700 !important;
-    opacity: 1 !important;
-  }
-</style>
-  @media (max-width: 700px) {
-      .stairway-art-frame { min-height: 390px; }
     }
   </style>
 
   <style id="glowup-final-layout-theme">
-    /* ۱. حذف باکس آبی منو و آیتم‌های نوار اطلاعات */
-    .navbar,
-    .navbar .nav-menu,
-    .navbar .nav-menu li,
-    .navbar .nav-menu a,
-    .glowup-info-row .topbar-clock,
-    .glowup-info-row .topbar-date,
-    .glowup-info-row .topbar-weather {
-      background-image: none !important;
-      box-shadow: none !important;
-    }
-
-    .navbar .nav-menu a {
-      background: transparent !important;
-      background-color: transparent !important;
-      border: none !important;
-      border-radius: 0 !important;
-      padding: 6px 4px !important;
-      font-weight: 700 !important;
-      opacity: 1 !important;
-    }
-  </style>
-
-  <!-- اینجا: دقیقاً بعد از </style> بالا و قبل از </head> -->
-  <style id="glowup-restore-info-row">
-    .glowup-info-row {
-      display: flex !important;
-      visibility: visible !important;
-      opacity: 1 !important;
-      height: auto !important;
-      min-height: 52px !important;
-      overflow: visible !important;
-      position: relative !important;
-      z-index: 95 !important;
-    }
-    .glowup-info-row .glowup-datetime,
-    .glowup-info-row .topbar-actions,
-    .glowup-info-row .topbar-clock,
-    .glowup-info-row .topbar-date,
-    .glowup-info-row .topbar-weather,
-    .language-switch,
-    .theme-switch {
-      display: inline-flex !important;
-      visibility: visible !important;
-      opacity: 1 !important;
-    }
-  </style>
-  /* ۲. برگرداندن آیکون شناور تنظیمات سه‌بعدی به گوشه پایین-چپ */
-  .glowup-3d-controls {
-    position: fixed !important;
-    left: 18px !important;
-    bottom: 18px !important;
-    z-index: 9999 !important;
-    direction: ltr;
-  }
-
-  #control-drawer {
-    position: fixed !important;
-    left: 18px !important;
-    bottom: 76px !important;
-    z-index: 9998 !important;
-    max-height: 72vh;
-    overflow: auto;
-    width: min(328px, calc(100vw - 36px));
-    padding: 18px;
-    border-radius: 18px;
-    direction: ltr;
-  }
-
-  #control-drawer.closed {
-    display: none !important;
-  }
-
-  /* ۳. حالت روز: کنتراست بالا + بدون آبی خام */
-  body.day-mode {
-    background: #fffdf7 !important;
-    color: #0f172a !important;
-  }
-  body.day-mode .navbar,
-  body.day-mode .glowup-info-row {
-    background-color: #fff8e4 !important;
-    color: #0f172a !important;
-    border-bottom: 1px solid rgba(184, 134, 11, 0.25) !important;
-  }
-  body.day-mode .navbar .nav-menu a,
-  body.day-mode .glowup-info-row .topbar-clock,
-  body.day-mode .glowup-info-row .topbar-date {
-    color: #0f172a !important;
-    background-color: transparent !important;
-    border-color: transparent !important;
-  }
-  body.day-mode .glowup-info-row .topbar-weather {
-    color: #5c3a00 !important;
-    background-color: #ffe89e !important;
-    border: 1px solid rgba(184, 134, 11, 0.4) !important;
-  }
-  body.day-mode :is(h1, h2, h3, h4, p, li, .section-title, .hero-lead, .program-quote) {
-    color: #0f172a !important;
-    opacity: 1 !important;
-  }
-
-  /* ۴. حالت شب: سرمه‌ای تیره + طلایی واضح */
-  body:not(.day-mode) {
-    background: #070d19 !important;
-    color: #f8fafc !important;
-  }
-  body:not(.day-mode) .navbar,
-  body:not(.day-mode) .glowup-info-row {
-    background-color: #0b162a !important;
-    color: #f8fafc !important;
-    border-bottom: 1px solid rgba(255, 208, 0, 0.22) !important;
-  }
-  body:not(.day-mode) .navbar .nav-menu a,
-  body:not(.day-mode) .glowup-info-row .topbar-clock,
-  body:not(.day-mode) .glowup-info-row .topbar-date {
-    color: #f8fafc !important;
-    background-color: transparent !important;
-    border-color: transparent !important;
-  }
-  body:not(.day-mode) .glowup-info-row .topbar-weather {
-    color: #ffe680 !important;
-    background-color: rgba(255, 208, 0, 0.16) !important;
-    border: 1px solid rgba(255, 208, 0, 0.35) !important;
-  }
-  body:not(.day-mode) :is(h1, h2, h3, h4, p, li, .section-title, .hero-lead, .program-quote) {
-    color: #f8fafc !important;
-    opacity: 1 !important;
-  }
+  /* نوار بالایی و کنترل‌های نمایش */
+  .navbar, .navbar .nav-menu, .navbar .nav-menu li, .navbar .nav-menu a,
+  .glowup-info-row .topbar-clock, .glowup-info-row .topbar-date,
+  .glowup-info-row .topbar-weather { background-image:none !important; box-shadow:none !important; }
+  .navbar .nav-menu a { background:transparent !important; border:0 !important; border-radius:0 !important; padding:6px 4px !important; font-weight:700 !important; opacity:1 !important; }
+  .glowup-info-row { display:flex !important; visibility:visible !important; opacity:1 !important; height:auto !important; min-height:58px !important; overflow:visible !important; position:relative !important; z-index:95 !important; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:10px clamp(14px,3vw,36px) !important; background:linear-gradient(110deg,#fff9e8,#fff1c2,#fffaf0) !important; border-bottom:1px solid rgba(184,134,11,.28) !important; box-shadow:0 5px 20px rgba(124,85,0,.08) !important; }
+  .glowup-info-row .glowup-datetime, .glowup-info-row .topbar-actions { display:flex !important; align-items:center; flex-wrap:wrap; gap:9px; }
+  .glowup-info-row .topbar-clock, .glowup-info-row .topbar-date, .glowup-info-row .topbar-weather, .language-switch, .theme-switch { display:inline-flex !important; visibility:visible !important; opacity:1 !important; align-items:center; justify-content:center; gap:7px; border-radius:999px; padding:8px 13px; font-weight:700; }
+  .glowup-info-row .topbar-clock, .glowup-info-row .topbar-date { color:#4b3508 !important; background:rgba(255,255,255,.72) !important; border:1px solid rgba(184,134,11,.18) !important; font-variant-numeric:tabular-nums; }
+  .glowup-info-row .topbar-weather { color:#634400 !important; background:linear-gradient(135deg,#ffeaa0,#fff6d8) !important; border:1px solid rgba(184,134,11,.32) !important; }
+  .language-switch { background:rgba(255,255,255,.78); border:1px solid rgba(184,134,11,.25); padding:4px; }
+  .language-option { border:0; border-radius:999px; padding:7px 13px; background:transparent; color:#61480e; cursor:pointer; font:inherit; }
+  .language-option.active { color:#241800; background:linear-gradient(135deg,#ffe27a,#d9a928); box-shadow:0 2px 8px rgba(151,103,0,.18); }
+  .theme-switch { border:1px solid rgba(184,134,11,.3); background:#fff8df; color:#61480e; cursor:pointer; font:inherit; }
+  .glowup-3d-controls { position:fixed !important; left:18px !important; bottom:18px !important; z-index:9999 !important; direction:ltr; }
+  #control-drawer { position:fixed !important; left:18px !important; bottom:76px !important; z-index:9998 !important; max-height:72vh; overflow:auto; width:min(328px,calc(100vw - 36px)); padding:18px; border-radius:18px; direction:ltr; }
+  #control-drawer.closed { display:none !important; }
+  body.day-mode { background:#fffdf7 !important; color:#0f172a !important; }
+  body.day-mode .navbar { background:#fffaf0 !important; color:#172033 !important; }
+  body.day-mode .glowup-info-row { background:linear-gradient(110deg,#fff9e8,#fff1c2,#fffaf0) !important; color:#332500 !important; }
+  body.day-mode .navbar .nav-menu a { color:#172033 !important; }
+  body.day-mode :is(h1,h2,h3,h4,p,li,.section-title,.hero-lead,.program-quote) { opacity:1 !important; }
+  body:not(.day-mode) { background:#070d19 !important; color:#f8fafc !important; }
+  body:not(.day-mode) .navbar { background:#0b162a !important; color:#f8fafc !important; }
+  body:not(.day-mode) .glowup-info-row { background:linear-gradient(110deg,#101b2d,#17243a,#101b2d) !important; color:#fff4c2 !important; border-bottom:1px solid rgba(255,208,0,.25) !important; }
+  body:not(.day-mode) .glowup-info-row .topbar-clock, body:not(.day-mode) .glowup-info-row .topbar-date { color:#fff4c2 !important; background:rgba(255,255,255,.07) !important; border-color:rgba(255,208,0,.2) !important; }
+  body:not(.day-mode) .glowup-info-row .topbar-weather { color:#ffe680 !important; background:rgba(255,208,0,.14) !important; border-color:rgba(255,208,0,.35) !important; }
+  body:not(.day-mode) .language-switch, body:not(.day-mode) .theme-switch { background:#17243a; color:#ffe680; border-color:rgba(255,208,0,.28); }
+  body:not(.day-mode) .language-option { color:#fff0b0; }
+  body:not(.day-mode) .language-option.active { color:#201700; }
+  body:not(.day-mode) :is(h1,h2,h3,h4,p,li,.section-title,.hero-lead,.program-quote) { opacity:1 !important; }
+  @media(max-width:700px) { .glowup-info-row { justify-content:center; padding:10px 12px !important; } .glowup-info-row .glowup-datetime,.glowup-info-row .topbar-actions { justify-content:center; width:100%; } .glowup-info-row .topbar-clock,.glowup-info-row .topbar-date,.glowup-info-row .topbar-weather { font-size:12px; padding:7px 10px; } }
 </style>
-  </style>
 </head>
 <body class="day-mode">
 
@@ -2203,194 +2081,64 @@
     });
   </script>
 
-  <!-- اسکریپت نوار اطلاعات: ساعت، تاریخ شمسی عددی، آب‌وهوای تهران، زبان و تم روز/شب -->
+  <!-- ساعت، تاریخ، آب‌وهوای تهران، زبان و حالت روز/شب -->
   <script>
-    (function () {
-      const clockEl = document.getElementById('glowup-clock');
-      const dateEl = document.getElementById('glowup-date');
-
-      function toLatinDigits(str) {
-        return String(str).replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+  (() => {
+    const $ = (id) => document.getElementById(id);
+    const clockEl = $('glowup-clock'), dateEl = $('glowup-date');
+    let currentLang = 'fa';
+    const digits = (v) => String(v).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+    function updateClock() {
+      const now = new Date();
+      if (clockEl) clockEl.textContent = new Intl.DateTimeFormat(currentLang === 'fa' ? 'fa-IR' : 'en-GB', {hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);
+      if (dateEl) {
+        if (currentLang === 'fa') {
+          const parts = new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
+          const get = t => parts.find(p => p.type === t)?.value || '';
+          const m = parseInt(digits(get('month')),10);
+          const season = m <= 3 ? '🌱' : m <= 6 ? '☀️' : m <= 9 ? '🍂' : '❄️';
+          dateEl.textContent = `${season} ${get('year')}/${get('month')}/${get('day')}`;
+        } else dateEl.textContent = '📅 ' + new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',year:'numeric'}).format(now);
       }
-
-      function tick() {
-        const now = new Date();
-        if (clockEl) {
-          clockEl.textContent = new Intl.DateTimeFormat('fa-IR', {
-            hour: '2-digit',
-            minute: '2-digit',
-            second: '2-digit',
-            hour12: false
-          }).format(now);
-        }
-        if (dateEl) {
-          const parts = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
-            year: 'numeric',
-            month: '2-digit',
-            day: '2-digit'
-          }).formatToParts(now);
-          const get = (t) => parts.find((p) => p.type === t)?.value || '';
-          const monthNum = parseInt(toLatinDigits(get('month')), 10);
-          const icon = monthNum >= 1 && monthNum <= 3 ? '🌱' : monthNum <= 6 ? '☀️' : monthNum <= 9 ? '🍂' : '❄️';
-          dateEl.textContent = `${icon} ${get('year')}/${get('month')}/${get('day')}`;
-        }
-      }
-      tick();
-      setInterval(tick, 1000);
-
-      // آب‌وهوای زنده تهران با Open-Meteo (به‌روزرسانی هر ۱۰ دقیقه)
-      const weatherBox = document.getElementById('glowup-weather');
-      const weatherTemp = document.getElementById('weather-temp');
-      const weatherIcon = document.getElementById('weather-icon');
-      const weatherCity = document.getElementById('weather-city');
-
-      const weatherLabels = {
-        0: ['☀️', 'آفتابی'],
-        1: ['🌤️', 'کمی ابری'],
-        2: ['⛅', 'نیمه‌ابری'],
-        3: ['☁️', 'ابری'],
-        45: ['🌫️', 'مه‌آلود'],
-        48: ['🌫️', 'مه‌آلود'],
-        51: ['🌦️', 'نم‌نم باران'],
-        53: ['🌦️', 'باران'],
-        55: ['🌧️', 'باران'],
-        61: ['🌧️', 'باران'],
-        63: ['🌧️', 'باران'],
-        65: ['🌧️', 'باران شدید'],
-        71: ['🌨️', 'برف'],
-        73: ['❄️', 'برف'],
-        75: ['❄️', 'برف شدید'],
-        80: ['🌦️', 'رگبار'],
-        81: ['🌧️', 'رگبار'],
-        82: ['⛈️', 'رگبار شدید'],
-        95: ['⛈️', 'رعدوبرق'],
-        96: ['⛈️', 'رعدوبرق'],
-        99: ['⛈️', 'رعدوبرق']
-      };
-
-      async function loadTehranWeather() {
-        iasync function fetchWithTimeout(url, timeoutMs = 7000) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    return await fetch(url, { cache: 'no-store', signal: controller.signal });
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-async function loadTehranWeather() {
-  if (!weatherTemp || !weatherIcon) return;
-
-  try {
-    const openMeteoUrl =
-      'https://api.open-meteo.com/v1/forecast?latitude=35.6892&longitude=51.3890&current=temperature_2m,weather_code&temperature_unit=celsius&timezone=Asia%2FTehran';
-    const res = await fetchWithTimeout(openMeteoUrl, 7000);
-    if (!res.ok) throw new Error('Open-Meteo HTTP ' + res.status);
-    const data = await res.json();
-    const current = data?.current;
-    if (typeof current?.temperature_2m !== 'number') throw new Error('Invalid payload');
-
-    const code = Number(current.weather_code);
-    const info = weatherLabels[code] || ['🌤️', 'نامشخص'];
-    weatherBox?.classList.remove('is-error');
-    weatherTemp.textContent = `${Math.round(current.temperature_2m)}°C`;
-    weatherIcon.textContent = info[0];
-    if (weatherCity) weatherCity.textContent = 'تهران';
-    if (weatherBox) weatherBox.title = `دمای فعلی تهران · ${info[1]}`;
-    return;
-  } catch (_) {
-    try {
-      const fbRes = await fetchWithTimeout('https://wttr.in/Tehran?format=j1', 7000);
-      if (!fbRes.ok) throw new Error('wttr HTTP ' + fbRes.status);
-      const fbData = await fbRes.json();
-      const cond = fbData?.current_condition?.[0];
-      const tempC = Number(cond?.temp_C);
-      if (!Number.isFinite(tempC)) throw new Error('Invalid fallback');
-
-      weatherBox?.classList.remove('is-error');
-      weatherTemp.textContent = `${Math.round(tempC)}°C`;
-      weatherIcon.textContent = '🌤️';
-      if (weatherCity) weatherCity.textContent = 'تهران';
-      if (weatherBox) weatherBox.title = 'دمای فعلی تهران';
-      return;
-    } catch (_) {
-      weatherBox?.classList.add('is-error');
-      weatherTemp.textContent = 'ناموجود';
-      weatherIcon.textContent = '⚠️';
-      if (weatherCity) weatherCity.textContent = 'تهران';
     }
-  }
-}
+    updateClock(); setInterval(updateClock,1000);
 
-      loadTehranWeather();
-      setInterval(loadTehranWeather, 10 * 60 * 1000);
-
-      // کلید تغییر حالت روز و شب سراسری
-      const themeBtn = document.getElementById('glowup-theme-toggle');
-      const themeIcon = document.getElementById('theme-icon');
-      const themeLabel = document.getElementById('theme-label');
-
-      function syncThemeUI(isDay) {
-        if (themeIcon) themeIcon.textContent = isDay ? '🌙' : '☀️';
-        if (themeLabel) themeLabel.textContent = isDay ? 'حالت شب' : 'حالت روز';
-        if (themeBtn) themeBtn.setAttribute('aria-pressed', String(isDay));
-        if (window.__glowupSetSceneTheme) window.__glowupSetSceneTheme(isDay);
+    const weatherBox=$('glowup-weather'), weatherTemp=$('weather-temp'), weatherIcon=$('weather-icon'), weatherCity=$('weather-city');
+    const weatherLabels={0:['☀️','آفتابی','Sunny'],1:['🌤️','کمی ابری','Mainly clear'],2:['⛅','نیمه‌ابری','Partly cloudy'],3:['☁️','ابری','Overcast'],45:['🌫️','مه‌آلود','Fog'],48:['🌫️','مه‌آلود','Fog'],51:['🌦️','نم‌نم باران','Drizzle'],53:['🌦️','باران','Rain'],55:['🌧️','باران','Rain'],61:['🌧️','باران','Rain'],63:['🌧️','باران','Rain'],65:['🌧️','باران شدید','Heavy rain'],71:['🌨️','برف','Snow'],73:['❄️','برف','Snow'],75:['❄️','برف شدید','Heavy snow'],80:['🌦️','رگبار','Showers'],81:['🌧️','رگبار','Showers'],82:['⛈️','رگبار شدید','Heavy showers'],95:['⛈️','رعدوبرق','Thunderstorm'],96:['⛈️','رعدوبرق','Thunderstorm'],99:['⛈️','رعدوبرق','Thunderstorm']};
+    async function fetchTimed(url,ms=8000) { const c=new AbortController(), t=setTimeout(()=>c.abort(),ms); try{return await fetch(url,{cache:'no-store',signal:c.signal});} finally{clearTimeout(t);} }
+    async function loadWeather() {
+      if(!weatherTemp||!weatherIcon)return;
+      try {
+        const r=await fetchTimed('https://api.open-meteo.com/v1/forecast?latitude=35.6892&longitude=51.3890&current=temperature_2m,weather_code&temperature_unit=celsius&timezone=Asia%2FTehran');
+        if(!r.ok) throw Error('weather'); const d=await r.json(); const c=d.current; if(typeof c?.temperature_2m!=='number') throw Error('data');
+        const info=weatherLabels[Number(c.weather_code)]||['🌤️','نامشخص','Unknown'];
+        weatherTemp.textContent=`${Math.round(c.temperature_2m)}°C`; weatherIcon.textContent=info[0];
+        if(weatherCity) weatherCity.textContent=currentLang==='fa'?'تهران':'Tehran';
+        if(weatherBox) {weatherBox.classList.remove('is-error');weatherBox.title=`${currentLang==='fa'?info[1]:info[2]} · ${currentLang==='fa'?'دمای فعلی تهران':'Current temperature in Tehran'}`;}
+      } catch(e) {
+        weatherTemp.textContent=currentLang==='fa'?'ناموجود':'Unavailable'; weatherIcon.textContent='⚠️';
+        if(weatherCity) weatherCity.textContent=currentLang==='fa'?'تهران':'Tehran'; weatherBox?.classList.add('is-error');
       }
+    }
+    loadWeather(); setInterval(loadWeather,10*60*1000);
 
-      syncThemeUI(document.body.classList.contains('day-mode'));
+    const themeBtn=$('glowup-theme-toggle'), themeIcon=$('theme-icon'), themeLabel=$('theme-label');
+    function syncTheme(isDay) { if(themeIcon)themeIcon.textContent=isDay?'🌙':'☀️'; if(themeLabel)themeLabel.textContent=isDay?(currentLang==='fa'?'حالت شب':'Night mode'):(currentLang==='fa'?'حالت روز':'Day mode'); themeBtn?.setAttribute('aria-pressed',String(isDay)); if(window.__glowupSetSceneTheme)window.__glowupSetSceneTheme(isDay); }
+    syncTheme(document.body.classList.contains('day-mode'));
+    themeBtn?.addEventListener('click',()=>syncTheme(document.body.classList.toggle('day-mode')));
 
-      themeBtn?.addEventListener('click', () => {
-        const isDay = document.body.classList.toggle('day-mode');
-        syncThemeUI(isDay);
-      });
-
-      // انتخاب زبان فارسی / English
-      function selectLanguage(lang) {
-        const faBtn = document.getElementById('lang-fa');
-        const enBtn = document.getElementById('lang-en');
-        faBtn?.classList.toggle('active', lang === 'fa');
-        enBtn?.classList.toggle('active', lang === 'en');
-        faBtn?.setAttribute('aria-pressed', String(lang === 'fa'));
-        enBtn?.setAttribute('aria-pressed', String(lang === 'en'));
-
-        if (lang === 'fa') {
-          document.documentElement.lang = 'fa';
-          document.documentElement.dir = 'rtl';
-          const combo = document.querySelector('.goog-te-combo');
-          if (combo) {
-            combo.value = '';
-            combo.dispatchEvent(new Event('change'));
-          }
-          return;
-        }
-
-        const apply = () => {
-          const combo = document.querySelector('.goog-te-combo');
-          if (combo) {
-            combo.value = 'en';
-            combo.dispatchEvent(new Event('change'));
-          } else {
-            setTimeout(apply, 400);
-          }
-        };
-        apply();
-      }
-
-      document.getElementById('lang-fa')?.addEventListener('click', () => selectLanguage('fa'));
-      document.getElementById('lang-en')?.addEventListener('click', () => selectLanguage('en'));
-
-      window.googleTranslateElementInit = function () {
-        new google.translate.TranslateElement(
-          { pageLanguage: 'fa', includedLanguages: 'fa,en', autoDisplay: false },
-          'google_translate_element'
-        );
-      };
-      const gt = document.createElement('script');
-      gt.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
-      gt.async = true;
-      document.head.appendChild(gt);
-    })();
+    function selectLanguage(lang) {
+      currentLang=lang; document.documentElement.lang=lang; document.documentElement.dir=lang==='fa'?'rtl':'ltr';
+      $('lang-fa')?.classList.toggle('active',lang==='fa'); $('lang-en')?.classList.toggle('active',lang==='en');
+      $('lang-fa')?.setAttribute('aria-pressed',String(lang==='fa')); $('lang-en')?.setAttribute('aria-pressed',String(lang==='en'));
+      updateClock(); loadWeather(); syncTheme(document.body.classList.contains('day-mode'));
+      if(lang==='fa') { const combo=document.querySelector('.goog-te-combo'); if(combo){combo.value='';combo.dispatchEvent(new Event('change'));} return; }
+      const apply=()=>{const combo=document.querySelector('.goog-te-combo'); if(combo){combo.value='en';combo.dispatchEvent(new Event('change'));} else setTimeout(apply,350);}; apply();
+    }
+    $('lang-fa')?.addEventListener('click',()=>selectLanguage('fa')); $('lang-en')?.addEventListener('click',()=>selectLanguage('en'));
+    window.googleTranslateElementInit=()=>new google.translate.TranslateElement({pageLanguage:'fa',includedLanguages:'fa,en',autoDisplay:false},'google_translate_element');
+    const gt=document.createElement('script'); gt.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit'; gt.async=true; document.head.appendChild(gt);
+  })();
   </script>
 </body>
 </html>
