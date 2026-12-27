@@ -199,6 +199,54 @@
   </style>
 
   <style id="glowup-final-layout-theme">
+    /* نوار بالا و باکس اطلاعات — بدون آبی خام */
+.navbar {
+  border-bottom: 1px solid rgba(200, 150, 30, 0.28);
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+}
+
+.glowup-info-row .topbar-clock,
+.glowup-info-row .topbar-date,
+.glowup-info-row .topbar-weather {
+  border-radius: 999px;
+  padding: 5px 12px;
+  border: 1px solid rgba(200, 150, 30, 0.35);
+}
+
+/* حالت روز */
+body.day-mode {
+  background: #fffdf7 !important;
+  color: #141923 !important;
+}
+body.day-mode .navbar,
+body.day-mode .glowup-info-row {
+  background: linear-gradient(105deg, #fff8e4 0%, #fffdf7 55%, #fef3d2 100%) !important;
+  color: #141923 !important;
+}
+body.day-mode .glowup-info-row .topbar-weather {
+  background: linear-gradient(135deg, #ffe58a, #f5b82e) !important;
+  color: #3d2600 !important;
+}
+body.day-mode .btn-primary,
+body.day-mode .language-option.active {
+  background: linear-gradient(135deg, #ffd000, #e09b00) !important;
+  color: #141923 !important;
+}
+
+/* حالت شب */
+body:not(.day-mode) {
+  background: #091224 !important;
+  color: #f8fafc !important;
+}
+body:not(.day-mode) .navbar,
+body:not(.day-mode) .glowup-info-row {
+  background: linear-gradient(105deg, #081122 0%, #112240 55%, #081122 100%) !important;
+  color: #f8fafc !important;
+}
+body:not(.day-mode) .glowup-info-row .topbar-weather {
+  background: rgba(255, 208, 0, 0.16) !important;
+  color: #ffe680 !important;
+}
     /* =====================================================================
        1. MAIN NAVIGATION BAR — Full-width, Logo RIGHT, Links LEFT, Clean Text
        ===================================================================== */
