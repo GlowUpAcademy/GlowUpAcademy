@@ -85,7 +85,7 @@
       font-size: 9.5px;
       font-weight: 600;
       letter-spacing: 0.08em;
-      opacity: 0.8;
+      opacity: 0.85;
     }
 
     .glowup-programs-grid .program-image {
@@ -94,6 +94,7 @@
       height: auto !important;
       aspect-ratio: 1 / 1;
       object-fit: cover !important;
+      border-radius: 14px;
     }
 
     @media (max-width: 600px) {
@@ -103,12 +104,8 @@
         max-width: 46px !important;
         flex-basis: 46px !important;
       }
-      .navbar .brand-text strong {
-        font-size: 14px;
-      }
-      .navbar .brand-text span {
-        font-size: 8.5px;
-      }
+      .navbar .brand-text strong { font-size: 14px; }
+      .navbar .brand-text span { font-size: 8.5px; }
     }
   </style>
 
@@ -131,6 +128,7 @@
       overflow: hidden;
       min-height: 540px;
       border-radius: 24px;
+      border: 1.5px solid rgba(200, 150, 30, 0.35);
     }
     .stairway-art-frame > img { display: none !important; }
     .stairway-art-frame::after {
@@ -139,123 +137,21 @@
       inset: 0;
       z-index: 1;
       pointer-events: none;
-      background: linear-gradient(90deg, rgba(4, 20, 38, 0.04), rgba(4, 20, 38, 0.20));
+      background: linear-gradient(90deg, rgba(4, 20, 38, 0.04), rgba(4, 20, 38, 0.22));
       border-radius: inherit;
     }
-    .glowup-3d-controls {
-      position: fixed;
-      z-index: 9999;
-      left: 18px;
-      bottom: 18px;
-      direction: ltr;
-      font-family: Arial, sans-serif;
-    }
-    .glowup-3d-controls button,
-    .glowup-3d-controls label { cursor: pointer; }
-    .glass-control {
-      background: rgba(10, 32, 52, 0.86);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 234, 0, 0.58);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28), 0 0 18px rgba(255, 208, 0, 0.18);
-      color: #fff;
-    }
-    .gold-slider { width: 100%; accent-color: #FFD000; }
-    #control-drawer {
-      position: fixed;
-      z-index: 9998;
-      left: 18px;
-      bottom: 76px;
-      max-height: 72vh;
-      overflow: auto;
-      width: min(328px, calc(100vw - 36px));
-      padding: 18px;
-      border-radius: 18px;
-      direction: ltr;
-      color: white;
-      font: 12px Arial, sans-serif;
-    }
-    #control-drawer.closed { display: none; }
-    #toast-msg {
-      position: fixed;
-      top: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 10000;
-      background: rgba(10, 32, 52, 0.9);
-      border: 1px solid #FFD000;
-      color: #FFFACD;
-      padding: 10px 16px;
-      border-radius: 999px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s;
-    }
-    #toast-msg.show { opacity: 1; }
     @media (max-width: 700px) {
       .stairway-art-frame { min-height: 390px; }
-      #control-drawer { bottom: 70px; }
     }
   </style>
 
   <style id="glowup-final-layout-theme">
-    /* نوار بالا و باکس اطلاعات — بدون آبی خام */
-.navbar {
-  border-bottom: 1px solid rgba(200, 150, 30, 0.28);
-  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
-}
-
-.glowup-info-row .topbar-clock,
-.glowup-info-row .topbar-date,
-.glowup-info-row .topbar-weather {
-  border-radius: 999px;
-  padding: 5px 12px;
-  border: 1px solid rgba(200, 150, 30, 0.35);
-}
-
-/* حالت روز */
-body.day-mode {
-  background: #fffdf7 !important;
-  color: #141923 !important;
-}
-body.day-mode .navbar,
-body.day-mode .glowup-info-row {
-  background: linear-gradient(105deg, #fff8e4 0%, #fffdf7 55%, #fef3d2 100%) !important;
-  color: #141923 !important;
-}
-body.day-mode .glowup-info-row .topbar-weather {
-  background: linear-gradient(135deg, #ffe58a, #f5b82e) !important;
-  color: #3d2600 !important;
-}
-body.day-mode .btn-primary,
-body.day-mode .language-option.active {
-  background: linear-gradient(135deg, #ffd000, #e09b00) !important;
-  color: #141923 !important;
-}
-
-/* حالت شب */
-body:not(.day-mode) {
-  background: #091224 !important;
-  color: #f8fafc !important;
-}
-body:not(.day-mode) .navbar,
-body:not(.day-mode) .glowup-info-row {
-  background: linear-gradient(105deg, #081122 0%, #112240 55%, #081122 100%) !important;
-  color: #f8fafc !important;
-}
-body:not(.day-mode) .glowup-info-row .topbar-weather {
-  background: rgba(255, 208, 0, 0.16) !important;
-  color: #ffe680 !important;
-}
-    /* =====================================================================
-       1. MAIN NAVIGATION BAR — Full-width, Logo RIGHT, Links LEFT, Clean Text
-       ===================================================================== */
+    /* 1. نوار ناوبری یکپارچه و بدون باکس آبی */
     .navbar {
       box-sizing: border-box;
       position: relative;
       z-index: 100;
       width: 100%;
-      max-width: none;
       margin: 0 !important;
       padding: 12px clamp(16px, 3vw, 44px) !important;
       display: flex !important;
@@ -265,16 +161,12 @@ body:not(.day-mode) .glowup-info-row .topbar-weather {
       gap: 24px !important;
       flex-wrap: nowrap !important;
       direction: rtl !important;
-      border-bottom: 1px solid rgba(184, 134, 11, 0.18);
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
-      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+      border-bottom: 1px solid rgba(200, 150, 30, 0.28);
+      box-shadow: 0 6px 22px rgba(15, 23, 42, 0.06);
+      transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
     }
 
-    .navbar .brand {
-      order: 1;
-      flex: 0 0 auto !important;
-      margin: 0 !important;
-    }
+    .navbar .brand { order: 1; flex: 0 0 auto !important; margin: 0 !important; }
 
     .navbar .nav-menu {
       order: 2;
@@ -287,37 +179,27 @@ body:not(.day-mode) .glowup-info-row .topbar-weather {
       margin-inline-start: auto !important;
       padding: 0 !important;
       list-style: none !important;
-      flex: 0 1 auto !important;
       background: transparent !important;
     }
 
-    .navbar .nav-menu li {
-      margin: 0 !important;
-      padding: 0 !important;
-      list-style: none !important;
-      background: transparent !important;
-      border: none !important;
-    }
-
-    /* Reset any dark-blue capsule styles on navigation links */
+    .navbar .nav-menu li,
     .navbar .nav-menu a {
-      display: inline-block !important;
-      padding: 6px 4px !important;
-      margin: 0 !important;
       background: transparent !important;
       background-color: transparent !important;
       background-image: none !important;
       border: none !important;
       border-radius: 0 !important;
       box-shadow: none !important;
+    }
+
+    .navbar .nav-menu a {
+      display: inline-block !important;
+      padding: 6px 4px !important;
       text-decoration: none !important;
       font-family: var(--font-fa) !important;
       font-size: 15px !important;
       font-weight: 700 !important;
-      line-height: 1.5 !important;
       white-space: nowrap !important;
-      visibility: visible !important;
-      opacity: 1 !important;
       position: relative;
       transition: color 0.2s ease;
     }
@@ -328,29 +210,20 @@ body:not(.day-mode) .glowup-info-row .topbar-weather {
       right: 0;
       bottom: 0;
       width: 0;
-      height: 2px;
-      background: var(--gold-accent);
+      height: 2.5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f59e0b, #ffd000);
       transition: width 0.25s ease;
     }
+    .navbar .nav-menu a:hover::after { width: 100%; }
 
-    .navbar .nav-menu a:hover {
-      color: var(--gold-deep) !important;
-    }
-
-    .navbar .nav-menu a:hover::after {
-      width: 100%;
-    }
-
-    /* =====================================================================
-       2. SEPARATE INFORMATION BAR — Directly below navbar, ONE row on desktop
-       ===================================================================== */
+    /* 2. نوار اطلاعات مستقل */
     .glowup-info-row {
       box-sizing: border-box;
       width: 100%;
-      min-height: 52px;
+      min-height: 54px;
       padding: 8px clamp(16px, 3vw, 44px);
       display: flex;
-      flex-direction: row;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
@@ -358,453 +231,142 @@ body:not(.day-mode) .glowup-info-row .topbar-weather {
       direction: rtl;
       position: relative;
       z-index: 90;
-      border-bottom: 1px solid rgba(160, 170, 185, 0.28);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+      border-bottom: 1px solid rgba(200, 150, 30, 0.28);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
       font-family: var(--font-fa);
-      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
     }
 
     .glowup-info-row .glowup-datetime,
     .glowup-info-row .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: nowrap;
     }
 
-    .glowup-info-row .glowup-datetime {
-      font-variant-numeric: tabular-nums;
-      margin-inline-end: auto;
-    }
-
-    .glowup-info-row .topbar-actions {
-      margin-inline-start: auto;
-    }
-
-    .glowup-info-row .topbar-clock {
-      font-weight: 800;
-      font-size: 14px;
-      letter-spacing: 0.5px;
-      white-space: nowrap;
-    }
-
-    .glowup-info-row .topbar-date {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 13px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
+    .glowup-info-row .topbar-clock,
+    .glowup-info-row .topbar-date,
     .glowup-info-row .topbar-weather {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 11px;
+      padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(200, 150, 30, 0.12);
       border: 1px solid rgba(200, 150, 30, 0.35);
+      white-space: nowrap;
       font-size: 12.5px;
       font-weight: 700;
-      white-space: nowrap;
     }
 
-    .glowup-info-row .topbar-weather .weather-icon {
-      font-size: 15px;
-      line-height: 1;
-    }
-
-    .glowup-info-row .topbar-weather small {
-      font-size: 11px;
-      font-weight: 600;
-      opacity: 0.85;
-    }
-
-    .glowup-info-row .topbar-weather.is-error {
-      border-color: rgba(192, 57, 43, 0.45);
-      background: rgba(192, 57, 43, 0.1);
-    }
-
-    /* Two-part segmented language selector: [ فارسی | English ] */
     .language-switch {
       display: inline-flex;
-      align-items: stretch;
       overflow: hidden;
-      border: 1px solid #d5a52c;
+      border: 1.5px solid #d5a52c;
       border-radius: 999px;
-      background: #ffffff;
       direction: rtl;
     }
-
     .language-option {
       border: 0;
       background: transparent;
-      color: #1f2937;
-      padding: 6px 13px;
+      padding: 6px 14px;
       font-family: var(--font-fa);
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      white-space: nowrap;
-      transition: background-color 0.2s ease, color 0.2s ease;
     }
-
-    .language-option + .language-option {
-      border-right: 1px solid rgba(213, 165, 44, 0.45);
-    }
-
     .language-option.active {
-      background: linear-gradient(135deg, #ffe58a, #c88a16);
-      color: #111827 !important;
+      background: linear-gradient(135deg, #ffe58a, #e09b00) !important;
+      color: #141923 !important;
       font-weight: 800;
     }
 
-    /* Day/Night toggle button */
     .theme-switch {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      border: 1px solid #d5a52c;
+      border: 1.5px solid #d5a52c;
       border-radius: 999px;
-      background: #ffffff;
-      color: #1f2937;
-      padding: 6px 13px;
+      padding: 6px 14px;
       font-family: var(--font-fa);
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      white-space: nowrap;
-      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    /* =====================================================================
-       3. GLOBAL DAY & NIGHT THEMES
-       ===================================================================== */
+    /* 3. حالت روز: عاجی گرم + طلایی + سرمه‌ای */
     body.day-mode {
-      background: #ffffff !important;
-      color: #111111 !important;
+      background: #fffdf7 !important;
+      color: #141923 !important;
       color-scheme: light;
     }
-    body.day-mode main,
-    body.day-mode .hero,
-    body.day-mode .section,
-    body.day-mode .process-wrapper,
-    body.day-mode .contact-container,
-    body.day-mode footer,
-    body.day-mode .footer,
-    body.day-mode .contact-section {
-      background: #ffffff !important;
-      background-color: #ffffff !important;
-      color: #111111 !important;
-    }
-    body.day-mode .navbar {
-      background: #ffffff !important;
-      color: #111111 !important;
-      border-bottom-color: rgba(184, 134, 11, 0.22) !important;
-    }
-    body.day-mode .navbar .brand-text strong,
-    body.day-mode .navbar .brand-text span,
-    body.day-mode .navbar .nav-menu a {
-      color: #111111 !important;
-    }
-    body.day-mode .navbar .nav-menu a:hover {
-      color: #b8860b !important;
-    }
+    body.day-mode .navbar,
     body.day-mode .glowup-info-row {
-      background: linear-gradient(105deg, #f8fafc 0%, #ffffff 50%, #f8fafc 100%) !important;
-      color: #111111 !important;
-      border-bottom-color: rgba(160, 170, 185, 0.32) !important;
+      background: linear-gradient(105deg, #fff6db 0%, #fffdf7 55%, #fef0c7 100%) !important;
+      color: #141923 !important;
     }
+    body.day-mode .navbar .nav-menu a,
+    body.day-mode .navbar .brand-text strong,
+    body.day-mode .navbar .brand-text span { color: #141923 !important; }
     body.day-mode .glowup-info-row .topbar-clock,
     body.day-mode .glowup-info-row .topbar-date {
-      color: #111111 !important;
+      background: rgba(255, 255, 255, 0.88);
+      color: #141923 !important;
     }
     body.day-mode .glowup-info-row .topbar-weather {
-      color: #7a5200 !important;
+      background: linear-gradient(135deg, #ffe58a, #f5b82e) !important;
+      color: #3d2600 !important;
+    }
+    body.day-mode .language-switch,
+    body.day-mode .theme-switch { background: #ffffff !important; color: #141923 !important; }
+    body.day-mode .btn-primary {
+      background: linear-gradient(135deg, #ffd000, #e09b00) !important;
+      color: #141923 !important;
     }
     body.day-mode .manifesto-box,
     body.day-mode .pillar-card,
-    body.day-mode .program-card,
-    body.day-mode .step-card,
-    body.day-mode .channel-card,
-    body.day-mode .contact-card,
-    body.day-mode .contact-form-card {
-      background: #f9fafb !important;
-      color: #111111 !important;
-      border-color: rgba(184, 134, 11, 0.28) !important;
-    }
-    body.day-mode :is(h1, h2, h3, h4, h5, h6, p, li, label, .section-title, .hero-title, .hero-lead, .hero-en-subtitle, .channel-name, .channel-id, .program-quote, .program-source, .footer-slogan, .copyright) {
-      color: #111111 !important;
-    }
-    body.day-mode .gold-highlight,
-    body.day-mode .section-kicker,
-    body.day-mode .pillar-letter,
-    body.day-mode .step-num {
-      color: #b8860b !important;
-    }
-    body.day-mode input,
-    body.day-mode select,
-    body.day-mode textarea {
+    body.day-mode .program-card {
       background: #ffffff !important;
-      color: #111111 !important;
-      border-color: #cbd5e1 !important;
+      color: #141923 !important;
+      border: 1px solid rgba(200, 150, 30, 0.28) !important;
+      box-shadow: 0 12px 30px rgba(180, 134, 11, 0.08) !important;
     }
 
-    /* Night Mode */
+    /* 4. حالت شب: سرمه‌ای عمیق + طلایی درخشان */
     body:not(.day-mode) {
-      background: #050b14 !important;
+      background: #070d19 !important;
       color: #f8fafc !important;
       color-scheme: dark;
     }
-    body:not(.day-mode) main,
-    body:not(.day-mode) .hero,
-    body:not(.day-mode) .section,
-    body:not(.day-mode) .process-wrapper,
-    body:not(.day-mode) .contact-container,
-    body:not(.day-mode) footer,
-    body:not(.day-mode) .footer,
-    body:not(.day-mode) .contact-section {
-      background: #071426 !important;
-      background-color: #071426 !important;
-      color: #f8fafc !important;
-    }
-    body:not(.day-mode) .navbar {
-      background: #050b14 !important;
-      color: #f8fafc !important;
-      border-bottom-color: rgba(255, 211, 77, 0.18) !important;
-    }
-    body:not(.day-mode) .navbar .brand-text strong,
-    body:not(.day-mode) .navbar .brand-text span,
-    body:not(.day-mode) .navbar .nav-menu a {
-      color: #f8fafc !important;
-    }
-    body:not(.day-mode) .navbar .nav-menu a:hover {
-      color: #ffd000 !important;
-    }
+    body:not(.day-mode) .navbar,
     body:not(.day-mode) .glowup-info-row {
-      background: linear-gradient(105deg, #050b14 0%, #0b2038 55%, #050b14 100%) !important;
+      background: linear-gradient(105deg, #071022 0%, #112240 55%, #071022 100%) !important;
       color: #f8fafc !important;
-      border-bottom-color: rgba(255, 255, 255, 0.12) !important;
     }
+    body:not(.day-mode) .navbar .nav-menu a,
+    body:not(.day-mode) .navbar .brand-text strong,
+    body:not(.day-mode) .navbar .brand-text span { color: #f8fafc !important; }
     body:not(.day-mode) .glowup-info-row .topbar-clock,
     body:not(.day-mode) .glowup-info-row .topbar-date {
+      background: rgba(255, 255, 255, 0.07);
       color: #f8fafc !important;
     }
     body:not(.day-mode) .glowup-info-row .topbar-weather {
-      color: #ffe08a !important;
-      background: rgba(255, 211, 77, 0.12);
-      border-color: rgba(255, 211, 77, 0.3);
+      background: rgba(255, 208, 0, 0.18) !important;
+      color: #ffe680 !important;
     }
     body:not(.day-mode) .language-switch,
     body:not(.day-mode) .theme-switch {
-      background: #0b1d33 !important;
+      background: #10203b !important;
       color: #f8fafc !important;
-      border-color: #d5a52c !important;
-    }
-    body:not(.day-mode) .language-option {
-      color: #f8fafc !important;
+      border-color: #ffd000 !important;
     }
     body:not(.day-mode) .manifesto-box,
     body:not(.day-mode) .pillar-card,
-    body:not(.day-mode) .program-card,
-    body:not(.day-mode) .step-card,
-    body:not(.day-mode) .channel-card,
-    body:not(.day-mode) .contact-card,
-    body:not(.day-mode) .contact-form-card {
-      background: #0b1d33 !important;
+    body:not(.day-mode) .program-card {
+      background: linear-gradient(160deg, #10203b 0%, #0b162b 100%) !important;
       color: #f8fafc !important;
-      border-color: rgba(255, 211, 77, 0.22) !important;
-    }
-    body:not(.day-mode) :is(h1, h2, h3, h4, h5, h6, p, li, label, .section-title, .hero-title, .hero-lead, .hero-en-subtitle, .channel-name, .channel-id, .program-quote, .program-source, .footer-slogan, .copyright) {
-      color: #f8fafc !important;
-    }
-    body:not(.day-mode) .gold-highlight,
-    body:not(.day-mode) .section-kicker,
-    body:not(.day-mode) .pillar-letter,
-    body:not(.day-mode) .step-num {
-      color: #ffd000 !important;
-    }
-    body:not(.day-mode) input,
-    body:not(.day-mode) select,
-    body:not(.day-mode) textarea {
-      background: #102b45 !important;
-      color: #f8fafc !important;
-      border-color: #52718d !important;
-    }
-
-    /* =====================================================================
-       4. PORTFOLIO & ACTIVITIES SECTION — Scoped High-Priority Typography
-       ===================================================================== */
-    #showcase.glowup-portfolio-section {
-      padding: clamp(48px, 6vw, 84px) clamp(16px, 4vw, 48px) !important;
-      direction: rtl;
-      text-align: center;
-    }
-
-    #showcase.glowup-portfolio-section .video-showcase {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: clamp(28px, 4vw, 48px) clamp(18px, 3vw, 40px);
-      border-radius: 20px;
-      border: 1px solid rgba(184, 134, 11, 0.35);
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
-      text-align: center;
-    }
-
-    body.day-mode #showcase.glowup-portfolio-section {
-      background: #ffffff !important;
-    }
-    body.day-mode #showcase.glowup-portfolio-section .video-showcase {
-      background: #fafbfc !important;
-    }
-
-    body:not(.day-mode) #showcase.glowup-portfolio-section {
-      background: #071426 !important;
-    }
-    body:not(.day-mode) #showcase.glowup-portfolio-section .video-showcase {
-      background: #0b1d33 !important;
-      border-color: rgba(255, 211, 77, 0.32);
-      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.35);
-    }
-
-    #showcase.glowup-portfolio-section .portfolio-kicker {
-      display: inline-block;
-      margin-bottom: 12px;
-      font-family: "Inter", system-ui, -apple-system, sans-serif;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: #c8961e !important;
-      text-shadow: none !important;
-    }
-
-    body:not(.day-mode) #showcase.glowup-portfolio-section .portfolio-kicker {
-      color: #ffd000 !important;
-    }
-
-    #showcase.glowup-portfolio-section .portfolio-title {
-      margin: 0 0 16px 0;
-      font-family: var(--font-fa) !important;
-      font-size: clamp(24px, 3.2vw, 36px) !important;
-      font-weight: 800 !important;
-      line-height: 1.4 !important;
-      text-align: center;
-      text-shadow: none !important;
-    }
-
-    body.day-mode #showcase.glowup-portfolio-section .portfolio-title {
-      color: #0f172a !important;
-    }
-    body:not(.day-mode) #showcase.glowup-portfolio-section .portfolio-title {
-      color: #ffffff !important;
-    }
-
-    #showcase.glowup-portfolio-section .portfolio-description {
-      max-width: 720px;
-      margin: 0 auto 30px auto;
-      font-family: var(--font-fa) !important;
-      font-size: clamp(15.5px, 1.8vw, 18px) !important;
-      font-weight: 400 !important;
-      line-height: 1.95 !important;
-      text-align: center;
-      text-shadow: none !important;
-    }
-
-    body.day-mode #showcase.glowup-portfolio-section .portfolio-description {
-      color: #1e293b !important;
-    }
-    body:not(.day-mode) #showcase.glowup-portfolio-section .portfolio-description {
-      color: #e2e8f0 !important;
-    }
-
-    #showcase.glowup-portfolio-section .video-frame-box {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 6px;
-      border-radius: 16px;
-      border: 2px solid rgba(200, 150, 30, 0.55);
-      background: linear-gradient(135deg, rgba(255, 208, 0, 0.16), rgba(184, 134, 11, 0.08));
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
-      overflow: hidden;
-    }
-
-    #showcase.glowup-portfolio-section .h_iframe-aparat_embed_frame {
-      position: relative;
-      width: 100%;
-      border-radius: 11px;
-      overflow: hidden;
-      background: #000;
-    }
-
-    #showcase.glowup-portfolio-section .h_iframe-aparat_embed_frame iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    /* =====================================================================
-       5. RESPONSIVE BREAKPOINTS
-       ===================================================================== */
-    @media (max-width: 960px) {
-      .navbar {
-        flex-wrap: wrap !important;
-        justify-content: space-between !important;
-        gap: 12px !important;
-      }
-      .navbar .nav-menu {
-        order: 3;
-        width: 100%;
-        justify-content: center !important;
-        flex-wrap: wrap !important;
-        margin: 4px 0 0 !important;
-        gap: 14px 20px !important;
-      }
-      .glowup-info-row {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 10px 16px;
-      }
-      .glowup-info-row .glowup-datetime,
-      .glowup-info-row .topbar-actions {
-        margin: 0;
-        justify-content: center;
-        flex-wrap: wrap;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .navbar {
-        padding: 10px 14px !important;
-        gap: 10px !important;
-      }
-      .navbar .nav-menu {
-        gap: 8px 14px !important;
-      }
-      .navbar .nav-menu a {
-        font-size: 13.5px !important;
-      }
-      .glowup-info-row {
-        padding: 8px 10px;
-        gap: 8px;
-      }
-      .glowup-info-row .glowup-datetime,
-      .glowup-info-row .topbar-actions {
-        width: 100%;
-        gap: 8px;
-      }
-      .language-option,
-      .theme-switch {
-        padding: 5px 10px;
-        font-size: 11.5px;
-      }
-      #showcase.glowup-portfolio-section .video-showcase {
-        padding: 24px 14px;
-      }
+      border: 1px solid rgba(255, 208, 0, 0.25) !important;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35) !important;
     }
   </style>
 </head>
@@ -812,14 +374,9 @@ body:not(.day-mode) .glowup-info-row .topbar-weather {
 
   <div id="google_translate_element" style="display:none"></div>
 
-  <!-- نوار ناوبری اصلی -->
   <nav class="navbar" aria-label="منوی اصلی">
     <a href="#" class="brand">
-      <img
-        class="brand-logo"
-        src="glow up academyآکادمی ملی کسب و کار گلو آپ.png"
-        alt="GLOW UP Academy"
-      >
+      <img class="brand-logo" src="glow up academyآکادمی ملی کسب و کار گلو آپ.png" alt="GLOW UP Academy">
       <div class="brand-text" dir="ltr">
         <strong>GLOW UP</strong>
         <span>NATIONAL BUSINESS ACADEMY</span>
@@ -835,7 +392,6 @@ body:not(.day-mode) .glowup-info-row .topbar-weather {
     </ul>
   </nav>
 
-  <!-- نوار اطلاعات؛ یک ردیف مستقل دقیقاً زیر ناوبری اصلی -->
   <div class="glowup-info-row" dir="rtl" role="group" aria-label="ساعت، تاریخ، آب‌وهوا و تنظیمات نمایش">
     <div class="glowup-datetime">
       <span class="topbar-clock" id="glowup-clock">--:--:--</span>
@@ -858,7 +414,6 @@ body:not(.day-mode) .glowup-info-row .topbar-weather {
     </div>
   </div>
 
-  <!-- لندینگ پیج (Hero) با تصویرسازی پله‌های ترقی بالای ابرها -->
   <header class="hero">
     <div class="hero-content" id="hero-overlay">
       <div class="hero-tag">✨ آموزش برای زندگی؛ فراتر از کلاس و کتاب</div>
@@ -875,13 +430,11 @@ body:not(.day-mode) .glowup-info-row .topbar-weather {
       </div>
     </div>
 
-    <!-- صحنه پله‌های طلایی ترقی به سمت دروازه نور بالای ابرها -->
     <div class="stairway-art-frame" aria-label="سازه سه‌بعدی پله‌ها و دروازه طلایی">
       <div id="canvas-container" aria-label="GLOW UP ACADEMY Interactive 3D World"></div>
     </div>
   </header>
 
-  <!-- فلسفه ۵ ستونی GLOW UP -->
   <section class="section" id="philosophy">
     <div class="section-header">
       <span class="section-kicker">OUR PHILOSOPHY</span>
@@ -890,35 +443,14 @@ body:not(.day-mode) .glowup-info-row .topbar-weather {
     </div>
 
     <div class="pillars-grid glowup-pillars-grid">
-      <div class="pillar-card">
-        <div class="pillar-letter">G</div>
-        <h3>GROWTH</h3>
-        <p>شکوفایی استعدادها</p>
-      </div>
-      <div class="pillar-card">
-        <div class="pillar-letter">L</div>
-        <h3>LEARNING</h3>
-        <p>یادگیری و کسب مهارت</p>
-      </div>
-      <div class="pillar-card">
-        <div class="pillar-letter">O</div>
-        <h3>OPPORTUNITY</h3>
-        <p>کشف فرصت‌های نوین</p>
-      </div>
-      <div class="pillar-card">
-        <div class="pillar-letter">W</div>
-        <h3>WEALTH</h3>
-        <p>ارزش‌آفرینی پایدار</p>
-      </div>
-      <div class="pillar-card">
-        <div class="pillar-letter">UP</div>
-        <h3>ASCEND</h3>
-        <p>اوج‌گیری و رهبری</p>
-      </div>
+      <div class="pillar-card"><div class="pillar-letter">G</div><h3>GROWTH</h3><p>شکوفایی استعدادها</p></div>
+      <div class="pillar-card"><div class="pillar-letter">L</div><h3>LEARNING</h3><p>یادگیری و کسب مهارت</p></div>
+      <div class="pillar-card"><div class="pillar-letter">O</div><h3>OPPORTUNITY</h3><p>کشف فرصت‌های نوین</p></div>
+      <div class="pillar-card"><div class="pillar-letter">W</div><h3>WEALTH</h3><p>ارزش‌آفرینی پایدار</p></div>
+      <div class="pillar-card"><div class="pillar-letter">UP</div><h3>ASCEND</h3><p>اوج‌گیری و رهبری</p></div>
     </div>
   </section>
 
-  <!-- رویکرد علمی و بین‌المللی -->
   <section class="section" style="padding-top: 10px;">
     <div class="manifesto-box">
       <div>
@@ -933,17 +465,12 @@ body:not(.day-mode) .glowup-info-row .topbar-weather {
         </div>
       </div>
       <div>
-        <p>
-          در نظام‌های پیشرو آموزشی در کشورهایی همچون آمریکا، کانادا، انگلستان و آلمان، پرورش مهارت‌های فردی و اجتماعی بخش جدایی‌ناپذیر آمادگی شغلی نسل جوان است.
-        </p>
-        <p>
-          <strong>GLOW UP NATIONAL BUSINESS ACADEMY</strong> با بومی‌سازی این متدها در قالب کارگاه‌های عملی، چالش‌های گروهی و ارزیابی‌های علمی، مسیر رشد فردی و حرفه‌ای فرزندان و سازمان‌های ایران را هموار می‌سازد.
-        </p>
+        <p>در نظام‌های پیشرو آموزشی در کشورهایی همچون آمریکا، کانادا، انگلستان و آلمان، پرورش مهارت‌های فردی و اجتماعی بخش جدایی‌ناپذیر آمادگی شغلی نسل جوان است.</p>
+        <p><strong>GLOW UP NATIONAL BUSINESS ACADEMY</strong> با بومی‌سازی این متدها در قالب کارگاه‌های عملی، چالش‌های گروهی و ارزیابی‌های علمی، مسیر رشد فردی و حرفه‌ای فرزندان و سازمان‌های ایران را هموار می‌سازد.</p>
       </div>
     </div>
   </section>
 
-  <!-- دوره‌های آموزشی بر اساس گروه‌های سنی -->
   <section class="section" id="programs">
     <div class="section-header">
       <span class="section-kicker">AGE-TAILORED CURRICULUM</span>
@@ -955,7 +482,7 @@ body:not(.day-mode) .glowup-info-row .topbar-weather {
       <div class="program-card">
         <img src="./children Education آموزش کودکان .jpg.jpeg.jpeg" alt="آموزش کودکان" class="program-image">
         <span class="age-badge">۵ تا ۱۲ سال</span>
-        <h3> کودکان</h3>
+        <h3>کودکان</h3>
         <p class="program-quote">یادگیری از طریق کنجکاوی، بازی و تجربه مستقیم.</p>
         <div class="program-source">رشد خلاقیت و کشف استعدادها</div>
       </div>
@@ -963,7 +490,7 @@ body:not(.day-mode) .glowup-info-row .topbar-weather {
       <div class="program-card">
         <img src="./teenagers Education آموزش نوجوانان .jpg.jpeg.jpeg" alt="آموزش نوجوانان" class="program-image">
         <span class="age-badge">۱۲ تا ۱۸ سال</span>
-        <h3> نوجوانان</h3>
+        <h3>نوجوانان</h3>
         <p class="program-quote">تقویت تفکر مستقل، مهارت‌های فردی و تجربه عملی.</p>
         <div class="program-source">یادگیری فعال و مهارت‌آموزی</div>
       </div>
@@ -971,7 +498,7 @@ body:not(.day-mode) .glowup-info-row .topbar-weather {
       <div class="program-card">
         <img src="./young Education آموزش جوانان .jpg.jpeg.jpeg" alt="آموزش جوانان" class="program-image">
         <span class="age-badge">۱۸ تا ۲۴ سال</span>
-        <h3> جوانان</h3>
+        <h3>جوانان</h3>
         <p class="program-quote">آمادگی حرفه‌ای، توسعه مهارت‌های نرم و ساخت آینده شغلی.</p>
         <div class="program-source">توسعه فردی و حرفه‌ای</div>
       </div>
@@ -979,9 +506,9 @@ body:not(.day-mode) .glowup-info-row .topbar-weather {
       <div class="program-card">
         <img src="./adults Education آموزش بزرگسالان .jpg.jpeg.jpeg" alt="آموزش بزرگسالان" class="program-image">
         <span class="age-badge">۲۴ سال به بالا</span>
-        <h3> بزرگسالان</h3>
-        <p class="program-quote">تقویت خودمدیریتی، رهبری و مهارت‌های زندگی و کار.</p>
-        <div class="program-source">رشد و توانمندسازی حرفه‌ای</div>
+        <h3>بزرگسالان</h3>
+        <p class="program-quote">توسعه رهبری سازمانی، تصمیم‌گیری راهبردی و توانمندسازی تیم‌ها.</p>
+        <div class="program-source">مدیریت و رشد سازمانی</div>
       </div>
     </div>
   </section>
