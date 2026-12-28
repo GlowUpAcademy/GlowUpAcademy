@@ -1656,6 +1656,140 @@ footer .copyright {
   }
 }
 
+/* GLOW UP - COMPETITION STEPS */
+
+.competition-steps {
+  max-width: 1100px;
+  margin: 65px auto 20px;
+  padding: 25px 15px;
+}
+
+.steps-heading {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.steps-heading h3 {
+  color: #80601e;
+  font-size: 27px;
+  margin: 15px 0;
+}
+
+.steps-heading p {
+  color: #75664b;
+  line-height: 2.1;
+  max-width: 750px;
+  margin: 15px auto;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.step-card {
+  position: relative;
+  text-align: center;
+  padding: 35px 22px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #fffdf8, #f6edd9);
+  border: 1px solid rgba(190, 145, 55, 0.45);
+  box-shadow: 0 8px 25px rgba(130, 95, 30, 0.10);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  overflow: hidden;
+}
+
+.step-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 14px 30px rgba(160, 120, 35, 0.20);
+}
+
+.step-number {
+  position: absolute;
+  top: 12px;
+  left: 15px;
+  color: rgba(170, 130, 45, 0.18);
+  font-size: 35px;
+  font-weight: bold;
+}
+
+.step-icon {
+  font-size: 38px;
+  margin: 10px 0 18px;
+}
+
+.step-card h4 {
+  color: #80601e;
+  font-size: 19px;
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+
+.step-time {
+  display: inline-block;
+  color: #fff;
+  background: linear-gradient(135deg, #c6a04b, #92702c);
+  padding: 8px 15px;
+  border-radius: 25px;
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
+.step-card p {
+  color: #6d6049;
+  font-size: 14px;
+  line-height: 2.1;
+}
+
+.competition-goal {
+  margin-top: 35px;
+  padding: 28px;
+  text-align: center;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #f8efd9, #fffdf7);
+  border: 1px solid #d8bb78;
+  box-shadow: 0 8px 22px rgba(130, 95, 30, 0.10);
+}
+
+.competition-goal span {
+  color: #a77a25;
+  font-weight: bold;
+  font-size: 19px;
+}
+
+.competition-goal p {
+  color: #65563b;
+  line-height: 2.2;
+  margin: 15px auto;
+  max-width: 800px;
+}
+
+.competition-goal h4 {
+  color: #987125;
+  font-size: 18px;
+  line-height: 2;
+  margin-top: 18px;
+}
+
+@media (max-width: 750px) {
+  .steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .steps-heading h3 {
+    font-size: 23px;
+  }
+
+  .step-card {
+    padding: 30px 20px;
+  }
+
+  .competition-goal {
+    padding: 22px 16px;
+  }
+}
+
 
 
 
