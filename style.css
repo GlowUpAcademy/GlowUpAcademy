@@ -1864,6 +1864,27 @@ footer .copyright {
     min-height: 280px !important;
   }
 }
+/* GLOW UP - COMPETITION STEP IMAGES */
+
+#competition .step-icon {
+  width: 100%;
+  height: 150px;
+  margin: 10px auto 20px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+#competition .step-icon img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
+}
 
 
 
