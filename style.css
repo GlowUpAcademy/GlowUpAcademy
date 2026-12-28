@@ -2014,3 +2014,71 @@ footer .copyright {
     font-size: 14px;
   }
 }
+
+
+/* === CONTACT SECTION: FULL-WIDTH + RESPONSIVE === */
+.contact-container {
+  width: 100vw !important;
+  max-width: none !important;
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: calc(50% - 50vw) !important;
+  box-sizing: border-box !important;
+  padding: clamp(38px, 6vw, 90px) clamp(16px, 5vw, 6%) clamp(32px, 5vw, 60px) !important;
+}
+
+.contact-container *,
+.contact-container *::before,
+.contact-container *::after {
+  box-sizing: border-box;
+}
+
+.contact-container .contact-grid {
+  width: 100% !important;
+  max-width: 1500px !important;
+  margin: 0 auto !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: clamp(18px, 3vw, 40px) !important;
+}
+
+.contact-container .contact-form-card,
+.contact-container .contact-channels {
+  min-width: 0;
+  width: 100%;
+}
+
+.contact-container .contact-form-card {
+  padding: clamp(18px, 3vw, 35px);
+}
+
+.contact-container .channel-card {
+  min-width: 0;
+  gap: 12px;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .contact-container .contact-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    max-width: 620px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-container {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+  .contact-container .contact-form-card {
+    padding: 18px 14px;
+    border-radius: 18px;
+  }
+  .contact-container .channel-card {
+    padding: 13px 14px;
+    border-radius: 13px;
+  }
+  .contact-container .channel-name,
+  .contact-container .channel-id {
+    font-size: 0.88rem;
+  }
+}
