@@ -544,6 +544,84 @@
   }
 </style>
 
+
+  <style id="glowup-talent-labs-styles">
+    #labs { scroll-margin-top: 90px; }
+    #labs .labs-grid {
+      direction: rtl;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 22px;
+      max-width: 1180px;
+      margin: 35px auto 0;
+      align-items: stretch;
+    }
+    #labs .lab-card {
+      grid-column: span 3;
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid rgba(212,175,55,.55);
+      border-radius: 18px;
+      background: linear-gradient(145deg,#171717,#080808);
+      box-shadow: 0 8px 24px rgba(0,0,0,.28), inset 0 0 18px rgba(212,175,55,.05);
+      text-align: center;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    #labs .lab-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(212,175,55,.18);
+    }
+    #labs .lab-card img {
+      display: block;
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+    }
+    #labs .lab-card-content { padding: 14px 12px 18px; }
+    #labs .lab-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 7px;
+      margin-bottom: 8px;
+      border: 1px solid #d4af37;
+      border-radius: 50%;
+      color: #f5d76e;
+      font-weight: 800;
+    }
+    #labs .lab-card h3 {
+      margin: 0;
+      color: #d4af37;
+      font-size: 15px;
+      line-height: 1.9;
+      font-weight: 700;
+    }
+    #labs .lab-card:nth-child(1) { grid-column: 1 / span 3; grid-row: 1; }
+    #labs .lab-card:nth-child(2) { grid-column: 4 / span 3; grid-row: 1; }
+    #labs .lab-card:nth-child(3) { grid-column: 7 / span 3; grid-row: 1; }
+    #labs .lab-card:nth-child(4) { grid-column: 10 / span 3; grid-row: 1; }
+    #labs .lab-card:nth-child(5) { grid-column: 2 / span 3; grid-row: 2; }
+    #labs .lab-card:nth-child(6) { grid-column: 5 / span 3; grid-row: 2; }
+    #labs .lab-card:nth-child(7) { grid-column: 8 / span 3; grid-row: 2; }
+    #labs .lab-card:nth-child(8) { grid-column: 4 / span 3; grid-row: 3; }
+    #labs .lab-card:nth-child(9) { grid-column: 7 / span 3; grid-row: 3; }
+    #labs .lab-card:nth-child(10) { grid-column: 5 / span 4; grid-row: 4; }
+    @media (max-width: 900px) {
+      #labs .labs-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      #labs .lab-card,
+      #labs .lab-card:nth-child(n) { grid-column: auto; grid-row: auto; }
+      #labs .lab-self { grid-column: 1 / -1 !important; max-width: 440px; width: 100%; justify-self: center; }
+    }
+    @media (max-width: 520px) {
+      #labs .labs-grid { grid-template-columns: minmax(0,1fr); gap: 16px; }
+      #labs .lab-card,
+      #labs .lab-self { grid-column: 1 / -1 !important; max-width: none; }
+      #labs .lab-card img { height: 210px; }
+    }
+  </style>
+
 </head>
 <body class="day-mode">
 
@@ -648,6 +726,60 @@
     </div>
 
   
+<!-- GLOW UP TALENT LABS -->
+<section class="section" id="labs">
+  <div class="section-header">
+    <span class="section-kicker">GLOW UP TALENT LABS</span>
+    <h2 class="section-title">آزمایشگاه‌های استعدادسنجی</h2>
+    <div class="gold-divider"></div>
+    <p>مسیر کشف توانایی‌ها، شناخت استعدادها و آشنایی با حوزه‌های گوناگون دانش و آینده شغلی.</p>
+  </div>
+
+  <div class="labs-grid">
+    <article class="lab-card">
+      <img src="./software-ai.jpg.jpeg" alt="مهندسی نرم‌افزار و هوش مصنوعی">
+      <div class="lab-card-content"><span class="lab-number">۲</span><h3>مهندسی نرم‌افزار و هوش مصنوعی</h3></div>
+    </article>
+    <article class="lab-card">
+      <img src="./advanced-engineering.jpg.jpeg" alt="مهندسی‌های پیشرفته">
+      <div class="lab-card-content"><span class="lab-number">۳</span><h3>مهندسی‌های پیشرفته</h3></div>
+    </article>
+    <article class="lab-card">
+      <img src="./civil-architecture.jpg.jpeg" alt="عمران، معماری، انرژی و مهندسی صنایع">
+      <div class="lab-card-content"><span class="lab-number">۴</span><h3>عمران، معماری، انرژی و مهندسی صنایع</h3></div>
+    </article>
+    <article class="lab-card">
+      <img src="./medical-sciences.jpg.jpeg" alt="علوم پزشکی و سلامت">
+      <div class="lab-card-content"><span class="lab-number">۵</span><h3>علوم پزشکی و سلامت</h3></div>
+    </article>
+    <article class="lab-card">
+      <img src="./art-design.jpg.jpeg" alt="هنرهای تجسمی، گرافیک و طراحی">
+      <div class="lab-card-content"><span class="lab-number">۶</span><h3>هنرهای تجسمی، گرافیک و طراحی</h3></div>
+    </article>
+    <article class="lab-card">
+      <img src="./nutrition-agriculture.jpg.jpeg" alt="تغذیه، کشاورزی و صنایع غذایی">
+      <div class="lab-card-content"><span class="lab-number">۷</span><h3>تغذیه، کشاورزی و صنایع غذایی</h3></div>
+    </article>
+    <article class="lab-card">
+      <img src="./sports-sciences.jpg.jpeg" alt="علوم ورزشی و تربیت بدنی">
+      <div class="lab-card-content"><span class="lab-number">۸</span><h3>علوم ورزشی و تربیت بدنی</h3></div>
+    </article>
+    <article class="lab-card">
+      <img src="./law-media.jpg.jpeg" alt="حقوق، ارتباطات و رسانه">
+      <div class="lab-card-content"><span class="lab-number">۹</span><h3>حقوق، ارتباطات و رسانه</h3></div>
+    </article>
+    <article class="lab-card">
+      <img src="./leadership-governance.jpg.jpeg" alt="رهبری، مدیریت و حکمرانی">
+      <div class="lab-card-content"><span class="lab-number">۱۰</span><h3>رهبری، مدیریت و حکمرانی</h3></div>
+    </article>
+    <article class="lab-card lab-self">
+      <img src="./self-discovery.jpg.jpeg" alt="خودشناسی و کشف استعداد">
+      <div class="lab-card-content"><span class="lab-number">۱</span><h3>خودشناسی و کشف استعداد</h3></div>
+    </article>
+  </div>
+</section>
+<!-- END GLOW UP TALENT LABS -->
+
 <section class="section" id="trips">
 
  
@@ -856,6 +988,10 @@
 
 </section>
 <!-- END GLOW UP COMPETITIONS -->
+
+
+
+
 
 
 
