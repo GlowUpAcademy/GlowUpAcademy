@@ -1885,7 +1885,24 @@ footer .copyright {
   object-position: center;
   border-radius: 12px;
 }
+#competition .step-icon {
+  width: 100% !important;
+  height: 150px !important;
+  min-height: 150px !important;
+  flex-shrink: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 10px auto 20px !important;
+  overflow: hidden !important;
+}
 
+#competition .step-icon img {
+  width: 100% !important;
+  height: 150px !important;
+  object-fit: cover !important;
+  display: block !important;
+}
 
 
 
