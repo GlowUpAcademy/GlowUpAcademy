@@ -622,6 +622,109 @@
     }
   </style>
 
+
+  <style id="glowup-labs-responsive-fix">
+    /* آزمایشگاه‌ها: استایل مستقل و واکنش‌گرا */
+    #labs {
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+    #labs .labs-grid {
+      display: grid !important;
+      width: min(100% - 32px, 1200px) !important;
+      max-width: 1200px !important;
+      margin: 28px auto 0 !important;
+      grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+      gap: 22px !important;
+      align-items: stretch;
+      box-sizing: border-box;
+    }
+    #labs .lab-card {
+      grid-column: span 3;
+      min-width: 0;
+      width: 100%;
+      max-width: 100%;
+      margin: 0 !important;
+      overflow: hidden;
+      box-sizing: border-box;
+      border-radius: 18px;
+    }
+    #labs .lab-card:nth-child(1),
+    #labs .lab-card:nth-child(2),
+    #labs .lab-card:nth-child(3),
+    #labs .lab-card:nth-child(4) {
+      grid-row: 1;
+      grid-column: span 3;
+    }
+    #labs .lab-card:nth-child(5) { grid-row: 2; grid-column: 2 / span 3; }
+    #labs .lab-card:nth-child(6) { grid-row: 2; grid-column: 5 / span 3; }
+    #labs .lab-card:nth-child(7) { grid-row: 2; grid-column: 8 / span 3; }
+    #labs .lab-card:nth-child(8) { grid-row: 3; grid-column: 4 / span 3; }
+    #labs .lab-card:nth-child(9) { grid-row: 3; grid-column: 7 / span 3; }
+    #labs .lab-card:nth-child(10) { grid-row: 4; grid-column: 5 / span 4; }
+
+    #labs .lab-card img {
+      display: block !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      height: auto !important;
+      aspect-ratio: 4 / 3;
+      object-fit: cover !important;
+      object-position: center;
+    }
+    #labs .lab-number { display: none !important; }
+    #labs .lab-card-content {
+      min-width: 0;
+      box-sizing: border-box;
+      padding: 14px 12px;
+    }
+    #labs .lab-card h3 {
+      margin: 0;
+      overflow-wrap: anywhere;
+      word-break: normal;
+      line-height: 1.8;
+      font-size: clamp(13px, 1.2vw, 16px);
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      #labs .labs-grid {
+        width: min(100% - 28px, 720px) !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 16px !important;
+      }
+      #labs .lab-card,
+      #labs .lab-card:nth-child(n) {
+        grid-row: auto !important;
+        grid-column: auto !important;
+      }
+      #labs .lab-card:nth-child(10) {
+        grid-column: 1 / -1 !important;
+        width: min(100%, 360px);
+        justify-self: center;
+      }
+      #labs .lab-card h3 { font-size: 14px; }
+    }
+    @media (max-width: 520px) {
+      #labs .labs-grid {
+        width: min(100% - 24px, 380px) !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 15px !important;
+      }
+      #labs .lab-card,
+      #labs .lab-card:nth-child(10) {
+        grid-column: 1 !important;
+        width: 100% !important;
+        justify-self: stretch;
+      }
+      #labs .lab-card img { aspect-ratio: 16 / 10; }
+      #labs .lab-card-content { padding: 12px 10px; }
+      #labs .lab-card h3 { font-size: 15px; }
+    }
+  </style>
+
 </head>
 <body class="day-mode">
 
@@ -737,44 +840,44 @@
 
   <div class="labs-grid">
     <article class="lab-card">
-      <img src="./software-ai.jpg.jpeg" alt="مهندسی نرم‌افزار و هوش مصنوعی">
-      <div class="lab-card-content"><span class="lab-number">۲</span><h3>مهندسی نرم‌افزار و هوش مصنوعی</h3></div>
+      <img src="./software-ai.jpg.jpeg.jpeg" alt="مهندسی نرم‌افزار و هوش مصنوعی">
+      <div class="lab-card-content"><h3>مهندسی نرم‌افزار و هوش مصنوعی</h3></div>
     </article>
     <article class="lab-card">
-      <img src="./advanced-engineering.jpg.jpeg" alt="مهندسی‌های پیشرفته">
-      <div class="lab-card-content"><span class="lab-number">۳</span><h3>مهندسی‌های پیشرفته</h3></div>
+      <img src="./advanced-engineering.jpg.jpeg.jpeg" alt="مهندسی‌های پیشرفته">
+      <div class="lab-card-content"><h3>مهندسی‌های پیشرفته</h3></div>
     </article>
     <article class="lab-card">
-      <img src="./civil-architecture.jpg.jpeg" alt="عمران، معماری، انرژی و مهندسی صنایع">
-      <div class="lab-card-content"><span class="lab-number">۴</span><h3>عمران، معماری، انرژی و مهندسی صنایع</h3></div>
+      <img src="./civil-architecture.jpg.jpeg.jpeg" alt="عمران، معماری، انرژی و مهندسی صنایع">
+      <div class="lab-card-content"><h3>عمران، معماری، انرژی و مهندسی صنایع</h3></div>
     </article>
     <article class="lab-card">
-      <img src="./medical-sciences.jpg.jpeg" alt="علوم پزشکی و سلامت">
-      <div class="lab-card-content"><span class="lab-number">۵</span><h3>علوم پزشکی و سلامت</h3></div>
+      <img src="./medical-sciences.jpg.jpeg.jpeg" alt="علوم پزشکی و سلامت">
+      <div class="lab-card-content"><h3>علوم پزشکی و سلامت</h3></div>
     </article>
     <article class="lab-card">
-      <img src="./art-design.jpg.jpeg" alt="هنرهای تجسمی، گرافیک و طراحی">
-      <div class="lab-card-content"><span class="lab-number">۶</span><h3>هنرهای تجسمی، گرافیک و طراحی</h3></div>
+      <img src="./art-design.jpg.jpeg.jpeg" alt="هنرهای تجسمی، گرافیک و طراحی">
+      <div class="lab-card-content"><h3>هنرهای تجسمی، گرافیک و طراحی</h3></div>
     </article>
     <article class="lab-card">
-      <img src="./nutrition-agriculture.jpg.jpeg" alt="تغذیه، کشاورزی و صنایع غذایی">
-      <div class="lab-card-content"><span class="lab-number">۷</span><h3>تغذیه، کشاورزی و صنایع غذایی</h3></div>
+      <img src="./nutrition-agriculture.jpg.jpeg.jpeg" alt="تغذیه، کشاورزی و صنایع غذایی">
+      <div class="lab-card-content"><h3>تغذیه، کشاورزی و صنایع غذایی</h3></div>
     </article>
     <article class="lab-card">
-      <img src="./sports-sciences.jpg.jpeg" alt="علوم ورزشی و تربیت بدنی">
-      <div class="lab-card-content"><span class="lab-number">۸</span><h3>علوم ورزشی و تربیت بدنی</h3></div>
+      <img src="./sports-sciences.jpg.jpeg.jpeg" alt="علوم ورزشی و تربیت بدنی">
+      <div class="lab-card-content"><h3>علوم ورزشی و تربیت بدنی</h3></div>
     </article>
     <article class="lab-card">
-      <img src="./law-media.jpg.jpeg" alt="حقوق، ارتباطات و رسانه">
-      <div class="lab-card-content"><span class="lab-number">۹</span><h3>حقوق، ارتباطات و رسانه</h3></div>
+      <img src="./law-media.jpg.jpeg.jpeg" alt="حقوق، ارتباطات و رسانه">
+      <div class="lab-card-content"><h3>حقوق، ارتباطات و رسانه</h3></div>
     </article>
     <article class="lab-card">
-      <img src="./leadership-governance.jpg.jpeg" alt="رهبری، مدیریت و حکمرانی">
-      <div class="lab-card-content"><span class="lab-number">۱۰</span><h3>رهبری، مدیریت و حکمرانی</h3></div>
+      <img src="./leadership-governance.jpg.jpeg.jpeg" alt="رهبری، مدیریت و حکمرانی">
+      <div class="lab-card-content"><h3>رهبری، مدیریت و حکمرانی</h3></div>
     </article>
     <article class="lab-card lab-self">
-      <img src="./self-discovery.jpg.jpeg" alt="خودشناسی و کشف استعداد">
-      <div class="lab-card-content"><span class="lab-number">۱</span><h3>خودشناسی و کشف استعداد</h3></div>
+      <img src="./self-discovery.jpg.jpeg.jpeg" alt="خودشناسی و کشف استعداد">
+      <div class="lab-card-content"><h3>خودشناسی و کشف استعداد</h3></div>
     </article>
   </div>
 </section>
