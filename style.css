@@ -1903,6 +1903,99 @@ footer .copyright {
   object-fit: cover !important;
   display: block !important;
 }
+/* GLOW UP TALENT LABS */
+#labs .labs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px;
+  max-width: 1200px;
+  margin: 45px auto 0;
+}
 
+#labs .lab-card {
+  background: linear-gradient(145deg, #171717, #242018);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 16px;
+  padding: 12px;
+  text-align: center;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#labs .lab-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 10px 25px rgba(212, 175, 55, 0.18);
+}
+
+#labs .lab-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+  border-radius: 10px;
+}
+
+#labs .lab-card h3 {
+  color: #d4af37;
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 14px 5px 8px;
+}
+
+/* ردیف دوم: ۳ کارت وسط */
+#labs .lab-card:nth-child(5) {
+  grid-column: 1 / 2;
+}
+
+#labs .lab-card:nth-child(6) {
+  grid-column: 2 / 3;
+}
+
+#labs .lab-card:nth-child(7) {
+  grid-column: 3 / 4;
+}
+
+/* ردیف سوم: ۲ کارت وسط */
+#labs .lab-card:nth-child(8) {
+  grid-column: 2 / 3;
+}
+
+#labs .lab-card:nth-child(9) {
+  grid-column: 3 / 4;
+}
+
+/* ردیف چهارم: خودشناسی وسط */
+#labs .lab-self {
+  grid-column: 2 / 4;
+  width: 50%;
+  justify-self: center;
+}
+
+/* نمایش در موبایل */
+@media (max-width: 768px) {
+  #labs .labs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  #labs .lab-card,
+  #labs .lab-card:nth-child(n) {
+    grid-column: auto;
+    width: 100%;
+  }
+
+  #labs .lab-card img {
+    height: 135px;
+  }
+
+  #labs .lab-card h3 {
+    font-size: 12px;
+  }
+
+  #labs .lab-self {
+    grid-column: 1 / -1;
+    width: 70%;
+  }
+}
 
 
