@@ -754,7 +754,7 @@
     <div class="glowup-datetime">
       <span class="topbar-clock" id="glowup-clock">--:--:--</span>
       <span class="topbar-date" id="glowup-date">---</span>
-      <span class="topbar-weather" id="glowup-weather" title="دمای هوای تهران">
+      <span class="topbar-weather" id="glowup-weather" title="دمای هوای تهران" style="display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center;gap:7px;min-height:38px;padding:7px 12px;border-radius:999px">
         <span class="weather-icon" id="weather-icon">⏳</span>
         <span id="weather-temp">در حال دریافت...</span>
         <small id="weather-city">تهران</small>
@@ -980,7 +980,7 @@
         را در قالب یک فیلم مستند کوتاه روایت می‌کنند.
       </p>
 
-      <a class="competition-coming" href="https://tajrobehsara.ir/Forms/tjf-754/قاب-آخر" target="_blank" rel="noopener noreferrer">برای ثبت‌نام کلیک کنید</a>
+      <a class="competition-coming" href="https://tajrobehsara.ir/Forms/tjf-754/%D9%82%D8%A7%D8%A8-%D8%A2%D8%AE%D8%B1" target="_blank" rel="noopener noreferrer" style="display:inline-flex!important;align-items:center;justify-content:center;min-height:46px;padding:12px 26px;margin-top:18px;border:1px solid #d4af37;border-radius:999px;background:linear-gradient(135deg,#171b2b,#263b68);color:#ffe36a!important;font-weight:800;text-decoration:none!important;visibility:visible!important;opacity:1!important;position:relative;z-index:5;cursor:pointer">ثبت‌نام در مسابقه</a>
 
     </div>
 
@@ -2887,16 +2887,42 @@
     async function fetchTimed(url,ms=8000) { const c=new AbortController(), t=setTimeout(()=>c.abort(),ms); try{return await fetch(url,{cache:'no-store',signal:c.signal});} finally{clearTimeout(t);} }
     async function loadWeather() {
       if(!weatherTemp||!weatherIcon)return;
-      try {
-        const r=await fetchTimed('https://api.open-meteo.com/v1/forecast?latitude=35.6892&longitude=51.3890&current=temperature_2m,weather_code&temperature_unit=celsius&timezone=Asia%2FTehran');
-        if(!r.ok) throw Error('weather'); const d=await r.json(); const c=d.current; if(typeof c?.temperature_2m!=='number') throw Error('data');
-        const info=weatherLabels[Number(c.weather_code)]||['🌤️','نامشخص','Unknown'];
-        weatherTemp.textContent=`${Math.round(c.temperature_2m)}°C`; weatherIcon.textContent=info[0];
+      const showWeather=(temp,code,description='')=>{
+        const info=weatherLabels[Number(code)]||['🌤️','وضعیت هوا','Weather'];
+        weatherTemp.textContent=`${Math.round(Number(temp))}°C`;
+        weatherIcon.textContent=info[0];
         if(weatherCity) weatherCity.textContent=currentLang==='fa'?'تهران':'Tehran';
-        if(weatherBox) {weatherBox.classList.remove('is-error');weatherBox.title=`${currentLang==='fa'?info[1]:info[2]} · ${currentLang==='fa'?'دمای فعلی تهران':'Current temperature in Tehran'}`;}
+        if(weatherBox){weatherBox.classList.remove('is-error');weatherBox.title=`${description|| (currentLang==='fa'?info[1]:info[2])} · ${currentLang==='fa'?'دمای فعلی تهران':'Current temperature in Tehran'}`;}
+      };
+      try {
+        // منبع اول: Open-Meteo
+        try {
+          const r=await fetchTimed('https://api.open-meteo.com/v1/forecast?latitude=35.6892&longitude=51.3890&current=temperature_2m,weather_code&temperature_unit=celsius&timezone=Asia%2FTehran',10000);
+          if(!r.ok) throw Error('open-meteo');
+          const d=await r.json();
+          if(typeof d.current?.temperature_2m!=='number') throw Error('weather-data');
+          showWeather(d.current.temperature_2m,d.current.weather_code);
+          return;
+        } catch(firstError) {
+          // منبع جایگزین در صورت در دسترس نبودن سرویس اول
+          const r=await fetchTimed('https://wttr.in/Tehran?format=j1',10000);
+          if(!r.ok) throw Error('wttr');
+          const d=await r.json();
+          const c=d.current_condition?.[0];
+          if(!c || !c.temp_C) throw Error('wttr-data');
+          const desc=c.weatherDesc?.[0]?.value||'Tehran weather';
+          const t=Number(c.temp_C);
+          weatherTemp.textContent=`${Math.round(t)}°C`;
+          weatherIcon.textContent='🌤️';
+          if(weatherCity) weatherCity.textContent=currentLang==='fa'?'تهران':'Tehran';
+          if(weatherBox){weatherBox.classList.remove('is-error');weatherBox.title=desc;}
+          return;
+        }
       } catch(e) {
-        weatherTemp.textContent=currentLang==='fa'?'ناموجود':'Unavailable'; weatherIcon.textContent='⚠️';
-        if(weatherCity) weatherCity.textContent=currentLang==='fa'?'تهران':'Tehran'; weatherBox?.classList.add('is-error');
+        weatherTemp.textContent=currentLang==='fa'?'اتصال برقرار نشد':'No connection';
+        weatherIcon.textContent='🌐';
+        if(weatherCity) weatherCity.textContent=currentLang==='fa'?'آب‌وهوای تهران':'Tehran weather';
+        weatherBox?.classList.add('is-error');
       }
     }
     loadWeather(); setInterval(loadWeather,10*60*1000);
