@@ -544,6 +544,187 @@
   }
 </style>
 
+
+  <style id="glowup-talent-labs-styles">
+    #labs { scroll-margin-top: 90px; }
+    #labs .labs-grid {
+      direction: rtl;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 22px;
+      max-width: 1180px;
+      margin: 35px auto 0;
+      align-items: stretch;
+    }
+    #labs .lab-card {
+      grid-column: span 3;
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid rgba(212,175,55,.55);
+      border-radius: 18px;
+      background: linear-gradient(145deg,#171717,#080808);
+      box-shadow: 0 8px 24px rgba(0,0,0,.28), inset 0 0 18px rgba(212,175,55,.05);
+      text-align: center;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    #labs .lab-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(212,175,55,.18);
+    }
+    #labs .lab-card img {
+      display: block;
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+    }
+    #labs .lab-card-content { padding: 14px 12px 18px; }
+    #labs .lab-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 7px;
+      margin-bottom: 8px;
+      border: 1px solid #d4af37;
+      border-radius: 50%;
+      color: #f5d76e;
+      font-weight: 800;
+    }
+    #labs .lab-card h3 {
+      margin: 0;
+      color: #d4af37;
+      font-size: 15px;
+      line-height: 1.9;
+      font-weight: 700;
+    }
+    #labs .lab-card:nth-child(1) { grid-column: 1 / span 3; grid-row: 1; }
+    #labs .lab-card:nth-child(2) { grid-column: 4 / span 3; grid-row: 1; }
+    #labs .lab-card:nth-child(3) { grid-column: 7 / span 3; grid-row: 1; }
+    #labs .lab-card:nth-child(4) { grid-column: 10 / span 3; grid-row: 1; }
+    #labs .lab-card:nth-child(5) { grid-column: 2 / span 3; grid-row: 2; }
+    #labs .lab-card:nth-child(6) { grid-column: 5 / span 3; grid-row: 2; }
+    #labs .lab-card:nth-child(7) { grid-column: 8 / span 3; grid-row: 2; }
+    #labs .lab-card:nth-child(8) { grid-column: 4 / span 3; grid-row: 3; }
+    #labs .lab-card:nth-child(9) { grid-column: 7 / span 3; grid-row: 3; }
+    #labs .lab-card:nth-child(10) { grid-column: 5 / span 4; grid-row: 4; }
+    @media (max-width: 900px) {
+      #labs .labs-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      #labs .lab-card,
+      #labs .lab-card:nth-child(n) { grid-column: auto; grid-row: auto; }
+      #labs .lab-self { grid-column: 1 / -1 !important; max-width: 440px; width: 100%; justify-self: center; }
+    }
+    @media (max-width: 520px) {
+      #labs .labs-grid { grid-template-columns: minmax(0,1fr); gap: 16px; }
+      #labs .lab-card,
+      #labs .lab-self { grid-column: 1 / -1 !important; max-width: none; }
+      #labs .lab-card img { height: 210px; }
+    }
+  </style>
+
+
+  <style id="glowup-labs-responsive-fix">
+    /* آزمایشگاه‌ها: استایل مستقل و واکنش‌گرا */
+    #labs {
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+    #labs .labs-grid {
+      display: grid !important;
+      width: min(100% - 32px, 1200px) !important;
+      max-width: 1200px !important;
+      margin: 28px auto 0 !important;
+      grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+      gap: 22px !important;
+      align-items: stretch;
+      box-sizing: border-box;
+    }
+    #labs .lab-card {
+      grid-column: span 3;
+      min-width: 0;
+      width: 100%;
+      max-width: 100%;
+      margin: 0 !important;
+      overflow: hidden;
+      box-sizing: border-box;
+      border-radius: 18px;
+    }
+    #labs .lab-card:nth-child(1),
+    #labs .lab-card:nth-child(2),
+    #labs .lab-card:nth-child(3),
+    #labs .lab-card:nth-child(4) {
+      grid-row: 1;
+      grid-column: span 3;
+    }
+    #labs .lab-card:nth-child(5) { grid-row: 2; grid-column: 2 / span 3; }
+    #labs .lab-card:nth-child(6) { grid-row: 2; grid-column: 5 / span 3; }
+    #labs .lab-card:nth-child(7) { grid-row: 2; grid-column: 8 / span 3; }
+    #labs .lab-card:nth-child(8) { grid-row: 3; grid-column: 4 / span 3; }
+    #labs .lab-card:nth-child(9) { grid-row: 3; grid-column: 7 / span 3; }
+    #labs .lab-card:nth-child(10) { grid-row: 4; grid-column: 5 / span 4; }
+
+    #labs .lab-card img {
+      display: block !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      height: auto !important;
+      aspect-ratio: 4 / 3;
+      object-fit: cover !important;
+      object-position: center;
+    }
+    #labs .lab-number { display: none !important; }
+    #labs .lab-card-content {
+      min-width: 0;
+      box-sizing: border-box;
+      padding: 14px 12px;
+    }
+    #labs .lab-card h3 {
+      margin: 0;
+      overflow-wrap: anywhere;
+      word-break: normal;
+      line-height: 1.8;
+      font-size: clamp(13px, 1.2vw, 16px);
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      #labs .labs-grid {
+        width: min(100% - 28px, 720px) !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 16px !important;
+      }
+      #labs .lab-card,
+      #labs .lab-card:nth-child(n) {
+        grid-row: auto !important;
+        grid-column: auto !important;
+      }
+      #labs .lab-card:nth-child(10) {
+        grid-column: 1 / -1 !important;
+        width: min(100%, 360px);
+        justify-self: center;
+      }
+      #labs .lab-card h3 { font-size: 14px; }
+    }
+    @media (max-width: 520px) {
+      #labs .labs-grid {
+        width: min(100% - 24px, 380px) !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 15px !important;
+      }
+      #labs .lab-card,
+      #labs .lab-card:nth-child(10) {
+        grid-column: 1 !important;
+        width: 100% !important;
+        justify-self: stretch;
+      }
+      #labs .lab-card img { aspect-ratio: 16 / 10; }
+      #labs .lab-card-content { padding: 12px 10px; }
+      #labs .lab-card h3 { font-size: 15px; }
+    }
+  </style>
+
 </head>
 <body class="day-mode">
 
@@ -648,6 +829,60 @@
     </div>
 
   
+<!-- GLOW UP TALENT LABS -->
+<section class="section" id="labs">
+  <div class="section-header">
+    <span class="section-kicker">GLOW UP TALENT LABS</span>
+    <h2 class="section-title">آزمایشگاه‌های استعدادسنجی</h2>
+    <div class="gold-divider"></div>
+    <p>مسیر کشف توانایی‌ها، شناخت استعدادها و آشنایی با حوزه‌های گوناگون دانش و آینده شغلی.</p>
+  </div>
+
+  <div class="labs-grid">
+    <article class="lab-card">
+      <img src="./software-ai.jpg.jpeg.jpeg" alt="مهندسی نرم‌افزار و هوش مصنوعی">
+      <div class="lab-card-content"><h3>مهندسی نرم‌افزار و هوش مصنوعی</h3></div>
+    </article>
+    <article class="lab-card">
+      <img src="./advanced-engineering.jpg.jpeg.jpeg" alt="مهندسی‌های پیشرفته">
+      <div class="lab-card-content"><h3>مهندسی‌های پیشرفته</h3></div>
+    </article>
+    <article class="lab-card">
+      <img src="./civil-architecture.jpg.jpeg.jpeg" alt="عمران، معماری، انرژی و مهندسی صنایع">
+      <div class="lab-card-content"><h3>عمران، معماری، انرژی و مهندسی صنایع</h3></div>
+    </article>
+    <article class="lab-card">
+      <img src="./medical-sciences.jpg.jpeg.jpeg" alt="علوم پزشکی و سلامت">
+      <div class="lab-card-content"><h3>علوم پزشکی و سلامت</h3></div>
+    </article>
+    <article class="lab-card">
+      <img src="./art-design.jpg.jpeg.jpeg" alt="هنرهای تجسمی، گرافیک و طراحی">
+      <div class="lab-card-content"><h3>هنرهای تجسمی، گرافیک و طراحی</h3></div>
+    </article>
+    <article class="lab-card">
+      <img src="./nutrition-agriculture.jpg.jpeg.jpeg" alt="تغذیه، کشاورزی و صنایع غذایی">
+      <div class="lab-card-content"><h3>تغذیه، کشاورزی و صنایع غذایی</h3></div>
+    </article>
+    <article class="lab-card">
+      <img src="./sports-sciences.jpg.jpeg.jpeg" alt="علوم ورزشی و تربیت بدنی">
+      <div class="lab-card-content"><h3>علوم ورزشی و تربیت بدنی</h3></div>
+    </article>
+    <article class="lab-card">
+      <img src="./law-media.jpg.jpeg.jpeg" alt="حقوق، ارتباطات و رسانه">
+      <div class="lab-card-content"><h3>حقوق، ارتباطات و رسانه</h3></div>
+    </article>
+    <article class="lab-card">
+      <img src="./leadership-governance.jpg.jpeg.jpeg" alt="رهبری، مدیریت و حکمرانی">
+      <div class="lab-card-content"><h3>رهبری، مدیریت و حکمرانی</h3></div>
+    </article>
+    <article class="lab-card lab-self">
+      <img src="./self-discovery.jpg.jpeg.jpeg" alt="خودشناسی و کشف استعداد">
+      <div class="lab-card-content"><h3>خودشناسی و کشف استعداد</h3></div>
+    </article>
+  </div>
+</section>
+<!-- END GLOW UP TALENT LABS -->
+
 <section class="section" id="trips">
 
  
@@ -745,7 +980,7 @@
         را در قالب یک فیلم مستند کوتاه روایت می‌کنند.
       </p>
 
-      <a class="competition-coming" href="https://tajrobehsara.ir/Forms/tjf-754/قاب-آخر" target="_blank" rel="noopener noreferrer">برای ثبت‌نام کلیک کنید</a>
+      <span class="competition-coming">به‌زودی...</span>
 
     </div>
 
@@ -856,6 +1091,10 @@
 
 </section>
 <!-- END GLOW UP COMPETITIONS -->
+
+
+
+
 
 
 
@@ -997,12 +1236,11 @@
           </div>
 
           <div class="form-group">
-            <select name="رده سنی یا نوع همکاری">
-              <option value="">انتخاب رده سنی یا نوع همکاری...</option>
-              <option value="دوره کودکان (۵ تا ۱۲ سال)">دوره کودکان (۵ تا ۱۲ سال)</option>
-              <option value="دوره نوجوانان (۱۲ تا ۱۸ سال)">دوره نوجوانان (۱۲ تا ۱۸ سال)</option>
-              <option value="دوره جوانان (۱۸ تا ۲۴ سال)">دوره جوانان (۱۸ تا ۲۴ سال)</option>
-              <option value="دوره بزرگسالان (۲۴ سال به بالا)">دوره بزرگسالان (۲۴ سال به بالا)</option>
+            <select name="نوع درخواست" required>
+              <option value="">انتخاب نوع درخواست...</option>
+              <option value="شرکت در آزمایشگاه‌ها">شرکت در آزمایشگاه‌ها</option>
+              <option value="شرکت در سفرها">شرکت در سفرها</option>
+              <option value="شرکت در مسابقات">شرکت در مسابقات</option>
               <option value="برگزاری رویداد و کارگاه سازمانی / مدارس">برگزاری رویداد و کارگاه سازمانی / مدارس</option>
             </select>
           </div>
